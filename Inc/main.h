@@ -59,6 +59,10 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define E22_BUSY_Pin GPIO_PIN_0
 #define E22_BUSY_GPIO_Port GPIOC
+#define E22_DIO1_Pin GPIO_PIN_1
+#define E22_DIO1_GPIO_Port GPIOC
+#define E22_DIO2_Pin GPIO_PIN_2
+#define E22_DIO2_GPIO_Port GPIOC
 #define E22_RXEN_Pin GPIO_PIN_3
 #define E22_RXEN_GPIO_Port GPIOC
 #define USER_LED1_Pin GPIO_PIN_0
@@ -67,8 +71,8 @@ void Error_Handler(void);
 #define USER_LED2_GPIO_Port GPIOA
 #define SPI1_NSS_Pin GPIO_PIN_4
 #define SPI1_NSS_GPIO_Port GPIOA
-#define RFM98W_INTERRUPT_Pin GPIO_PIN_4
-#define RFM98W_INTERRUPT_GPIO_Port GPIOC
+#define IO1_98W_Pin GPIO_PIN_5
+#define IO1_98W_GPIO_Port GPIOC
 #define RESET_RFM98W_Pin GPIO_PIN_0
 #define RESET_RFM98W_GPIO_Port GPIOB
 #define SPI2_NSS_Pin GPIO_PIN_12
