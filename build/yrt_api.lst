@@ -1,0 +1,1834 @@
+ARM GAS  /tmp/ccLkhrSd.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"yrt_api.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/yrt_api.c"
+  20              		.section	.text.YRT_GetTime_ms,"ax",%progbits
+  21              		.align	1
+  22              		.global	YRT_GetTime_ms
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	YRT_GetTime_ms:
+  28              	.LFB142:
+   1:Src/yrt_api.c **** /**
+   2:Src/yrt_api.c ****  * @file yrt_api.c
+   3:Src/yrt_api.c ****  * @author Burak Kayaalp
+   4:Src/yrt_api.c ****  * @brief This file contains all the api functions for the YRT project
+   5:Src/yrt_api.c ****  * @version 0.1
+   6:Src/yrt_api.c ****  * @date 2024-07-3
+   7:Src/yrt_api.c ****  *
+   8:Src/yrt_api.c ****  * @copyright Copyright (c) 2024
+   9:Src/yrt_api.c ****  *
+  10:Src/yrt_api.c ****  */
+  11:Src/yrt_api.c **** 
+  12:Src/yrt_api.c **** #include "yrt_api.h"
+  13:Src/yrt_api.c **** #include "telemetry_protocol.h"
+  14:Src/yrt_api.c **** #include <string.h>
+  15:Src/yrt_api.c **** 
+  16:Src/yrt_api.c **** #include "cmsis_os.h"      // osDelay ve osKernelGetTickCount için
+  17:Src/yrt_api.c **** #include "usbd_cdc_if.h"   // CDC_Transmit_FS fonksiyonu için
+  18:Src/yrt_api.c **** 
+  19:Src/yrt_api.c **** /*
+  20:Src/yrt_api.c ****  * -------------- YRT COMMON --------------------------
+  21:Src/yrt_api.c ****  * ---------------------------------------------------
+  22:Src/yrt_api.c ****  */
+  23:Src/yrt_api.c **** YRT_ResultCode_t yrt_rslt;
+  24:Src/yrt_api.c **** Time_t yrt_time = {.interval = 500};
+  25:Src/yrt_api.c **** 
+  26:Src/yrt_api.c **** /**
+  27:Src/yrt_api.c ****  * @brief Get the system Time in milliseconds object
+  28:Src/yrt_api.c ****  *
+  29:Src/yrt_api.c ****  * @return uint32_t time in milliseconds
+  30:Src/yrt_api.c ****  */
+ARM GAS  /tmp/ccLkhrSd.s 			page 2
+
+
+  31:Src/yrt_api.c **** uint32_t YRT_GetTime_ms()
+  32:Src/yrt_api.c **** {
+  29              		.loc 1 32 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 08B5     		push	{r3, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 3, -8
+  37              		.cfi_offset 14, -4
+  33:Src/yrt_api.c **** #if YRT_IS_RTOS_ENABLED
+  34:Src/yrt_api.c ****     return osKernelGetTickCount();
+  38              		.loc 1 34 5 view .LVU1
+  39              		.loc 1 34 12 is_stmt 0 view .LVU2
+  40 0002 FFF7FEFF 		bl	osKernelGetTickCount
+  41              	.LVL0:
+  35:Src/yrt_api.c **** #endif
+  36:Src/yrt_api.c ****     return HAL_GetTick();
+  37:Src/yrt_api.c **** }
+  42              		.loc 1 37 1 view .LVU3
+  43 0006 08BD     		pop	{r3, pc}
+  44              		.cfi_endproc
+  45              	.LFE142:
+  47              		.section	.text.YRT_Delay_ms,"ax",%progbits
+  48              		.align	1
+  49              		.global	YRT_Delay_ms
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  54              	YRT_Delay_ms:
+  55              	.LVL1:
+  56              	.LFB143:
+  38:Src/yrt_api.c **** 
+  39:Src/yrt_api.c **** /**
+  40:Src/yrt_api.c ****  * @brief Delay in milliseconds
+  41:Src/yrt_api.c ****  *
+  42:Src/yrt_api.c ****  * @param ms Time in milliseconds
+  43:Src/yrt_api.c ****  */
+  44:Src/yrt_api.c **** void YRT_Delay_ms(uint32_t ms)
+  45:Src/yrt_api.c **** {
+  57              		.loc 1 45 1 is_stmt 1 view -0
+  58              		.cfi_startproc
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+  61              		.loc 1 45 1 is_stmt 0 view .LVU5
+  62 0000 08B5     		push	{r3, lr}
+  63              	.LCFI1:
+  64              		.cfi_def_cfa_offset 8
+  65              		.cfi_offset 3, -8
+  66              		.cfi_offset 14, -4
+  46:Src/yrt_api.c **** #if YRT_IS_RTOS_ENABLED
+  47:Src/yrt_api.c ****     osDelay(ms);
+  67              		.loc 1 47 5 is_stmt 1 view .LVU6
+  68 0002 FFF7FEFF 		bl	osDelay
+  69              	.LVL2:
+  48:Src/yrt_api.c ****     return;
+ARM GAS  /tmp/ccLkhrSd.s 			page 3
+
+
+  70              		.loc 1 48 5 view .LVU7
+  49:Src/yrt_api.c **** #endif
+  50:Src/yrt_api.c ****     HAL_Delay(ms);
+  51:Src/yrt_api.c **** }
+  71              		.loc 1 51 1 is_stmt 0 view .LVU8
+  72 0006 08BD     		pop	{r3, pc}
+  73              		.cfi_endproc
+  74              	.LFE143:
+  76              		.section	.text.YRT_SERIAL_Send,"ax",%progbits
+  77              		.align	1
+  78              		.global	YRT_SERIAL_Send
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  83              	YRT_SERIAL_Send:
+  84              	.LVL3:
+  85              	.LFB144:
+  52:Src/yrt_api.c **** 
+  53:Src/yrt_api.c **** /*--------------- CAN BUS -----------------*/
+  54:Src/yrt_api.c **** #if YRT_IS_CAN_ENABLED
+  55:Src/yrt_api.c **** 
+  56:Src/yrt_api.c **** CAN_FilterTypeDef YRT_canfilterconfig;
+  57:Src/yrt_api.c **** CAN_TxHeaderTypeDef YRT_CAN_TxHeader;
+  58:Src/yrt_api.c **** CAN_RxHeaderTypeDef YRT_CAN_RxHeader;
+  59:Src/yrt_api.c **** uint32_t CAN_TxMailbox;
+  60:Src/yrt_api.c **** 
+  61:Src/yrt_api.c **** /**
+  62:Src/yrt_api.c ****  * @brief  Initialize the CAN
+  63:Src/yrt_api.c ****  */
+  64:Src/yrt_api.c **** YRT_ResultCode_t YRT_CAN_Init(CAN_HandleTypeDef *can, CAN_FilterTypeDef *CAN_filterconfig, CAN_TxHe
+  65:Src/yrt_api.c **** {
+  66:Src/yrt_api.c ****     YRT_ResultCode_t rslt = YRT_OK;
+  67:Src/yrt_api.c ****     // CAN_filterconfig nll check
+  68:Src/yrt_api.c ****     if (CAN_filterconfig == NULL)
+  69:Src/yrt_api.c ****     {
+  70:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+  71:Src/yrt_api.c ****     }
+  72:Src/yrt_api.c **** 
+  73:Src/yrt_api.c ****     // Filter Configuration
+  74:Src/yrt_api.c ****     YRT_canfilterconfig.FilterActivation = CAN_filterconfig->FilterActivation;
+  75:Src/yrt_api.c ****     YRT_canfilterconfig.FilterFIFOAssignment = CAN_filterconfig->FilterFIFOAssignment;
+  76:Src/yrt_api.c ****     YRT_canfilterconfig.FilterIdHigh = CAN_filterconfig->FilterIdHigh;
+  77:Src/yrt_api.c ****     YRT_canfilterconfig.FilterIdLow = CAN_filterconfig->FilterIdLow;
+  78:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMaskIdHigh = CAN_filterconfig->FilterMaskIdHigh;
+  79:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMaskIdLow = CAN_filterconfig->FilterMaskIdLow;
+  80:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMode = CAN_filterconfig->FilterMode;
+  81:Src/yrt_api.c ****     YRT_canfilterconfig.FilterScale = CAN_filterconfig->FilterScale;
+  82:Src/yrt_api.c ****     YRT_canfilterconfig.FilterBank = CAN_filterconfig->FilterBank;
+  83:Src/yrt_api.c ****     YRT_canfilterconfig.SlaveStartFilterBank = CAN_filterconfig->SlaveStartFilterBank;
+  84:Src/yrt_api.c **** 
+  85:Src/yrt_api.c ****     rslt = HAL_CAN_ConfigFilter(can, &YRT_canfilterconfig);
+  86:Src/yrt_api.c **** 
+  87:Src/yrt_api.c ****     // Start CAN
+  88:Src/yrt_api.c ****     if (HAL_CAN_Start(can) != YRT_OK)
+  89:Src/yrt_api.c ****     {
+  90:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+  91:Src/yrt_api.c ****     }
+ARM GAS  /tmp/ccLkhrSd.s 			page 4
+
+
+  92:Src/yrt_api.c **** 
+  93:Src/yrt_api.c ****     uint32_t canIT = fifo_num == YRT_CAN_FIFO0 ? CAN_IT_RX_FIFO0_MSG_PENDING : CAN_IT_RX_FIFO1_MSG_
+  94:Src/yrt_api.c ****     HAL_CAN_ActivateNotification(can, canIT);
+  95:Src/yrt_api.c **** 
+  96:Src/yrt_api.c ****     // CAN_filterconfig nll check
+  97:Src/yrt_api.c ****     if (TxHeader == NULL)
+  98:Src/yrt_api.c ****     {
+  99:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+ 100:Src/yrt_api.c ****     }
+ 101:Src/yrt_api.c ****     // TxHeader Configuration
+ 102:Src/yrt_api.c ****     YRT_CAN_TxHeader.StdId = TxHeader->StdId;
+ 103:Src/yrt_api.c ****     YRT_CAN_TxHeader.ExtId = TxHeader->ExtId;
+ 104:Src/yrt_api.c ****     YRT_CAN_TxHeader.RTR = TxHeader->RTR;
+ 105:Src/yrt_api.c ****     YRT_CAN_TxHeader.IDE = TxHeader->IDE;
+ 106:Src/yrt_api.c ****     YRT_CAN_TxHeader.DLC = TxHeader->DLC;
+ 107:Src/yrt_api.c ****     YRT_CAN_TxHeader.TransmitGlobalTime = TxHeader->TransmitGlobalTime;
+ 108:Src/yrt_api.c **** 
+ 109:Src/yrt_api.c ****     return rslt;
+ 110:Src/yrt_api.c **** }
+ 111:Src/yrt_api.c **** 
+ 112:Src/yrt_api.c **** /**
+ 113:Src/yrt_api.c ****  * @brief Reconfigure the CAN
+ 114:Src/yrt_api.c ****  */
+ 115:Src/yrt_api.c **** YRT_ResultCode_t YRT_CAN_ReConfiguration(CAN_HandleTypeDef *can, CAN_FilterTypeDef *CAN_filterconfi
+ 116:Src/yrt_api.c **** {
+ 117:Src/yrt_api.c ****     YRT_ResultCode_t rslt = YRT_OK;
+ 118:Src/yrt_api.c ****     // CAN_filterconfig nll check
+ 119:Src/yrt_api.c ****     if (CAN_filterconfig == NULL)
+ 120:Src/yrt_api.c ****     {
+ 121:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+ 122:Src/yrt_api.c ****     }
+ 123:Src/yrt_api.c **** 
+ 124:Src/yrt_api.c ****     YRT_canfilterconfig.FilterActivation = CAN_filterconfig->FilterActivation;
+ 125:Src/yrt_api.c ****     YRT_canfilterconfig.FilterFIFOAssignment = CAN_filterconfig->FilterFIFOAssignment;
+ 126:Src/yrt_api.c ****     YRT_canfilterconfig.FilterIdHigh = CAN_filterconfig->FilterIdHigh;
+ 127:Src/yrt_api.c ****     YRT_canfilterconfig.FilterIdLow = CAN_filterconfig->FilterIdLow;
+ 128:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMaskIdHigh = CAN_filterconfig->FilterMaskIdHigh;
+ 129:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMaskIdLow = CAN_filterconfig->FilterMaskIdLow;
+ 130:Src/yrt_api.c ****     YRT_canfilterconfig.FilterMode = CAN_filterconfig->FilterMode;
+ 131:Src/yrt_api.c ****     YRT_canfilterconfig.FilterScale = CAN_filterconfig->FilterScale;
+ 132:Src/yrt_api.c ****     YRT_canfilterconfig.FilterBank = CAN_filterconfig->FilterBank;
+ 133:Src/yrt_api.c ****     YRT_canfilterconfig.SlaveStartFilterBank = CAN_filterconfig->SlaveStartFilterBank;
+ 134:Src/yrt_api.c **** 
+ 135:Src/yrt_api.c ****     rslt = HAL_CAN_Stop(can);
+ 136:Src/yrt_api.c ****     rslt = HAL_CAN_ConfigFilter(can, CAN_filterconfig);
+ 137:Src/yrt_api.c ****     if (HAL_CAN_Start(can) != YRT_OK)
+ 138:Src/yrt_api.c ****     {
+ 139:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+ 140:Src/yrt_api.c ****     }
+ 141:Src/yrt_api.c ****     uint32_t canIT = fifo_num == YRT_CAN_FIFO0 ? CAN_IT_RX_FIFO0_MSG_PENDING : CAN_IT_RX_FIFO1_MSG_
+ 142:Src/yrt_api.c ****     rslt = HAL_CAN_ActivateNotification(can, canIT);
+ 143:Src/yrt_api.c ****     return rslt;
+ 144:Src/yrt_api.c **** }
+ 145:Src/yrt_api.c **** 
+ 146:Src/yrt_api.c **** /**
+ 147:Src/yrt_api.c ****  * @brief  Send the CAN message
+ 148:Src/yrt_api.c ****  */
+ARM GAS  /tmp/ccLkhrSd.s 			page 5
+
+
+ 149:Src/yrt_api.c **** YRT_ResultCode_t YRT_CAN_SendMessage(YRT_CAN_DEV *can_dev, uint8_t *data)
+ 150:Src/yrt_api.c **** {
+ 151:Src/yrt_api.c ****     uint32_t startTick = HAL_GetTick();
+ 152:Src/yrt_api.c ****     uint32_t txOkMask;
+ 153:Src/yrt_api.c **** 
+ 154:Src/yrt_api.c ****     while (HAL_CAN_GetTxMailboxesFreeLevel(can_dev->hcan) == 0U)
+ 155:Src/yrt_api.c ****     {
+ 156:Src/yrt_api.c ****         if ((HAL_GetTick() - startTick) >= 10U)
+ 157:Src/yrt_api.c ****         {
+ 158:Src/yrt_api.c ****             return YRT_CAN_ERROR;
+ 159:Src/yrt_api.c ****         }
+ 160:Src/yrt_api.c ****         YRT_Delay_ms(1U);
+ 161:Src/yrt_api.c ****     }
+ 162:Src/yrt_api.c **** 
+ 163:Src/yrt_api.c ****     if (HAL_CAN_AddTxMessage(can_dev->hcan, can_dev->TxHeader, data, &CAN_TxMailbox) != HAL_OK)
+ 164:Src/yrt_api.c ****     {
+ 165:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+ 166:Src/yrt_api.c ****     }
+ 167:Src/yrt_api.c **** 
+ 168:Src/yrt_api.c ****     startTick = HAL_GetTick();
+ 169:Src/yrt_api.c ****     while (HAL_CAN_IsTxMessagePending(can_dev->hcan, CAN_TxMailbox) != 0U)
+ 170:Src/yrt_api.c ****     {
+ 171:Src/yrt_api.c ****         if ((HAL_GetTick() - startTick) >= 50U)
+ 172:Src/yrt_api.c ****         {
+ 173:Src/yrt_api.c ****             HAL_CAN_AbortTxRequest(can_dev->hcan, CAN_TxMailbox);
+ 174:Src/yrt_api.c ****             return YRT_CAN_ERROR;
+ 175:Src/yrt_api.c ****         }
+ 176:Src/yrt_api.c ****         YRT_Delay_ms(1U);
+ 177:Src/yrt_api.c ****     }
+ 178:Src/yrt_api.c **** 
+ 179:Src/yrt_api.c ****     txOkMask = (CAN_TxMailbox == CAN_TX_MAILBOX0) ? CAN_TSR_TXOK0 :
+ 180:Src/yrt_api.c ****                (CAN_TxMailbox == CAN_TX_MAILBOX1) ? CAN_TSR_TXOK1 : CAN_TSR_TXOK2;
+ 181:Src/yrt_api.c ****     if ((can_dev->hcan->Instance->TSR & txOkMask) == 0U)
+ 182:Src/yrt_api.c ****     {
+ 183:Src/yrt_api.c ****         return YRT_CAN_ERROR;
+ 184:Src/yrt_api.c ****     }
+ 185:Src/yrt_api.c ****     return YRT_OK;
+ 186:Src/yrt_api.c **** }
+ 187:Src/yrt_api.c **** 
+ 188:Src/yrt_api.c **** YRT_ResultCode_t YRT_sendBufferOverCAN(YRT_CAN_DEV *can_dev)
+ 189:Src/yrt_api.c **** {
+ 190:Src/yrt_api.c ****     uint8_t lengthMessage[8] = {0};
+ 191:Src/yrt_api.c ****     lengthMessage[0] = (can_dev->bufferSize >> 8) & 0xFF; // High byte of bufferSize
+ 192:Src/yrt_api.c ****     lengthMessage[1] = can_dev->bufferSize & 0xFF;        // Low byte of bufferSize
+ 193:Src/yrt_api.c **** 
+ 194:Src/yrt_api.c ****     YRT_ResultCode_t result = YRT_CAN_SendMessage(can_dev, lengthMessage);
+ 195:Src/yrt_api.c ****     if (result != YRT_OK)
+ 196:Src/yrt_api.c ****     {
+ 197:Src/yrt_api.c ****         return result;
+ 198:Src/yrt_api.c ****     }
+ 199:Src/yrt_api.c **** 
+ 200:Src/yrt_api.c ****     while (can_dev->bytesSent < can_dev->bufferSize)
+ 201:Src/yrt_api.c ****     {
+ 202:Src/yrt_api.c ****         result = YRT_CAN_sendNextChunk(can_dev);
+ 203:Src/yrt_api.c ****         if (result != YRT_OK)
+ 204:Src/yrt_api.c ****         {
+ 205:Src/yrt_api.c ****             return result;
+ARM GAS  /tmp/ccLkhrSd.s 			page 6
+
+
+ 206:Src/yrt_api.c ****         }
+ 207:Src/yrt_api.c ****     }
+ 208:Src/yrt_api.c ****     can_dev->bytesSent = 0;
+ 209:Src/yrt_api.c **** 
+ 210:Src/yrt_api.c ****     return YRT_OK;
+ 211:Src/yrt_api.c **** }
+ 212:Src/yrt_api.c **** 
+ 213:Src/yrt_api.c **** YRT_ResultCode_t YRT_CAN_sendNextChunk(YRT_CAN_DEV *can_dev)
+ 214:Src/yrt_api.c **** {
+ 215:Src/yrt_api.c ****     uint8_t chunk[8] = {0};
+ 216:Src/yrt_api.c ****     if (can_dev->bytesSent >= can_dev->bufferSize)
+ 217:Src/yrt_api.c ****     {
+ 218:Src/yrt_api.c ****         can_dev->bytesSent = 0;
+ 219:Src/yrt_api.c ****         return YRT_OK; // No more data to send
+ 220:Src/yrt_api.c ****     }
+ 221:Src/yrt_api.c **** 
+ 222:Src/yrt_api.c ****     uint8_t bytesToSend = (can_dev->bufferSize - can_dev->bytesSent) >= YRT_TM_CAN_CHUNK_DATA_SIZE 
+ 223:Src/yrt_api.c ****                               YRT_TM_CAN_CHUNK_DATA_SIZE :
+ 224:Src/yrt_api.c ****                               (can_dev->bufferSize - can_dev->bytesSent);
+ 225:Src/yrt_api.c ****     chunk[0] = (uint8_t)(can_dev->bytesSent / YRT_TM_CAN_CHUNK_DATA_SIZE);
+ 226:Src/yrt_api.c ****     memcpy(&chunk[1], can_dev->buffer + can_dev->bytesSent, bytesToSend);
+ 227:Src/yrt_api.c **** 
+ 228:Src/yrt_api.c ****     YRT_ResultCode_t result = YRT_CAN_SendMessage(can_dev, chunk);
+ 229:Src/yrt_api.c ****     if (result != YRT_OK)
+ 230:Src/yrt_api.c ****     {
+ 231:Src/yrt_api.c ****         return result;
+ 232:Src/yrt_api.c ****     }
+ 233:Src/yrt_api.c **** 
+ 234:Src/yrt_api.c ****     can_dev->bytesSent += bytesToSend;
+ 235:Src/yrt_api.c ****     return YRT_OK;
+ 236:Src/yrt_api.c **** }
+ 237:Src/yrt_api.c **** 
+ 238:Src/yrt_api.c **** #endif
+ 239:Src/yrt_api.c **** 
+ 240:Src/yrt_api.c **** /*---------------- YRT SERIAL COMM--------------*/
+ 241:Src/yrt_api.c **** 
+ 242:Src/yrt_api.c **** void YRT_SERIAL_Send(YRT_SERIAL_DEV *serial, uint8_t *data)
+ 243:Src/yrt_api.c **** {
+  86              		.loc 1 243 1 is_stmt 1 view -0
+  87              		.cfi_startproc
+  88              		@ args = 0, pretend = 0, frame = 0
+  89              		@ frame_needed = 0, uses_anonymous_args = 0
+  90              		.loc 1 243 1 is_stmt 0 view .LVU10
+  91 0000 38B5     		push	{r3, r4, r5, lr}
+  92              	.LCFI2:
+  93              		.cfi_def_cfa_offset 16
+  94              		.cfi_offset 3, -16
+  95              		.cfi_offset 4, -12
+  96              		.cfi_offset 5, -8
+  97              		.cfi_offset 14, -4
+ 244:Src/yrt_api.c ****     if (serial->protocol == YRT_SERIAL_USB)
+  98              		.loc 1 244 5 is_stmt 1 view .LVU11
+  99              		.loc 1 244 15 is_stmt 0 view .LVU12
+ 100 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+ 101              		.loc 1 244 8 view .LVU13
+ 102 0004 012B     		cmp	r3, #1
+ 103 0006 02D0     		beq	.L9
+ARM GAS  /tmp/ccLkhrSd.s 			page 7
+
+
+ 104 0008 0546     		mov	r5, r0
+ 245:Src/yrt_api.c ****     {
+ 246:Src/yrt_api.c ****         CDC_Transmit_FS(data, (uint16_t)strlen((char *)data)); // + (char *)
+ 247:Src/yrt_api.c ****     }
+ 248:Src/yrt_api.c ****     else if (serial->protocol == YRT_SERIAL_UART)
+ 105              		.loc 1 248 10 is_stmt 1 view .LVU14
+ 106              		.loc 1 248 13 is_stmt 0 view .LVU15
+ 107 000a 4BB1     		cbz	r3, .L10
+ 108              	.LVL4:
+ 109              	.L5:
+ 249:Src/yrt_api.c ****     {
+ 250:Src/yrt_api.c ****         HAL_UART_Transmit(serial->huart, data, strlen((char *)data), 100); // + (char *)
+ 251:Src/yrt_api.c ****     }
+ 252:Src/yrt_api.c **** }
+ 110              		.loc 1 252 1 view .LVU16
+ 111 000c 38BD     		pop	{r3, r4, r5, pc}
+ 112              	.LVL5:
+ 113              	.L9:
+ 246:Src/yrt_api.c ****     }
+ 114              		.loc 1 246 9 is_stmt 1 view .LVU17
+ 246:Src/yrt_api.c ****     }
+ 115              		.loc 1 246 41 is_stmt 0 view .LVU18
+ 116 000e 0C46     		mov	r4, r1
+ 117 0010 0846     		mov	r0, r1
+ 118              	.LVL6:
+ 246:Src/yrt_api.c ****     }
+ 119              		.loc 1 246 41 view .LVU19
+ 120 0012 FFF7FEFF 		bl	strlen
+ 121              	.LVL7:
+ 246:Src/yrt_api.c ****     }
+ 122              		.loc 1 246 9 discriminator 1 view .LVU20
+ 123 0016 81B2     		uxth	r1, r0
+ 124 0018 2046     		mov	r0, r4
+ 125 001a FFF7FEFF 		bl	CDC_Transmit_FS
+ 126              	.LVL8:
+ 127 001e F5E7     		b	.L5
+ 128              	.LVL9:
+ 129              	.L10:
+ 250:Src/yrt_api.c ****     }
+ 130              		.loc 1 250 9 is_stmt 1 view .LVU21
+ 250:Src/yrt_api.c ****     }
+ 131              		.loc 1 250 48 is_stmt 0 view .LVU22
+ 132 0020 0C46     		mov	r4, r1
+ 133 0022 0846     		mov	r0, r1
+ 134              	.LVL10:
+ 250:Src/yrt_api.c ****     }
+ 135              		.loc 1 250 48 view .LVU23
+ 136 0024 FFF7FEFF 		bl	strlen
+ 137              	.LVL11:
+ 250:Src/yrt_api.c ****     }
+ 138              		.loc 1 250 9 discriminator 1 view .LVU24
+ 139 0028 6423     		movs	r3, #100
+ 140 002a 82B2     		uxth	r2, r0
+ 141 002c 2146     		mov	r1, r4
+ 142 002e 6868     		ldr	r0, [r5, #4]
+ 143 0030 FFF7FEFF 		bl	HAL_UART_Transmit
+ 144              	.LVL12:
+ARM GAS  /tmp/ccLkhrSd.s 			page 8
+
+
+ 145              		.loc 1 252 1 view .LVU25
+ 146 0034 EAE7     		b	.L5
+ 147              		.cfi_endproc
+ 148              	.LFE144:
+ 150              		.section	.text.YRT_GPIO_SetState,"ax",%progbits
+ 151              		.align	1
+ 152              		.global	YRT_GPIO_SetState
+ 153              		.syntax unified
+ 154              		.thumb
+ 155              		.thumb_func
+ 157              	YRT_GPIO_SetState:
+ 158              	.LVL13:
+ 159              	.LFB145:
+ 253:Src/yrt_api.c **** 
+ 254:Src/yrt_api.c **** /*---------------- YRT LED & BUZZER --------------*/
+ 255:Src/yrt_api.c **** 
+ 256:Src/yrt_api.c **** void YRT_GPIO_SetState(YRT_GPIO *led_buzzer, YRT_DEVICE_STATE state)
+ 257:Src/yrt_api.c **** {
+ 160              		.loc 1 257 1 is_stmt 1 view -0
+ 161              		.cfi_startproc
+ 162              		@ args = 0, pretend = 0, frame = 0
+ 163              		@ frame_needed = 0, uses_anonymous_args = 0
+ 164              		.loc 1 257 1 is_stmt 0 view .LVU27
+ 165 0000 08B5     		push	{r3, lr}
+ 166              	.LCFI3:
+ 167              		.cfi_def_cfa_offset 8
+ 168              		.cfi_offset 3, -8
+ 169              		.cfi_offset 14, -4
+ 258:Src/yrt_api.c ****     if (led_buzzer->opMode == YRT_MODE_INACTIVE)
+ 170              		.loc 1 258 5 is_stmt 1 view .LVU28
+ 171              		.loc 1 258 19 is_stmt 0 view .LVU29
+ 172 0002 C379     		ldrb	r3, [r0, #7]	@ zero_extendqisi2
+ 173              		.loc 1 258 8 view .LVU30
+ 174 0004 012B     		cmp	r3, #1
+ 175 0006 15D0     		beq	.L11
+ 259:Src/yrt_api.c ****         return;
+ 260:Src/yrt_api.c **** 
+ 261:Src/yrt_api.c ****     switch (state)
+ 176              		.loc 1 261 5 is_stmt 1 view .LVU31
+ 177 0008 0129     		cmp	r1, #1
+ 178 000a 09D0     		beq	.L13
+ 179 000c 0229     		cmp	r1, #2
+ 180 000e 0FD0     		beq	.L14
+ 181 0010 81B9     		cbnz	r1, .L11
+ 262:Src/yrt_api.c ****     {
+ 263:Src/yrt_api.c ****     case YRT_OFF:
+ 264:Src/yrt_api.c ****         led_buzzer->state = YRT_OFF;
+ 182              		.loc 1 264 9 view .LVU32
+ 183              		.loc 1 264 27 is_stmt 0 view .LVU33
+ 184 0012 8171     		strb	r1, [r0, #6]
+ 265:Src/yrt_api.c ****         HAL_GPIO_WritePin(led_buzzer->port, led_buzzer->pin, state);
+ 185              		.loc 1 265 9 is_stmt 1 view .LVU34
+ 186 0014 0A46     		mov	r2, r1
+ 187 0016 8188     		ldrh	r1, [r0, #4]
+ 188              	.LVL14:
+ 189              		.loc 1 265 9 is_stmt 0 view .LVU35
+ 190 0018 0068     		ldr	r0, [r0]
+ARM GAS  /tmp/ccLkhrSd.s 			page 9
+
+
+ 191              	.LVL15:
+ 192              		.loc 1 265 9 view .LVU36
+ 193 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 194              	.LVL16:
+ 266:Src/yrt_api.c ****         break;
+ 195              		.loc 1 266 9 is_stmt 1 view .LVU37
+ 196 001e 09E0     		b	.L11
+ 197              	.LVL17:
+ 198              	.L13:
+ 267:Src/yrt_api.c ****     case YRT_ON:
+ 268:Src/yrt_api.c ****         led_buzzer->state = YRT_ON;
+ 199              		.loc 1 268 9 view .LVU38
+ 200              		.loc 1 268 27 is_stmt 0 view .LVU39
+ 201 0020 0123     		movs	r3, #1
+ 202 0022 8371     		strb	r3, [r0, #6]
+ 269:Src/yrt_api.c ****         HAL_GPIO_WritePin(led_buzzer->port, led_buzzer->pin, state);
+ 203              		.loc 1 269 9 is_stmt 1 view .LVU40
+ 204 0024 0A46     		mov	r2, r1
+ 205 0026 8188     		ldrh	r1, [r0, #4]
+ 206              	.LVL18:
+ 207              		.loc 1 269 9 is_stmt 0 view .LVU41
+ 208 0028 0068     		ldr	r0, [r0]
+ 209              	.LVL19:
+ 210              		.loc 1 269 9 view .LVU42
+ 211 002a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 212              	.LVL20:
+ 270:Src/yrt_api.c ****         break;
+ 213              		.loc 1 270 9 is_stmt 1 view .LVU43
+ 214 002e 01E0     		b	.L11
+ 215              	.LVL21:
+ 216              	.L14:
+ 271:Src/yrt_api.c ****     case YRT_BLINK:
+ 272:Src/yrt_api.c ****         led_buzzer->state = YRT_BLINK;
+ 217              		.loc 1 272 9 view .LVU44
+ 218              		.loc 1 272 27 is_stmt 0 view .LVU45
+ 219 0030 0223     		movs	r3, #2
+ 220 0032 8371     		strb	r3, [r0, #6]
+ 273:Src/yrt_api.c ****         break;
+ 221              		.loc 1 273 9 is_stmt 1 view .LVU46
+ 222              	.LVL22:
+ 223              	.L11:
+ 274:Src/yrt_api.c ****     }
+ 275:Src/yrt_api.c **** }
+ 224              		.loc 1 275 1 is_stmt 0 view .LVU47
+ 225 0034 08BD     		pop	{r3, pc}
+ 226              		.cfi_endproc
+ 227              	.LFE145:
+ 229              		.section	.text.YRT_GPIO_Blink,"ax",%progbits
+ 230              		.align	1
+ 231              		.global	YRT_GPIO_Blink
+ 232              		.syntax unified
+ 233              		.thumb
+ 234              		.thumb_func
+ 236              	YRT_GPIO_Blink:
+ 237              	.LFB146:
+ 276:Src/yrt_api.c **** 
+ 277:Src/yrt_api.c **** void YRT_GPIO_Blink(YRT_LED_BUZZER_DEV led_buzzer_dev)
+ARM GAS  /tmp/ccLkhrSd.s 			page 10
+
+
+ 278:Src/yrt_api.c **** {
+ 238              		.loc 1 278 1 is_stmt 1 view -0
+ 239              		.cfi_startproc
+ 240              		@ args = 24, pretend = 16, frame = 0
+ 241              		@ frame_needed = 0, uses_anonymous_args = 0
+ 242 0000 84B0     		sub	sp, sp, #16
+ 243              	.LCFI4:
+ 244              		.cfi_def_cfa_offset 16
+ 245 0002 08B5     		push	{r3, lr}
+ 246              	.LCFI5:
+ 247              		.cfi_def_cfa_offset 24
+ 248              		.cfi_offset 3, -24
+ 249              		.cfi_offset 14, -20
+ 250 0004 0DF1080C 		add	ip, sp, #8
+ 251 0008 8CE80F00 		stm	ip, {r0, r1, r2, r3}
+ 279:Src/yrt_api.c ****     yrt_time.current_ms = YRT_GetTime_ms();
+ 252              		.loc 1 279 5 view .LVU49
+ 253              		.loc 1 279 27 is_stmt 0 view .LVU50
+ 254 000c FFF7FEFF 		bl	YRT_GetTime_ms
+ 255              	.LVL23:
+ 256              		.loc 1 279 25 discriminator 1 view .LVU51
+ 257 0010 184B     		ldr	r3, .L24
+ 258 0012 1860     		str	r0, [r3]
+ 280:Src/yrt_api.c ****     if (yrt_time.current_ms - yrt_time.previous_ms > yrt_time.interval)
+ 259              		.loc 1 280 5 is_stmt 1 view .LVU52
+ 260              		.loc 1 280 39 is_stmt 0 view .LVU53
+ 261 0014 5A68     		ldr	r2, [r3, #4]
+ 262              		.loc 1 280 29 view .LVU54
+ 263 0016 801A     		subs	r0, r0, r2
+ 264              		.loc 1 280 62 view .LVU55
+ 265 0018 9B89     		ldrh	r3, [r3, #12]
+ 266              		.loc 1 280 8 view .LVU56
+ 267 001a 9842     		cmp	r0, r3
+ 268 001c 0BD9     		bls	.L16
+ 281:Src/yrt_api.c ****     {
+ 282:Src/yrt_api.c ****         if (led_buzzer_dev.usrLed1.state == YRT_BLINK)
+ 269              		.loc 1 282 9 is_stmt 1 view .LVU57
+ 270              		.loc 1 282 35 is_stmt 0 view .LVU58
+ 271 001e 9DF80E30 		ldrb	r3, [sp, #14]	@ zero_extendqisi2
+ 272              		.loc 1 282 12 view .LVU59
+ 273 0022 022B     		cmp	r3, #2
+ 274 0024 0BD0     		beq	.L21
+ 275              	.L18:
+ 283:Src/yrt_api.c ****         {
+ 284:Src/yrt_api.c ****             HAL_GPIO_TogglePin(led_buzzer_dev.usrLed1.port, led_buzzer_dev.usrLed1.pin);
+ 285:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 286:Src/yrt_api.c ****         }
+ 287:Src/yrt_api.c ****         if (led_buzzer_dev.usrLed2.state == YRT_BLINK)
+ 276              		.loc 1 287 9 is_stmt 1 view .LVU60
+ 277              		.loc 1 287 35 is_stmt 0 view .LVU61
+ 278 0026 9DF81630 		ldrb	r3, [sp, #22]	@ zero_extendqisi2
+ 279              		.loc 1 287 12 view .LVU62
+ 280 002a 022B     		cmp	r3, #2
+ 281 002c 10D0     		beq	.L22
+ 282              	.L19:
+ 288:Src/yrt_api.c ****         {
+ 289:Src/yrt_api.c ****             HAL_GPIO_TogglePin(led_buzzer_dev.usrLed2.port, led_buzzer_dev.usrLed2.pin);
+ARM GAS  /tmp/ccLkhrSd.s 			page 11
+
+
+ 290:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 291:Src/yrt_api.c ****         }
+ 292:Src/yrt_api.c ****         if (led_buzzer_dev.buzzer.state == YRT_BLINK)
+ 283              		.loc 1 292 9 is_stmt 1 view .LVU63
+ 284              		.loc 1 292 34 is_stmt 0 view .LVU64
+ 285 002e 9DF81E30 		ldrb	r3, [sp, #30]	@ zero_extendqisi2
+ 286              		.loc 1 292 12 view .LVU65
+ 287 0032 022B     		cmp	r3, #2
+ 288 0034 15D0     		beq	.L23
+ 289              	.L16:
+ 293:Src/yrt_api.c ****         {
+ 294:Src/yrt_api.c ****             HAL_GPIO_TogglePin(led_buzzer_dev.buzzer.port, led_buzzer_dev.buzzer.pin);
+ 295:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 296:Src/yrt_api.c ****         }
+ 297:Src/yrt_api.c ****     }
+ 298:Src/yrt_api.c **** }
+ 290              		.loc 1 298 1 view .LVU66
+ 291 0036 BDE80840 		pop	{r3, lr}
+ 292              	.LCFI6:
+ 293              		.cfi_remember_state
+ 294              		.cfi_restore 14
+ 295              		.cfi_restore 3
+ 296              		.cfi_def_cfa_offset 16
+ 297 003a 04B0     		add	sp, sp, #16
+ 298              	.LCFI7:
+ 299              		.cfi_def_cfa_offset 0
+ 300 003c 7047     		bx	lr
+ 301              	.L21:
+ 302              	.LCFI8:
+ 303              		.cfi_restore_state
+ 284:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 304              		.loc 1 284 13 is_stmt 1 view .LVU67
+ 305 003e BDF80C10 		ldrh	r1, [sp, #12]
+ 306 0042 0298     		ldr	r0, [sp, #8]
+ 307 0044 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 308              	.LVL24:
+ 285:Src/yrt_api.c ****         }
+ 309              		.loc 1 285 13 view .LVU68
+ 285:Src/yrt_api.c ****         }
+ 310              		.loc 1 285 44 is_stmt 0 view .LVU69
+ 311 0048 0A4B     		ldr	r3, .L24
+ 312 004a 1A68     		ldr	r2, [r3]
+ 285:Src/yrt_api.c ****         }
+ 313              		.loc 1 285 34 view .LVU70
+ 314 004c 5A60     		str	r2, [r3, #4]
+ 315 004e EAE7     		b	.L18
+ 316              	.L22:
+ 289:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 317              		.loc 1 289 13 is_stmt 1 view .LVU71
+ 318 0050 BDF81410 		ldrh	r1, [sp, #20]
+ 319 0054 0498     		ldr	r0, [sp, #16]
+ 320 0056 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 321              	.LVL25:
+ 290:Src/yrt_api.c ****         }
+ 322              		.loc 1 290 13 view .LVU72
+ 290:Src/yrt_api.c ****         }
+ 323              		.loc 1 290 44 is_stmt 0 view .LVU73
+ARM GAS  /tmp/ccLkhrSd.s 			page 12
+
+
+ 324 005a 064B     		ldr	r3, .L24
+ 325 005c 1A68     		ldr	r2, [r3]
+ 290:Src/yrt_api.c ****         }
+ 326              		.loc 1 290 34 view .LVU74
+ 327 005e 5A60     		str	r2, [r3, #4]
+ 328 0060 E5E7     		b	.L19
+ 329              	.L23:
+ 294:Src/yrt_api.c ****             yrt_time.previous_ms = yrt_time.current_ms;
+ 330              		.loc 1 294 13 is_stmt 1 view .LVU75
+ 331 0062 BDF81C10 		ldrh	r1, [sp, #28]
+ 332 0066 0698     		ldr	r0, [sp, #24]
+ 333 0068 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 334              	.LVL26:
+ 295:Src/yrt_api.c ****         }
+ 335              		.loc 1 295 13 view .LVU76
+ 295:Src/yrt_api.c ****         }
+ 336              		.loc 1 295 44 is_stmt 0 view .LVU77
+ 337 006c 014B     		ldr	r3, .L24
+ 338 006e 1A68     		ldr	r2, [r3]
+ 295:Src/yrt_api.c ****         }
+ 339              		.loc 1 295 34 view .LVU78
+ 340 0070 5A60     		str	r2, [r3, #4]
+ 341              		.loc 1 298 1 view .LVU79
+ 342 0072 E0E7     		b	.L16
+ 343              	.L25:
+ 344              		.align	2
+ 345              	.L24:
+ 346 0074 00000000 		.word	yrt_time
+ 347              		.cfi_endproc
+ 348              	.LFE146:
+ 350              		.section	.text.YRT_CalculateAltitude,"ax",%progbits
+ 351              		.align	1
+ 352              		.global	YRT_CalculateAltitude
+ 353              		.syntax unified
+ 354              		.thumb
+ 355              		.thumb_func
+ 357              	YRT_CalculateAltitude:
+ 358              	.LVL27:
+ 359              	.LFB147:
+ 299:Src/yrt_api.c **** 
+ 300:Src/yrt_api.c **** #if YRT_IS_BUZZER_ENABLED
+ 301:Src/yrt_api.c **** void playDot(YRT_LED_BUZZER_DEV *led_buzzer_dev)
+ 302:Src/yrt_api.c **** {
+ 303:Src/yrt_api.c ****     YRT_GPIO_SetState(&led_buzzer_dev->buzzer, YRT_ON);
+ 304:Src/yrt_api.c ****     YRT_Delay_ms(DOT_DURATION); // Dot duration
+ 305:Src/yrt_api.c ****     YRT_GPIO_SetState(&led_buzzer_dev->buzzer, YRT_OFF);
+ 306:Src/yrt_api.c ****     YRT_Delay_ms(SYMBOL_GAP); // Gap between symbols
+ 307:Src/yrt_api.c **** }
+ 308:Src/yrt_api.c **** 
+ 309:Src/yrt_api.c **** void playDash(YRT_LED_BUZZER_DEV *led_buzzer_dev)
+ 310:Src/yrt_api.c **** {
+ 311:Src/yrt_api.c ****     YRT_GPIO_SetState(&led_buzzer_dev->buzzer, YRT_ON);
+ 312:Src/yrt_api.c ****     YRT_Delay_ms(DASH_DURATION); // Dash duration
+ 313:Src/yrt_api.c ****     YRT_GPIO_SetState(&led_buzzer_dev->buzzer, YRT_OFF);
+ 314:Src/yrt_api.c ****     YRT_Delay_ms(SYMBOL_GAP); // Gap between symbols
+ 315:Src/yrt_api.c **** }
+ 316:Src/yrt_api.c **** 
+ARM GAS  /tmp/ccLkhrSd.s 			page 13
+
+
+ 317:Src/yrt_api.c **** void playMorseCode(YRT_LED_BUZZER_DEV *led_buzzer_dev, const char *pattern)
+ 318:Src/yrt_api.c **** {
+ 319:Src/yrt_api.c ****     if (led_buzzer_dev->buzzer.opMode == YRT_MODE_INACTIVE)
+ 320:Src/yrt_api.c ****         return;
+ 321:Src/yrt_api.c **** 
+ 322:Src/yrt_api.c ****     while (*pattern)
+ 323:Src/yrt_api.c ****     {
+ 324:Src/yrt_api.c ****         switch (*pattern)
+ 325:Src/yrt_api.c ****         {
+ 326:Src/yrt_api.c ****         case '.':
+ 327:Src/yrt_api.c ****             playDot(led_buzzer_dev);
+ 328:Src/yrt_api.c ****             break;
+ 329:Src/yrt_api.c ****         case '-':
+ 330:Src/yrt_api.c ****             playDash(led_buzzer_dev);
+ 331:Src/yrt_api.c ****             break;
+ 332:Src/yrt_api.c ****         default:
+ 333:Src/yrt_api.c ****             break;
+ 334:Src/yrt_api.c ****         }
+ 335:Src/yrt_api.c ****         pattern++;
+ 336:Src/yrt_api.c ****     }
+ 337:Src/yrt_api.c ****     YRT_Delay_ms(LETTER_GAP); // Gap between letters
+ 338:Src/yrt_api.c **** }
+ 339:Src/yrt_api.c **** 
+ 340:Src/yrt_api.c **** // | Error Code           | LED1 State | LED2 State | Buzzer State | Description               |
+ 341:Src/yrt_api.c **** // |----------------------|------------|------------|--------------|---------------------------|
+ 342:Src/yrt_api.c **** // | YRT_OK               | Off        | Off        | Off          | No error                  |
+ 343:Src/yrt_api.c **** // | YRT_COMM_ERROR       | On         | Off        | Off          | Communication error       |
+ 344:Src/yrt_api.c **** // | YRT_IMU_ERROR        | Off        | On         | Off          | IMU error                 |
+ 345:Src/yrt_api.c **** // | YRT_IMU_HARD_ERROR   | Blink      | Off        | Off          | IMU hardware error        |
+ 346:Src/yrt_api.c **** // | YRT_BARO_ERROR       | On         | On         | Off          | Barometer error           |
+ 347:Src/yrt_api.c **** // | YRT_BARO_HARD_ERROR  | Blink      | On         | Off          | Barometer hardware error  |
+ 348:Src/yrt_api.c **** // | YRT_CAN_ERROR        | Off        | Blink      | Off          | CAN bus error             |
+ 349:Src/yrt_api.c **** // | YRT_SD_ERROR         | Blink      | Blink      | Off          | SD card error             |
+ 350:Src/yrt_api.c **** void YRT_ErrorHandler(YRT_LED_BUZZER_DEV *led_buzzer_dev)
+ 351:Src/yrt_api.c **** {
+ 352:Src/yrt_api.c ****     switch (yrt_rslt)
+ 353:Src/yrt_api.c ****     {
+ 354:Src/yrt_api.c ****     case YRT_OK:
+ 355:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_OFF);
+ 356:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_OFF);
+ 357:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('O')].pattern);
+ 358:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('K')].pattern);
+ 359:Src/yrt_api.c ****         break;
+ 360:Src/yrt_api.c ****     case YRT_COMM_ERROR:
+ 361:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_ON);
+ 362:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_OFF);
+ 363:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 364:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('A')].pattern);
+ 365:Src/yrt_api.c ****         break;
+ 366:Src/yrt_api.c ****     case YRT_IMU_ERROR:
+ 367:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_OFF);
+ 368:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_ON);
+ 369:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 370:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('I')].pattern);
+ 371:Src/yrt_api.c ****         break;
+ 372:Src/yrt_api.c ****     case YRT_IMU_HARD_ERROR:
+ 373:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_BLINK);
+ARM GAS  /tmp/ccLkhrSd.s 			page 14
+
+
+ 374:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_OFF);
+ 375:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 376:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('I')].pattern);
+ 377:Src/yrt_api.c ****         break;
+ 378:Src/yrt_api.c ****     case YRT_BARO_ERROR:
+ 379:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_ON);
+ 380:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_ON);
+ 381:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 382:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('B')].pattern);
+ 383:Src/yrt_api.c ****         break;
+ 384:Src/yrt_api.c ****     case YRT_BARO_HARD_ERROR:
+ 385:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_BLINK);
+ 386:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_ON);
+ 387:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 388:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('B')].pattern);
+ 389:Src/yrt_api.c ****         break;
+ 390:Src/yrt_api.c ****     case YRT_CAN_ERROR:
+ 391:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_OFF);
+ 392:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_BLINK);
+ 393:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 394:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('C')].pattern);
+ 395:Src/yrt_api.c ****         break;
+ 396:Src/yrt_api.c ****     case YRT_SD_ERROR:
+ 397:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed1, YRT_BLINK);
+ 398:Src/yrt_api.c ****         YRT_GPIO_SetState(&led_buzzer_dev->usrLed2, YRT_BLINK);
+ 399:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('E')].pattern);
+ 400:Src/yrt_api.c ****         playMorseCode(led_buzzer_dev, morseCodeTable[getLetterIndex('S')].pattern);
+ 401:Src/yrt_api.c ****         break;
+ 402:Src/yrt_api.c ****     }
+ 403:Src/yrt_api.c **** }
+ 404:Src/yrt_api.c **** #endif
+ 405:Src/yrt_api.c **** /*-------------- I2C & FMPI2C--------------------- */
+ 406:Src/yrt_api.c **** 
+ 407:Src/yrt_api.c **** #ifdef HAL_I2C_ERROR_NONE
+ 408:Src/yrt_api.c **** uint8_t YRT_ScanI2CDevices(I2C_HandleTypeDef *hi2c, uint8_t *devices)
+ 409:Src/yrt_api.c **** {
+ 410:Src/yrt_api.c ****     uint8_t i = 0;
+ 411:Src/yrt_api.c ****     uint8_t device_count = 0;
+ 412:Src/yrt_api.c ****     for (i = 0; i < 0xFF; i++)
+ 413:Src/yrt_api.c ****     {
+ 414:Src/yrt_api.c ****         if (HAL_I2C_IsDeviceReady(hi2c, i, 2, 10) == HAL_OK)
+ 415:Src/yrt_api.c ****         {
+ 416:Src/yrt_api.c ****             devices[device_count] = i >> 1;
+ 417:Src/yrt_api.c ****             device_count++;
+ 418:Src/yrt_api.c ****         }
+ 419:Src/yrt_api.c ****     }
+ 420:Src/yrt_api.c ****     return device_count;
+ 421:Src/yrt_api.c **** }
+ 422:Src/yrt_api.c **** 
+ 423:Src/yrt_api.c **** #endif
+ 424:Src/yrt_api.c **** 
+ 425:Src/yrt_api.c **** // uint8_t YRT_ScanFMPI2CDevices(FMPI2C_HandleTypeDef *fmphi2c, uint8_t *devices)
+ 426:Src/yrt_api.c **** //{
+ 427:Src/yrt_api.c **** //     uint8_t i = 0;
+ 428:Src/yrt_api.c **** //     uint8_t device_count = 0;
+ 429:Src/yrt_api.c **** //     for (i = 0; i < 0xFF; i++)
+ 430:Src/yrt_api.c **** //     {
+ARM GAS  /tmp/ccLkhrSd.s 			page 15
+
+
+ 431:Src/yrt_api.c **** //         if (HAL_FMPI2C_IsDeviceReady(fmphi2c, i, 2, 10) == HAL_OK)
+ 432:Src/yrt_api.c **** //         {
+ 433:Src/yrt_api.c **** //             devices[device_count] = i >> 1;
+ 434:Src/yrt_api.c **** //             device_count++;
+ 435:Src/yrt_api.c **** //         }
+ 436:Src/yrt_api.c **** //     }
+ 437:Src/yrt_api.c **** //     return device_count;
+ 438:Src/yrt_api.c **** // }
+ 439:Src/yrt_api.c **** 
+ 440:Src/yrt_api.c **** #if YRT_IS_SD_ENABLED
+ 441:Src/yrt_api.c **** /*-------------- YRT SD------------------*/
+ 442:Src/yrt_api.c **** FATFS fs; // file system
+ 443:Src/yrt_api.c **** FIL fil;  // File
+ 444:Src/yrt_api.c **** FILINFO fno;
+ 445:Src/yrt_api.c **** FRESULT fresult; // result
+ 446:Src/yrt_api.c **** UINT br, bw;
+ 447:Src/yrt_api.c **** 
+ 448:Src/yrt_api.c **** uint8_t sdInitBuffer[] = "--SD Card Logging Process Has Been Initiated--\n";
+ 449:Src/yrt_api.c **** uint8_t sdLogBuffer[200];
+ 450:Src/yrt_api.c **** 
+ 451:Src/yrt_api.c **** /*!
+ 452:Src/yrt_api.c ****  * @brief Function for initialize sd card
+ 453:Src/yrt_api.c ****  */
+ 454:Src/yrt_api.c **** FRESULT YRT_SD_Init(void)
+ 455:Src/yrt_api.c **** {
+ 456:Src/yrt_api.c ****     if ((fresult = f_mount(&fs, "", 1)) == FR_OK)
+ 457:Src/yrt_api.c ****     {
+ 458:Src/yrt_api.c ****         if ((fresult = f_open(&fil, "obc_log.txt", FA_OPEN_APPEND | FA_WRITE)) == FR_OK)
+ 459:Src/yrt_api.c ****         {
+ 460:Src/yrt_api.c ****             if ((fresult = f_write(&fil, sdInitBuffer, strlen(sdInitBuffer), &bw)) == FR_OK)
+ 461:Src/yrt_api.c ****             {
+ 462:Src/yrt_api.c ****                 f_close(&fil);
+ 463:Src/yrt_api.c ****             }
+ 464:Src/yrt_api.c ****             else
+ 465:Src/yrt_api.c ****                 return fresult;
+ 466:Src/yrt_api.c ****         }
+ 467:Src/yrt_api.c ****         else
+ 468:Src/yrt_api.c ****             return fresult;
+ 469:Src/yrt_api.c ****     }
+ 470:Src/yrt_api.c ****     else
+ 471:Src/yrt_api.c ****         return fresult; // There will be a sd_errorHandler() function
+ 472:Src/yrt_api.c **** 
+ 473:Src/yrt_api.c ****     return fresult;
+ 474:Src/yrt_api.c **** }
+ 475:Src/yrt_api.c **** 
+ 476:Src/yrt_api.c **** /*!
+ 477:Src/yrt_api.c ****  * @brief Function for writing given data to sd card
+ 478:Src/yrt_api.c ****  */
+ 479:Src/yrt_api.c **** void YRT_SD_Write(uint8_t *data_buffer)
+ 480:Src/yrt_api.c **** {
+ 481:Src/yrt_api.c ****     f_open(&fil, "obc_log.txt", FA_OPEN_APPEND | FA_WRITE);
+ 482:Src/yrt_api.c ****     if (fresult != YRT_OK)
+ 483:Src/yrt_api.c ****     {
+ 484:Src/yrt_api.c ****         return;
+ 485:Src/yrt_api.c ****     }
+ 486:Src/yrt_api.c ****     f_write(&fil, data_buffer, strlen(data_buffer), &bw);
+ 487:Src/yrt_api.c ****     f_close(&fil);
+ARM GAS  /tmp/ccLkhrSd.s 			page 16
+
+
+ 488:Src/yrt_api.c **** }
+ 489:Src/yrt_api.c **** #endif
+ 490:Src/yrt_api.c **** 
+ 491:Src/yrt_api.c **** /*-------------- BARO ------------------*/
+ 492:Src/yrt_api.c **** 
+ 493:Src/yrt_api.c **** float YRT_CalculateAltitude(float p, float pi, float ti)
+ 494:Src/yrt_api.c **** {
+ 360              		.loc 1 494 1 is_stmt 1 view -0
+ 361              		.cfi_startproc
+ 362              		@ args = 0, pretend = 0, frame = 0
+ 363              		@ frame_needed = 0, uses_anonymous_args = 0
+ 364              		.loc 1 494 1 is_stmt 0 view .LVU81
+ 365 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 366              	.LCFI9:
+ 367              		.cfi_def_cfa_offset 24
+ 368              		.cfi_offset 3, -24
+ 369              		.cfi_offset 4, -20
+ 370              		.cfi_offset 5, -16
+ 371              		.cfi_offset 6, -12
+ 372              		.cfi_offset 7, -8
+ 373              		.cfi_offset 14, -4
+ 374 0002 2DED028B 		vpush.64	{d8}
+ 375              	.LCFI10:
+ 376              		.cfi_def_cfa_offset 32
+ 377              		.cfi_offset 80, -32
+ 378              		.cfi_offset 81, -28
+ 379 0006 B0EE408A 		vmov.f32	s16, s0
+ 380 000a F0EE608A 		vmov.f32	s17, s1
+ 381 000e 11EE100A 		vmov	r0, s2
+ 495:Src/yrt_api.c ****     const float R = 287.05;  // Specific gas constant for dry air (J/(kg*K))
+ 382              		.loc 1 495 5 is_stmt 1 view .LVU82
+ 383              	.LVL28:
+ 496:Src/yrt_api.c ****     const float L = 0.0065;  // Temperature lapse rate (K/m)
+ 384              		.loc 1 496 5 view .LVU83
+ 497:Src/yrt_api.c ****     const float g = 9.80665; // Acceleration due to gravity (m/s^2)
+ 385              		.loc 1 497 5 view .LVU84
+ 498:Src/yrt_api.c ****     // #define p11 214.225  // Standard pressure at 11 km (Pa)
+ 499:Src/yrt_api.c **** 
+ 500:Src/yrt_api.c ****     const float MOLAR_MASS = 0.0289644;             // Molar mass of Earth's air in kg/mol
+ 386              		.loc 1 500 5 view .LVU85
+ 501:Src/yrt_api.c ****     const float UNIVERSAL_GAS_CONSTANT = 8.3144598; // Universal gas constant in J/(mol·K)
+ 387              		.loc 1 501 5 view .LVU86
+ 502:Src/yrt_api.c **** 
+ 503:Src/yrt_api.c ****     float alt = (ti + 273.15) / L * (1 - pow(p / pi, R * L / g));
+ 388              		.loc 1 503 5 view .LVU87
+ 389              		.loc 1 503 21 is_stmt 0 view .LVU88
+ 390 0012 FFF7FEFF 		bl	__aeabi_f2d
+ 391              	.LVL29:
+ 392              		.loc 1 503 21 view .LVU89
+ 393 0016 44A3     		adr	r3, .L32+48
+ 394 0018 D3E90023 		ldrd	r2, [r3]
+ 395 001c FFF7FEFF 		bl	__aeabi_dadd
+ 396              	.LVL30:
+ 397 0020 0646     		mov	r6, r0
+ 398 0022 0F46     		mov	r7, r1
+ 399              		.loc 1 503 31 view .LVU90
+ 400 0024 42A3     		adr	r3, .L32+56
+ARM GAS  /tmp/ccLkhrSd.s 			page 17
+
+
+ 401 0026 D3E90023 		ldrd	r2, [r3]
+ 402 002a FFF7FEFF 		bl	__aeabi_ddiv
+ 403              	.LVL31:
+ 404 002e 0446     		mov	r4, r0
+ 405 0030 0D46     		mov	r5, r1
+ 406              		.loc 1 503 42 view .LVU91
+ 407 0032 C8EE287A 		vdiv.f32	s15, s16, s17
+ 408 0036 17EE900A 		vmov	r0, s15
+ 409 003a FFF7FEFF 		bl	__aeabi_f2d
+ 410              	.LVL32:
+ 411 003e 9FED2E1B 		vldr.64	d1, .L32
+ 412 0042 41EC100B 		vmov	d0, r0, r1
+ 413 0046 FFF7FEFF 		bl	pow
+ 414              	.LVL33:
+ 415 004a 53EC102B 		vmov	r2, r3, d0
+ 416              		.loc 1 503 40 discriminator 1 view .LVU92
+ 417 004e 0020     		movs	r0, #0
+ 418 0050 3349     		ldr	r1, .L32+40
+ 419 0052 FFF7FEFF 		bl	__aeabi_dsub
+ 420              	.LVL34:
+ 421 0056 0246     		mov	r2, r0
+ 422 0058 0B46     		mov	r3, r1
+ 423              		.loc 1 503 35 discriminator 1 view .LVU93
+ 424 005a 2046     		mov	r0, r4
+ 425 005c 2946     		mov	r1, r5
+ 426 005e FFF7FEFF 		bl	__aeabi_dmul
+ 427              	.LVL35:
+ 428              		.loc 1 503 11 discriminator 1 view .LVU94
+ 429 0062 FFF7FEFF 		bl	__aeabi_d2f
+ 430              	.LVL36:
+ 431 0066 00EE100A 		vmov	s0, r0
+ 432              	.LVL37:
+ 504:Src/yrt_api.c **** 
+ 505:Src/yrt_api.c ****     // Calculate altitude above 11km
+ 506:Src/yrt_api.c ****     // temperature set to -56.5c(216.65K) as simulations shows this in 11km
+ 507:Src/yrt_api.c ****     if (alt > 11000)
+ 433              		.loc 1 507 5 is_stmt 1 view .LVU95
+ 434              		.loc 1 507 8 is_stmt 0 view .LVU96
+ 435 006a DFED2E7A 		vldr.32	s15, .L32+44
+ 436 006e B4EEE70A 		vcmpe.f32	s0, s15
+ 437 0072 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 438 0076 02DC     		bgt	.L31
+ 439              	.L26:
+ 508:Src/yrt_api.c ****     {
+ 509:Src/yrt_api.c ****         // calculate 11km pressure. It not constant due to ti
+ 510:Src/yrt_api.c ****         const float exponent = (g * MOLAR_MASS) / (UNIVERSAL_GAS_CONSTANT * L);
+ 511:Src/yrt_api.c ****         const float p11 = pi * pow((1 - (L * 11000) / (ti + 273.15)), exponent);
+ 512:Src/yrt_api.c **** 
+ 513:Src/yrt_api.c ****         // float T = (ti + 273.15 ) - L * 11000;
+ 514:Src/yrt_api.c ****         // float p11 = pi * pow((T / (ti + 273.15 )), (-g * M_E / (R * L)));
+ 515:Src/yrt_api.c ****         alt = 11000 + (R * 216.65 / g) * log(p11 / p);
+ 516:Src/yrt_api.c ****     }
+ 517:Src/yrt_api.c ****     return alt;
+ 518:Src/yrt_api.c **** }
+ 440              		.loc 1 518 1 view .LVU97
+ 441 0078 BDEC028B 		vldm	sp!, {d8}
+ 442              	.LCFI11:
+ARM GAS  /tmp/ccLkhrSd.s 			page 18
+
+
+ 443              		.cfi_remember_state
+ 444              		.cfi_restore 80
+ 445              		.cfi_restore 81
+ 446              		.cfi_def_cfa_offset 24
+ 447              	.LVL38:
+ 448              		.loc 1 518 1 view .LVU98
+ 449 007c F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 450              	.LVL39:
+ 451              	.L31:
+ 452              	.LCFI12:
+ 453              		.cfi_restore_state
+ 454              	.LBB2:
+ 510:Src/yrt_api.c ****         const float p11 = pi * pow((1 - (L * 11000) / (ti + 273.15)), exponent);
+ 455              		.loc 1 510 9 is_stmt 1 view .LVU99
+ 511:Src/yrt_api.c **** 
+ 456              		.loc 1 511 9 view .LVU100
+ 511:Src/yrt_api.c **** 
+ 457              		.loc 1 511 53 is_stmt 0 view .LVU101
+ 458 007e 3246     		mov	r2, r6
+ 459 0080 3B46     		mov	r3, r7
+ 460 0082 1FA1     		adr	r1, .L32+8
+ 461 0084 D1E90001 		ldrd	r0, [r1]
+ 462              	.LVL40:
+ 511:Src/yrt_api.c **** 
+ 463              		.loc 1 511 53 view .LVU102
+ 464 0088 FFF7FEFF 		bl	__aeabi_ddiv
+ 465              	.LVL41:
+ 511:Src/yrt_api.c **** 
+ 466              		.loc 1 511 53 view .LVU103
+ 467 008c 0246     		mov	r2, r0
+ 468 008e 0B46     		mov	r3, r1
+ 511:Src/yrt_api.c **** 
+ 469              		.loc 1 511 32 view .LVU104
+ 470 0090 0020     		movs	r0, #0
+ 471 0092 2349     		ldr	r1, .L32+40
+ 472 0094 FFF7FEFF 		bl	__aeabi_dsub
+ 473              	.LVL42:
+ 474 0098 9FED1B1B 		vldr.64	d1, .L32+16
+ 475 009c 41EC100B 		vmov	d0, r0, r1
+ 476 00a0 FFF7FEFF 		bl	pow
+ 477              	.LVL43:
+ 478 00a4 55EC104B 		vmov	r4, r5, d0
+ 511:Src/yrt_api.c **** 
+ 479              		.loc 1 511 30 view .LVU105
+ 480 00a8 18EE900A 		vmov	r0, s17
+ 481 00ac FFF7FEFF 		bl	__aeabi_f2d
+ 482              	.LVL44:
+ 511:Src/yrt_api.c **** 
+ 483              		.loc 1 511 30 discriminator 1 view .LVU106
+ 484 00b0 2246     		mov	r2, r4
+ 485 00b2 2B46     		mov	r3, r5
+ 486 00b4 FFF7FEFF 		bl	__aeabi_dmul
+ 487              	.LVL45:
+ 511:Src/yrt_api.c **** 
+ 488              		.loc 1 511 21 discriminator 1 view .LVU107
+ 489 00b8 FFF7FEFF 		bl	__aeabi_d2f
+ 490              	.LVL46:
+ARM GAS  /tmp/ccLkhrSd.s 			page 19
+
+
+ 491 00bc 07EE900A 		vmov	s15, r0
+ 492              	.LVL47:
+ 515:Src/yrt_api.c ****     }
+ 493              		.loc 1 515 9 is_stmt 1 view .LVU108
+ 515:Src/yrt_api.c ****     }
+ 494              		.loc 1 515 42 is_stmt 0 view .LVU109
+ 495 00c0 C7EE887A 		vdiv.f32	s15, s15, s16
+ 496 00c4 17EE900A 		vmov	r0, s15
+ 497              	.LVL48:
+ 515:Src/yrt_api.c ****     }
+ 498              		.loc 1 515 42 view .LVU110
+ 499 00c8 FFF7FEFF 		bl	__aeabi_f2d
+ 500              	.LVL49:
+ 501 00cc 41EC100B 		vmov	d0, r0, r1
+ 502 00d0 FFF7FEFF 		bl	log
+ 503              	.LVL50:
+ 504 00d4 51EC100B 		vmov	r0, r1, d0
+ 515:Src/yrt_api.c ****     }
+ 505              		.loc 1 515 40 discriminator 1 view .LVU111
+ 506 00d8 0DA3     		adr	r3, .L32+24
+ 507 00da D3E90023 		ldrd	r2, [r3]
+ 508 00de FFF7FEFF 		bl	__aeabi_dmul
+ 509              	.LVL51:
+ 515:Src/yrt_api.c ****     }
+ 510              		.loc 1 515 21 discriminator 1 view .LVU112
+ 511 00e2 0DA3     		adr	r3, .L32+32
+ 512 00e4 D3E90023 		ldrd	r2, [r3]
+ 513 00e8 FFF7FEFF 		bl	__aeabi_dadd
+ 514              	.LVL52:
+ 515:Src/yrt_api.c ****     }
+ 515              		.loc 1 515 13 discriminator 1 view .LVU113
+ 516 00ec FFF7FEFF 		bl	__aeabi_d2f
+ 517              	.LVL53:
+ 518 00f0 00EE100A 		vmov	s0, r0
+ 519              	.LVL54:
+ 515:Src/yrt_api.c ****     }
+ 520              		.loc 1 515 13 discriminator 1 view .LVU114
+ 521              	.LBE2:
+ 517:Src/yrt_api.c **** }
+ 522              		.loc 1 517 5 is_stmt 1 view .LVU115
+ 517:Src/yrt_api.c **** }
+ 523              		.loc 1 517 12 is_stmt 0 discriminator 1 view .LVU116
+ 524 00f4 C0E7     		b	.L26
+ 525              	.L33:
+ 526 00f6 00BF     		.align	3
+ 527              	.L32:
+ 528 00f8 00000080 		.word	-2147483648
+ 529 00fc 7A5AC83F 		.word	1070094970
+ 530 0100 00000000 		.word	0
+ 531 0104 00E05140 		.word	1079107584
+ 532 0108 00000020 		.word	536870912
+ 533 010c ED051540 		.word	1075119597
+ 534 0110 BBAEE541 		.word	1105571515
+ 535 0114 8DC5B840 		.word	1085851021
+ 536 0118 00000000 		.word	0
+ 537 011c 007CC540 		.word	1086684160
+ 538 0120 0000F03F 		.word	1072693248
+ARM GAS  /tmp/ccLkhrSd.s 			page 20
+
+
+ 539 0124 00E02B46 		.word	1177280512
+ 540 0128 66666666 		.word	1717986918
+ 541 012c 66127140 		.word	1081152102
+ 542 0130 00000080 		.word	-2147483648
+ 543 0134 BE9F7A3F 		.word	1065000894
+ 544              		.cfi_endproc
+ 545              	.LFE147:
+ 547              		.section	.text.YRT_RFM98_Init,"ax",%progbits
+ 548              		.align	1
+ 549              		.global	YRT_RFM98_Init
+ 550              		.syntax unified
+ 551              		.thumb
+ 552              		.thumb_func
+ 554              	YRT_RFM98_Init:
+ 555              	.LVL55:
+ 556              	.LFB148:
+ 519:Src/yrt_api.c **** 
+ 520:Src/yrt_api.c **** #if YRT_IS_RFM98_ENABLED
+ 521:Src/yrt_api.c **** 
+ 522:Src/yrt_api.c **** LoRa myLoRa;
+ 523:Src/yrt_api.c **** 
+ 524:Src/yrt_api.c **** /*-------------- YRT RFM98 ------------------*/
+ 525:Src/yrt_api.c **** 
+ 526:Src/yrt_api.c **** YRT_ResultCode_t YRT_RFM98_Init(YRT_RFM98_DEV *dev)
+ 527:Src/yrt_api.c **** {
+ 557              		.loc 1 527 1 is_stmt 1 view -0
+ 558              		.cfi_startproc
+ 559              		@ args = 0, pretend = 0, frame = 0
+ 560              		@ frame_needed = 0, uses_anonymous_args = 0
+ 561              		.loc 1 527 1 is_stmt 0 view .LVU118
+ 562 0000 38B5     		push	{r3, r4, r5, lr}
+ 563              	.LCFI13:
+ 564              		.cfi_def_cfa_offset 16
+ 565              		.cfi_offset 3, -16
+ 566              		.cfi_offset 4, -12
+ 567              		.cfi_offset 5, -8
+ 568              		.cfi_offset 14, -4
+ 569 0002 0546     		mov	r5, r0
+ 528:Src/yrt_api.c ****     myLoRa.CS_port = dev->nss_port;
+ 570              		.loc 1 528 5 is_stmt 1 view .LVU119
+ 571              		.loc 1 528 25 is_stmt 0 view .LVU120
+ 572 0004 4368     		ldr	r3, [r0, #4]
+ 573              		.loc 1 528 20 view .LVU121
+ 574 0006 244C     		ldr	r4, .L40
+ 575 0008 2360     		str	r3, [r4]
+ 529:Src/yrt_api.c ****     myLoRa.CS_pin = dev->nss_pin;
+ 576              		.loc 1 529 5 is_stmt 1 view .LVU122
+ 577              		.loc 1 529 24 is_stmt 0 view .LVU123
+ 578 000a 0389     		ldrh	r3, [r0, #8]
+ 579              		.loc 1 529 19 view .LVU124
+ 580 000c A380     		strh	r3, [r4, #4]	@ movhi
+ 530:Src/yrt_api.c **** 
+ 531:Src/yrt_api.c ****     myLoRa.reset_port = dev->rst_port;
+ 581              		.loc 1 531 5 is_stmt 1 view .LVU125
+ 582              		.loc 1 531 28 is_stmt 0 view .LVU126
+ 583 000e C069     		ldr	r0, [r0, #28]
+ 584              	.LVL56:
+ARM GAS  /tmp/ccLkhrSd.s 			page 21
+
+
+ 585              		.loc 1 531 23 view .LVU127
+ 586 0010 A060     		str	r0, [r4, #8]
+ 532:Src/yrt_api.c ****     myLoRa.reset_pin = dev->rst_pin;
+ 587              		.loc 1 532 5 is_stmt 1 view .LVU128
+ 588              		.loc 1 532 27 is_stmt 0 view .LVU129
+ 589 0012 298C     		ldrh	r1, [r5, #32]
+ 590              		.loc 1 532 22 view .LVU130
+ 591 0014 A181     		strh	r1, [r4, #12]	@ movhi
+ 533:Src/yrt_api.c **** 
+ 534:Src/yrt_api.c ****     myLoRa.DIO0_port = dev->dio0_port;
+ 592              		.loc 1 534 5 is_stmt 1 view .LVU131
+ 593              		.loc 1 534 27 is_stmt 0 view .LVU132
+ 594 0016 EB68     		ldr	r3, [r5, #12]
+ 595              		.loc 1 534 22 view .LVU133
+ 596 0018 2361     		str	r3, [r4, #16]
+ 535:Src/yrt_api.c ****     myLoRa.DIO0_pin = dev->dio0_pin;
+ 597              		.loc 1 535 5 is_stmt 1 view .LVU134
+ 598              		.loc 1 535 26 is_stmt 0 view .LVU135
+ 599 001a 2B8A     		ldrh	r3, [r5, #16]
+ 600              		.loc 1 535 21 view .LVU136
+ 601 001c A382     		strh	r3, [r4, #20]	@ movhi
+ 536:Src/yrt_api.c **** 
+ 537:Src/yrt_api.c ****     myLoRa.hSPIx = dev->hspi;
+ 602              		.loc 1 537 5 is_stmt 1 view .LVU137
+ 603              		.loc 1 537 23 is_stmt 0 view .LVU138
+ 604 001e 2B68     		ldr	r3, [r5]
+ 605              		.loc 1 537 18 view .LVU139
+ 606 0020 A361     		str	r3, [r4, #24]
+ 538:Src/yrt_api.c **** 
+ 539:Src/yrt_api.c ****     myLoRa.frequency = dev->frequency;
+ 607              		.loc 1 539 5 is_stmt 1 view .LVU140
+ 608              		.loc 1 539 27 is_stmt 0 view .LVU141
+ 609 0022 6B6A     		ldr	r3, [r5, #36]	@ float
+ 610              		.loc 1 539 22 view .LVU142
+ 611 0024 2362     		str	r3, [r4, #32]	@ float
+ 540:Src/yrt_api.c ****     myLoRa.spredingFactor = dev->spreading_factor;
+ 612              		.loc 1 540 5 is_stmt 1 view .LVU143
+ 613              		.loc 1 540 32 is_stmt 0 view .LVU144
+ 614 0026 95F82A30 		ldrb	r3, [r5, #42]	@ zero_extendqisi2
+ 615              		.loc 1 540 27 view .LVU145
+ 616 002a 84F82430 		strb	r3, [r4, #36]
+ 541:Src/yrt_api.c ****     myLoRa.bandWidth = dev->bandwidth;
+ 617              		.loc 1 541 5 is_stmt 1 view .LVU146
+ 618              		.loc 1 541 27 is_stmt 0 view .LVU147
+ 619 002e 95F82830 		ldrb	r3, [r5, #40]	@ zero_extendqisi2
+ 620              		.loc 1 541 22 view .LVU148
+ 621 0032 84F82530 		strb	r3, [r4, #37]
+ 542:Src/yrt_api.c ****     myLoRa.crcRate = CR_4_7;
+ 622              		.loc 1 542 5 is_stmt 1 view .LVU149
+ 623              		.loc 1 542 20 is_stmt 0 view .LVU150
+ 624 0036 0323     		movs	r3, #3
+ 625 0038 84F82630 		strb	r3, [r4, #38]
+ 543:Src/yrt_api.c ****     myLoRa.power = dev->power;
+ 626              		.loc 1 543 5 is_stmt 1 view .LVU151
+ 627              		.loc 1 543 23 is_stmt 0 view .LVU152
+ 628 003c 95F82B30 		ldrb	r3, [r5, #43]	@ zero_extendqisi2
+ 629              		.loc 1 543 18 view .LVU153
+ARM GAS  /tmp/ccLkhrSd.s 			page 22
+
+
+ 630 0040 84F82A30 		strb	r3, [r4, #42]
+ 544:Src/yrt_api.c ****     myLoRa.overCurrentProtection = 240;
+ 631              		.loc 1 544 5 is_stmt 1 view .LVU154
+ 632              		.loc 1 544 34 is_stmt 0 view .LVU155
+ 633 0044 F023     		movs	r3, #240
+ 634 0046 84F82B30 		strb	r3, [r4, #43]
+ 545:Src/yrt_api.c ****     myLoRa.preamble = 8;
+ 635              		.loc 1 545 5 is_stmt 1 view .LVU156
+ 636              		.loc 1 545 21 is_stmt 0 view .LVU157
+ 637 004a 0823     		movs	r3, #8
+ 638 004c 2385     		strh	r3, [r4, #40]	@ movhi
+ 546:Src/yrt_api.c **** 
+ 547:Src/yrt_api.c ****     HAL_GPIO_WritePin(myLoRa.reset_port, myLoRa.reset_pin, GPIO_PIN_RESET);
+ 639              		.loc 1 547 5 is_stmt 1 view .LVU158
+ 640 004e 0022     		movs	r2, #0
+ 641 0050 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 642              	.LVL57:
+ 548:Src/yrt_api.c ****     YRT_Delay_ms(10);
+ 643              		.loc 1 548 5 view .LVU159
+ 644 0054 0A20     		movs	r0, #10
+ 645 0056 FFF7FEFF 		bl	YRT_Delay_ms
+ 646              	.LVL58:
+ 549:Src/yrt_api.c ****     HAL_GPIO_WritePin(myLoRa.reset_port, myLoRa.reset_pin, GPIO_PIN_SET);
+ 647              		.loc 1 549 5 view .LVU160
+ 648 005a 0122     		movs	r2, #1
+ 649 005c A189     		ldrh	r1, [r4, #12]
+ 650 005e A068     		ldr	r0, [r4, #8]
+ 651 0060 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 652              	.LVL59:
+ 550:Src/yrt_api.c ****     YRT_Delay_ms(25);
+ 653              		.loc 1 550 5 view .LVU161
+ 654 0064 1920     		movs	r0, #25
+ 655 0066 FFF7FEFF 		bl	YRT_Delay_ms
+ 656              	.LVL60:
+ 551:Src/yrt_api.c **** 
+ 552:Src/yrt_api.c ****     HAL_GPIO_WritePin(dev->nss_port, dev->nss_pin, GPIO_PIN_SET);
+ 657              		.loc 1 552 5 view .LVU162
+ 658 006a 0122     		movs	r2, #1
+ 659 006c 2989     		ldrh	r1, [r5, #8]
+ 660 006e 6868     		ldr	r0, [r5, #4]
+ 661 0070 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 662              	.LVL61:
+ 553:Src/yrt_api.c **** 
+ 554:Src/yrt_api.c ****     if (LoRa_init(&myLoRa) != LORA_OK)
+ 663              		.loc 1 554 5 view .LVU163
+ 664              		.loc 1 554 9 is_stmt 0 view .LVU164
+ 665 0074 2046     		mov	r0, r4
+ 666 0076 FFF7FEFF 		bl	LoRa_init
+ 667              	.LVL62:
+ 668              		.loc 1 554 8 discriminator 1 view .LVU165
+ 669 007a C828     		cmp	r0, #200
+ 670 007c 09D1     		bne	.L37
+ 555:Src/yrt_api.c ****     {
+ 556:Src/yrt_api.c ****         return YRT_COMM_ERROR;
+ 557:Src/yrt_api.c ****     }
+ 558:Src/yrt_api.c **** 
+ 559:Src/yrt_api.c ****     if (dev->mode == YRT_TM_MODE_RX)
+ARM GAS  /tmp/ccLkhrSd.s 			page 23
+
+
+ 671              		.loc 1 559 5 is_stmt 1 view .LVU166
+ 672              		.loc 1 559 12 is_stmt 0 view .LVU167
+ 673 007e 95F82C30 		ldrb	r3, [r5, #44]	@ zero_extendqisi2
+ 674              		.loc 1 559 8 view .LVU168
+ 675 0082 012B     		cmp	r3, #1
+ 676 0084 01D0     		beq	.L39
+ 677              	.L36:
+ 560:Src/yrt_api.c ****     {
+ 561:Src/yrt_api.c ****         LoRa_startReceiving(&myLoRa);
+ 562:Src/yrt_api.c ****     }
+ 563:Src/yrt_api.c **** 
+ 564:Src/yrt_api.c ****     return YRT_OK;
+ 678              		.loc 1 564 12 view .LVU169
+ 679 0086 0020     		movs	r0, #0
+ 680              	.L35:
+ 565:Src/yrt_api.c **** }
+ 681              		.loc 1 565 1 view .LVU170
+ 682 0088 38BD     		pop	{r3, r4, r5, pc}
+ 683              	.LVL63:
+ 684              	.L39:
+ 561:Src/yrt_api.c ****     }
+ 685              		.loc 1 561 9 is_stmt 1 view .LVU171
+ 686 008a 2046     		mov	r0, r4
+ 687 008c FFF7FEFF 		bl	LoRa_startReceiving
+ 688              	.LVL64:
+ 689 0090 F9E7     		b	.L36
+ 690              	.L37:
+ 556:Src/yrt_api.c ****     }
+ 691              		.loc 1 556 16 is_stmt 0 view .LVU172
+ 692 0092 0120     		movs	r0, #1
+ 693 0094 F8E7     		b	.L35
+ 694              	.L41:
+ 695 0096 00BF     		.align	2
+ 696              	.L40:
+ 697 0098 00000000 		.word	myLoRa
+ 698              		.cfi_endproc
+ 699              	.LFE148:
+ 701              		.section	.text.YRT_RFM98_SendPacket,"ax",%progbits
+ 702              		.align	1
+ 703              		.global	YRT_RFM98_SendPacket
+ 704              		.syntax unified
+ 705              		.thumb
+ 706              		.thumb_func
+ 708              	YRT_RFM98_SendPacket:
+ 709              	.LVL65:
+ 710              	.LFB149:
+ 566:Src/yrt_api.c **** 
+ 567:Src/yrt_api.c **** YRT_ResultCode_t YRT_RFM98_SendPacket(uint8_t *data, uint8_t size)
+ 568:Src/yrt_api.c **** {
+ 711              		.loc 1 568 1 is_stmt 1 view -0
+ 712              		.cfi_startproc
+ 713              		@ args = 0, pretend = 0, frame = 0
+ 714              		@ frame_needed = 0, uses_anonymous_args = 0
+ 715              		.loc 1 568 1 is_stmt 0 view .LVU174
+ 716 0000 08B5     		push	{r3, lr}
+ 717              	.LCFI14:
+ 718              		.cfi_def_cfa_offset 8
+ARM GAS  /tmp/ccLkhrSd.s 			page 24
+
+
+ 719              		.cfi_offset 3, -8
+ 720              		.cfi_offset 14, -4
+ 721 0002 0A46     		mov	r2, r1
+ 569:Src/yrt_api.c ****     if (LoRa_transmit(&myLoRa, data, size, 100) != 1)
+ 722              		.loc 1 569 5 is_stmt 1 view .LVU175
+ 723              		.loc 1 569 9 is_stmt 0 view .LVU176
+ 724 0004 6423     		movs	r3, #100
+ 725 0006 0146     		mov	r1, r0
+ 726              	.LVL66:
+ 727              		.loc 1 569 9 view .LVU177
+ 728 0008 0448     		ldr	r0, .L46
+ 729              	.LVL67:
+ 730              		.loc 1 569 9 view .LVU178
+ 731 000a FFF7FEFF 		bl	LoRa_transmit
+ 732              	.LVL68:
+ 733              		.loc 1 569 8 discriminator 1 view .LVU179
+ 734 000e 0128     		cmp	r0, #1
+ 735 0010 01D1     		bne	.L44
+ 570:Src/yrt_api.c ****     {
+ 571:Src/yrt_api.c ****         return YRT_COMM_ERROR;
+ 572:Src/yrt_api.c ****     }
+ 573:Src/yrt_api.c ****     return YRT_OK;
+ 736              		.loc 1 573 12 view .LVU180
+ 737 0012 0020     		movs	r0, #0
+ 738              	.L43:
+ 574:Src/yrt_api.c **** }
+ 739              		.loc 1 574 1 view .LVU181
+ 740 0014 08BD     		pop	{r3, pc}
+ 741              	.L44:
+ 571:Src/yrt_api.c ****     }
+ 742              		.loc 1 571 16 view .LVU182
+ 743 0016 0120     		movs	r0, #1
+ 744 0018 FCE7     		b	.L43
+ 745              	.L47:
+ 746 001a 00BF     		.align	2
+ 747              	.L46:
+ 748 001c 00000000 		.word	myLoRa
+ 749              		.cfi_endproc
+ 750              	.LFE149:
+ 752              		.section	.text.YRT_RFM98_ReceivePacket,"ax",%progbits
+ 753              		.align	1
+ 754              		.global	YRT_RFM98_ReceivePacket
+ 755              		.syntax unified
+ 756              		.thumb
+ 757              		.thumb_func
+ 759              	YRT_RFM98_ReceivePacket:
+ 760              	.LVL69:
+ 761              	.LFB150:
+ 575:Src/yrt_api.c **** YRT_ResultCode_t YRT_RFM98_ReceivePacket(uint8_t *data, uint8_t size)
+ 576:Src/yrt_api.c **** {
+ 762              		.loc 1 576 1 is_stmt 1 view -0
+ 763              		.cfi_startproc
+ 764              		@ args = 0, pretend = 0, frame = 0
+ 765              		@ frame_needed = 0, uses_anonymous_args = 0
+ 766              		.loc 1 576 1 is_stmt 0 view .LVU184
+ 767 0000 70B5     		push	{r4, r5, r6, lr}
+ 768              	.LCFI15:
+ARM GAS  /tmp/ccLkhrSd.s 			page 25
+
+
+ 769              		.cfi_def_cfa_offset 16
+ 770              		.cfi_offset 4, -16
+ 771              		.cfi_offset 5, -12
+ 772              		.cfi_offset 6, -8
+ 773              		.cfi_offset 14, -4
+ 774 0002 0C46     		mov	r4, r1
+ 577:Src/yrt_api.c ****     uint8_t receivedSize = LoRa_receive(&myLoRa, data, size);
+ 775              		.loc 1 577 5 is_stmt 1 view .LVU185
+ 776              		.loc 1 577 28 is_stmt 0 view .LVU186
+ 777 0004 064D     		ldr	r5, .L50
+ 778 0006 0A46     		mov	r2, r1
+ 779 0008 0146     		mov	r1, r0
+ 780              	.LVL70:
+ 781              		.loc 1 577 28 view .LVU187
+ 782 000a 2846     		mov	r0, r5
+ 783              	.LVL71:
+ 784              		.loc 1 577 28 view .LVU188
+ 785 000c FFF7FEFF 		bl	LoRa_receive
+ 786              	.LVL72:
+ 787              		.loc 1 577 28 view .LVU189
+ 788 0010 0646     		mov	r6, r0
+ 789              	.LVL73:
+ 578:Src/yrt_api.c ****     LoRa_getRSSI(&myLoRa);
+ 790              		.loc 1 578 5 is_stmt 1 view .LVU190
+ 791 0012 2846     		mov	r0, r5
+ 792 0014 FFF7FEFF 		bl	LoRa_getRSSI
+ 793              	.LVL74:
+ 579:Src/yrt_api.c ****     return (receivedSize == size) ? YRT_OK : YRT_COMM_ERROR;
+ 794              		.loc 1 579 5 view .LVU191
+ 580:Src/yrt_api.c **** }
+ 795              		.loc 1 580 1 is_stmt 0 view .LVU192
+ 796 0018 A01B     		subs	r0, r4, r6
+ 797 001a 18BF     		it	ne
+ 798 001c 0120     		movne	r0, #1
+ 799 001e 70BD     		pop	{r4, r5, r6, pc}
+ 800              	.LVL75:
+ 801              	.L51:
+ 802              		.loc 1 580 1 view .LVU193
+ 803              		.align	2
+ 804              	.L50:
+ 805 0020 00000000 		.word	myLoRa
+ 806              		.cfi_endproc
+ 807              	.LFE150:
+ 809              		.section	.text.YRT_RFM98_Config,"ax",%progbits
+ 810              		.align	1
+ 811              		.global	YRT_RFM98_Config
+ 812              		.syntax unified
+ 813              		.thumb
+ 814              		.thumb_func
+ 816              	YRT_RFM98_Config:
+ 817              	.LVL76:
+ 818              	.LFB151:
+ 581:Src/yrt_api.c **** 
+ 582:Src/yrt_api.c **** YRT_ResultCode_t YRT_RFM98_Config(YRT_RFM98_DEV *dev)
+ 583:Src/yrt_api.c **** {
+ 819              		.loc 1 583 1 is_stmt 1 view -0
+ 820              		.cfi_startproc
+ARM GAS  /tmp/ccLkhrSd.s 			page 26
+
+
+ 821              		@ args = 0, pretend = 0, frame = 0
+ 822              		@ frame_needed = 0, uses_anonymous_args = 0
+ 823              		.loc 1 583 1 is_stmt 0 view .LVU195
+ 824 0000 38B5     		push	{r3, r4, r5, lr}
+ 825              	.LCFI16:
+ 826              		.cfi_def_cfa_offset 16
+ 827              		.cfi_offset 3, -16
+ 828              		.cfi_offset 4, -12
+ 829              		.cfi_offset 5, -8
+ 830              		.cfi_offset 14, -4
+ 831 0002 0546     		mov	r5, r0
+ 584:Src/yrt_api.c ****     LoRa_reset(&myLoRa);
+ 832              		.loc 1 584 5 is_stmt 1 view .LVU196
+ 833 0004 154C     		ldr	r4, .L58
+ 834 0006 2046     		mov	r0, r4
+ 835              	.LVL77:
+ 836              		.loc 1 584 5 is_stmt 0 view .LVU197
+ 837 0008 FFF7FEFF 		bl	LoRa_reset
+ 838              	.LVL78:
+ 585:Src/yrt_api.c **** 
+ 586:Src/yrt_api.c ****     myLoRa.frequency = dev->frequency;             // default = 433 MHz
+ 839              		.loc 1 586 5 is_stmt 1 view .LVU198
+ 840              		.loc 1 586 27 is_stmt 0 view .LVU199
+ 841 000c 6B6A     		ldr	r3, [r5, #36]	@ float
+ 842              		.loc 1 586 22 view .LVU200
+ 843 000e 2362     		str	r3, [r4, #32]	@ float
+ 587:Src/yrt_api.c ****     myLoRa.spredingFactor = dev->spreading_factor; // default = SF_7
+ 844              		.loc 1 587 5 is_stmt 1 view .LVU201
+ 845              		.loc 1 587 32 is_stmt 0 view .LVU202
+ 846 0010 95F82A30 		ldrb	r3, [r5, #42]	@ zero_extendqisi2
+ 847              		.loc 1 587 27 view .LVU203
+ 848 0014 84F82430 		strb	r3, [r4, #36]
+ 588:Src/yrt_api.c ****     myLoRa.bandWidth = dev->bandwidth;             // default = BW_125KHz
+ 849              		.loc 1 588 5 is_stmt 1 view .LVU204
+ 850              		.loc 1 588 27 is_stmt 0 view .LVU205
+ 851 0018 95F82830 		ldrb	r3, [r5, #40]	@ zero_extendqisi2
+ 852              		.loc 1 588 22 view .LVU206
+ 853 001c 84F82530 		strb	r3, [r4, #37]
+ 589:Src/yrt_api.c ****     myLoRa.crcRate = CR_4_5;                       // default = CR_4_5
+ 854              		.loc 1 589 5 is_stmt 1 view .LVU207
+ 855              		.loc 1 589 20 is_stmt 0 view .LVU208
+ 856 0020 0123     		movs	r3, #1
+ 857 0022 84F82630 		strb	r3, [r4, #38]
+ 590:Src/yrt_api.c ****     myLoRa.power = dev->power;                     // default = 20db
+ 858              		.loc 1 590 5 is_stmt 1 view .LVU209
+ 859              		.loc 1 590 23 is_stmt 0 view .LVU210
+ 860 0026 95F82B30 		ldrb	r3, [r5, #43]	@ zero_extendqisi2
+ 861              		.loc 1 590 18 view .LVU211
+ 862 002a 84F82A30 		strb	r3, [r4, #42]
+ 591:Src/yrt_api.c ****     myLoRa.overCurrentProtection = 240;            // default = 100 mA
+ 863              		.loc 1 591 5 is_stmt 1 view .LVU212
+ 864              		.loc 1 591 34 is_stmt 0 view .LVU213
+ 865 002e F023     		movs	r3, #240
+ 866 0030 84F82B30 		strb	r3, [r4, #43]
+ 592:Src/yrt_api.c ****     myLoRa.preamble = 8;                           // default = 8;
+ 867              		.loc 1 592 5 is_stmt 1 view .LVU214
+ 868              		.loc 1 592 21 is_stmt 0 view .LVU215
+ARM GAS  /tmp/ccLkhrSd.s 			page 27
+
+
+ 869 0034 0823     		movs	r3, #8
+ 870 0036 2385     		strh	r3, [r4, #40]	@ movhi
+ 593:Src/yrt_api.c **** 
+ 594:Src/yrt_api.c ****     if (LoRa_init(&myLoRa) != LORA_OK)
+ 871              		.loc 1 594 5 is_stmt 1 view .LVU216
+ 872              		.loc 1 594 9 is_stmt 0 view .LVU217
+ 873 0038 2046     		mov	r0, r4
+ 874 003a FFF7FEFF 		bl	LoRa_init
+ 875              	.LVL79:
+ 876              		.loc 1 594 8 discriminator 1 view .LVU218
+ 877 003e C828     		cmp	r0, #200
+ 878 0040 09D1     		bne	.L55
+ 595:Src/yrt_api.c ****     {
+ 596:Src/yrt_api.c ****         return YRT_COMM_ERROR;
+ 597:Src/yrt_api.c ****     }
+ 598:Src/yrt_api.c **** 
+ 599:Src/yrt_api.c ****     if (dev->mode == YRT_TM_MODE_RX)
+ 879              		.loc 1 599 5 is_stmt 1 view .LVU219
+ 880              		.loc 1 599 12 is_stmt 0 view .LVU220
+ 881 0042 95F82C30 		ldrb	r3, [r5, #44]	@ zero_extendqisi2
+ 882              		.loc 1 599 8 view .LVU221
+ 883 0046 012B     		cmp	r3, #1
+ 884 0048 01D0     		beq	.L57
+ 885              	.L54:
+ 600:Src/yrt_api.c ****     {
+ 601:Src/yrt_api.c ****         LoRa_startReceiving(&myLoRa);
+ 602:Src/yrt_api.c ****     }
+ 603:Src/yrt_api.c **** 
+ 604:Src/yrt_api.c ****     return YRT_OK;
+ 886              		.loc 1 604 12 view .LVU222
+ 887 004a 0020     		movs	r0, #0
+ 888              	.L53:
+ 605:Src/yrt_api.c **** }
+ 889              		.loc 1 605 1 view .LVU223
+ 890 004c 38BD     		pop	{r3, r4, r5, pc}
+ 891              	.LVL80:
+ 892              	.L57:
+ 601:Src/yrt_api.c ****     }
+ 893              		.loc 1 601 9 is_stmt 1 view .LVU224
+ 894 004e 2046     		mov	r0, r4
+ 895 0050 FFF7FEFF 		bl	LoRa_startReceiving
+ 896              	.LVL81:
+ 897 0054 F9E7     		b	.L54
+ 898              	.L55:
+ 596:Src/yrt_api.c ****     }
+ 899              		.loc 1 596 16 is_stmt 0 view .LVU225
+ 900 0056 0120     		movs	r0, #1
+ 901 0058 F8E7     		b	.L53
+ 902              	.L59:
+ 903 005a 00BF     		.align	2
+ 904              	.L58:
+ 905 005c 00000000 		.word	myLoRa
+ 906              		.cfi_endproc
+ 907              	.LFE151:
+ 909              		.section	.text.YRT_RFM98_UpdateRssi,"ax",%progbits
+ 910              		.align	1
+ 911              		.global	YRT_RFM98_UpdateRssi
+ARM GAS  /tmp/ccLkhrSd.s 			page 28
+
+
+ 912              		.syntax unified
+ 913              		.thumb
+ 914              		.thumb_func
+ 916              	YRT_RFM98_UpdateRssi:
+ 917              	.LVL82:
+ 918              	.LFB152:
+ 606:Src/yrt_api.c **** YRT_ResultCode_t YRT_RFM98_UpdateRssi(YRT_RFM98_DEV *dev)
+ 607:Src/yrt_api.c **** {
+ 919              		.loc 1 607 1 is_stmt 1 view -0
+ 920              		.cfi_startproc
+ 921              		@ args = 0, pretend = 0, frame = 0
+ 922              		@ frame_needed = 0, uses_anonymous_args = 0
+ 923              		.loc 1 607 1 is_stmt 0 view .LVU227
+ 924 0000 10B5     		push	{r4, lr}
+ 925              	.LCFI17:
+ 926              		.cfi_def_cfa_offset 8
+ 927              		.cfi_offset 4, -8
+ 928              		.cfi_offset 14, -4
+ 929 0002 0446     		mov	r4, r0
+ 608:Src/yrt_api.c ****     dev->rssi = LoRa_getRSSI(&myLoRa);
+ 930              		.loc 1 608 5 is_stmt 1 view .LVU228
+ 931              		.loc 1 608 17 is_stmt 0 view .LVU229
+ 932 0004 0248     		ldr	r0, .L62
+ 933              	.LVL83:
+ 934              		.loc 1 608 17 view .LVU230
+ 935 0006 FFF7FEFF 		bl	LoRa_getRSSI
+ 936              	.LVL84:
+ 937              		.loc 1 608 15 discriminator 1 view .LVU231
+ 938 000a 2063     		str	r0, [r4, #48]
+ 609:Src/yrt_api.c ****     return YRT_OK;
+ 939              		.loc 1 609 5 is_stmt 1 view .LVU232
+ 610:Src/yrt_api.c **** }
+ 940              		.loc 1 610 1 is_stmt 0 view .LVU233
+ 941 000c 0020     		movs	r0, #0
+ 942 000e 10BD     		pop	{r4, pc}
+ 943              	.LVL85:
+ 944              	.L63:
+ 945              		.loc 1 610 1 view .LVU234
+ 946              		.align	2
+ 947              	.L62:
+ 948 0010 00000000 		.word	myLoRa
+ 949              		.cfi_endproc
+ 950              	.LFE152:
+ 952              		.section	.text.YRT_CRC_Calculate,"ax",%progbits
+ 953              		.align	1
+ 954              		.global	YRT_CRC_Calculate
+ 955              		.syntax unified
+ 956              		.thumb
+ 957              		.thumb_func
+ 959              	YRT_CRC_Calculate:
+ 960              	.LVL86:
+ 961              	.LFB153:
+ 611:Src/yrt_api.c **** 
+ 612:Src/yrt_api.c **** #endif
+ 613:Src/yrt_api.c **** 
+ 614:Src/yrt_api.c **** #if YRT_IS_CRC_ENABLED
+ 615:Src/yrt_api.c **** 
+ARM GAS  /tmp/ccLkhrSd.s 			page 29
+
+
+ 616:Src/yrt_api.c **** uint16_t YRT_CRC_Calculate(uint8_t *pBuffer, uint8_t BufferLength)
+ 617:Src/yrt_api.c **** {
+ 962              		.loc 1 617 1 is_stmt 1 view -0
+ 963              		.cfi_startproc
+ 964              		@ args = 0, pretend = 0, frame = 0
+ 965              		@ frame_needed = 0, uses_anonymous_args = 0
+ 966              		.loc 1 617 1 is_stmt 0 view .LVU236
+ 967 0000 08B5     		push	{r3, lr}
+ 968              	.LCFI18:
+ 969              		.cfi_def_cfa_offset 8
+ 970              		.cfi_offset 3, -8
+ 971              		.cfi_offset 14, -4
+ 972 0002 0A46     		mov	r2, r1
+ 618:Src/yrt_api.c ****    // return HAL_CRC_Calculate(&hcrc, pBuffer, BufferLength);
+ 619:Src/yrt_api.c ****     return HAL_CRC_Calculate(&hcrc, (uint32_t *)pBuffer, BufferLength);
+ 973              		.loc 1 619 5 is_stmt 1 view .LVU237
+ 974              		.loc 1 619 12 is_stmt 0 view .LVU238
+ 975 0004 0146     		mov	r1, r0
+ 976              	.LVL87:
+ 977              		.loc 1 619 12 view .LVU239
+ 978 0006 0248     		ldr	r0, .L66
+ 979              	.LVL88:
+ 980              		.loc 1 619 12 view .LVU240
+ 981 0008 FFF7FEFF 		bl	HAL_CRC_Calculate
+ 982              	.LVL89:
+ 620:Src/yrt_api.c **** }
+ 983              		.loc 1 620 1 view .LVU241
+ 984 000c 80B2     		uxth	r0, r0
+ 985 000e 08BD     		pop	{r3, pc}
+ 986              	.L67:
+ 987              		.align	2
+ 988              	.L66:
+ 989 0010 00000000 		.word	hcrc
+ 990              		.cfi_endproc
+ 991              	.LFE153:
+ 993              		.global	myLoRa
+ 994              		.section	.bss.myLoRa,"aw",%nobits
+ 995              		.align	2
+ 998              	myLoRa:
+ 999 0000 00000000 		.space	44
+ 999      00000000 
+ 999      00000000 
+ 999      00000000 
+ 999      00000000 
+ 1000              		.global	yrt_time
+ 1001              		.section	.data.yrt_time,"aw"
+ 1002              		.align	2
+ 1005              	yrt_time:
+ 1006 0000 00000000 		.space	12
+ 1006      00000000 
+ 1006      00000000 
+ 1007 000c F401     		.short	500
+ 1008 000e 0000     		.space	2
+ 1009              		.global	yrt_rslt
+ 1010              		.section	.bss.yrt_rslt,"aw",%nobits
+ 1013              	yrt_rslt:
+ 1014 0000 00       		.space	1
+ARM GAS  /tmp/ccLkhrSd.s 			page 30
+
+
+ 1015              		.text
+ 1016              	.Letext0:
+ 1017              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 1018              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 1019              		.file 4 "Inc/yrt_def.h"
+ 1020              		.file 5 "/usr/lib/gcc/arm-none-eabi/16.1.0/include/stddef.h"
+ 1021              		.file 6 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 1022              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 1023              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 1024              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 1025              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_crc.h"
+ 1026              		.file 11 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
+ 1027              		.file 12 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+ 1028              		.file 13 "Inc/yrt_api.h"
+ 1029              		.file 14 "Inc/LoRa.h"
+ 1030              		.file 15 "Inc/crc.h"
+ 1031              		.file 16 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h"
+ 1032              		.file 17 "/usr/arm-none-eabi/include/math.h"
+ 1033              		.file 18 "Inc/usbd_cdc_if.h"
+ 1034              		.file 19 "/usr/arm-none-eabi/include/string.h"
+ARM GAS  /tmp/ccLkhrSd.s 			page 31
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 yrt_api.c
+     /tmp/ccLkhrSd.s:21     .text.YRT_GetTime_ms:00000000 $t
+     /tmp/ccLkhrSd.s:27     .text.YRT_GetTime_ms:00000000 YRT_GetTime_ms
+     /tmp/ccLkhrSd.s:48     .text.YRT_Delay_ms:00000000 $t
+     /tmp/ccLkhrSd.s:54     .text.YRT_Delay_ms:00000000 YRT_Delay_ms
+     /tmp/ccLkhrSd.s:77     .text.YRT_SERIAL_Send:00000000 $t
+     /tmp/ccLkhrSd.s:83     .text.YRT_SERIAL_Send:00000000 YRT_SERIAL_Send
+     /tmp/ccLkhrSd.s:151    .text.YRT_GPIO_SetState:00000000 $t
+     /tmp/ccLkhrSd.s:157    .text.YRT_GPIO_SetState:00000000 YRT_GPIO_SetState
+     /tmp/ccLkhrSd.s:230    .text.YRT_GPIO_Blink:00000000 $t
+     /tmp/ccLkhrSd.s:236    .text.YRT_GPIO_Blink:00000000 YRT_GPIO_Blink
+     /tmp/ccLkhrSd.s:346    .text.YRT_GPIO_Blink:00000074 $d
+     /tmp/ccLkhrSd.s:1005   .data.yrt_time:00000000 yrt_time
+     /tmp/ccLkhrSd.s:351    .text.YRT_CalculateAltitude:00000000 $t
+     /tmp/ccLkhrSd.s:357    .text.YRT_CalculateAltitude:00000000 YRT_CalculateAltitude
+     /tmp/ccLkhrSd.s:528    .text.YRT_CalculateAltitude:000000f8 $d
+     /tmp/ccLkhrSd.s:548    .text.YRT_RFM98_Init:00000000 $t
+     /tmp/ccLkhrSd.s:554    .text.YRT_RFM98_Init:00000000 YRT_RFM98_Init
+     /tmp/ccLkhrSd.s:697    .text.YRT_RFM98_Init:00000098 $d
+     /tmp/ccLkhrSd.s:998    .bss.myLoRa:00000000 myLoRa
+     /tmp/ccLkhrSd.s:702    .text.YRT_RFM98_SendPacket:00000000 $t
+     /tmp/ccLkhrSd.s:708    .text.YRT_RFM98_SendPacket:00000000 YRT_RFM98_SendPacket
+     /tmp/ccLkhrSd.s:748    .text.YRT_RFM98_SendPacket:0000001c $d
+     /tmp/ccLkhrSd.s:753    .text.YRT_RFM98_ReceivePacket:00000000 $t
+     /tmp/ccLkhrSd.s:759    .text.YRT_RFM98_ReceivePacket:00000000 YRT_RFM98_ReceivePacket
+     /tmp/ccLkhrSd.s:805    .text.YRT_RFM98_ReceivePacket:00000020 $d
+     /tmp/ccLkhrSd.s:810    .text.YRT_RFM98_Config:00000000 $t
+     /tmp/ccLkhrSd.s:816    .text.YRT_RFM98_Config:00000000 YRT_RFM98_Config
+     /tmp/ccLkhrSd.s:905    .text.YRT_RFM98_Config:0000005c $d
+     /tmp/ccLkhrSd.s:910    .text.YRT_RFM98_UpdateRssi:00000000 $t
+     /tmp/ccLkhrSd.s:916    .text.YRT_RFM98_UpdateRssi:00000000 YRT_RFM98_UpdateRssi
+     /tmp/ccLkhrSd.s:948    .text.YRT_RFM98_UpdateRssi:00000010 $d
+     /tmp/ccLkhrSd.s:953    .text.YRT_CRC_Calculate:00000000 $t
+     /tmp/ccLkhrSd.s:959    .text.YRT_CRC_Calculate:00000000 YRT_CRC_Calculate
+     /tmp/ccLkhrSd.s:989    .text.YRT_CRC_Calculate:00000010 $d
+     /tmp/ccLkhrSd.s:995    .bss.myLoRa:00000000 $d
+     /tmp/ccLkhrSd.s:1002   .data.yrt_time:00000000 $d
+     /tmp/ccLkhrSd.s:1013   .bss.yrt_rslt:00000000 yrt_rslt
+     /tmp/ccLkhrSd.s:1014   .bss.yrt_rslt:00000000 $d
+
+UNDEFINED SYMBOLS
+osKernelGetTickCount
+osDelay
+strlen
+CDC_Transmit_FS
+HAL_UART_Transmit
+HAL_GPIO_WritePin
+HAL_GPIO_TogglePin
+__aeabi_f2d
+__aeabi_dadd
+__aeabi_ddiv
+pow
+__aeabi_dsub
+__aeabi_dmul
+__aeabi_d2f
+log
+ARM GAS  /tmp/ccLkhrSd.s 			page 32
+
+
+LoRa_init
+LoRa_startReceiving
+LoRa_transmit
+LoRa_receive
+LoRa_getRSSI
+LoRa_reset
+HAL_CRC_Calculate
+hcrc

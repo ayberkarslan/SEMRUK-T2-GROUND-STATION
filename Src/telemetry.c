@@ -39,6 +39,9 @@ static uint32_t read_u32_le(const uint8_t* ptr) {
     return val.u32;
 }
 
+
+
+//RFM paketleme
 bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     // header check
     if (packet[0] != 0xAA || packet[1] != 0x55) {
@@ -94,3 +97,63 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
             
     return true; // başarılı
 }
+
+
+    //EBYTE Paketleme
+    bool FYUK_ProcessPacket(uint8_t *rxBuffer, uint8_t length, char *usbBuffer)
+    {
+        // boyut kontrolü
+        if (length < 60) return false;
+    
+        int index = 0; 
+        
+      
+        uint8_t flags = rxBuffer[index++];
+        
+        uint32_t sequence;
+        memcpy(&sequence, &rxBuffer[index], 4); index += 4;
+        
+        uint32_t timeMs;
+        memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
+        
+        int32_t hx711Raw;
+        memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
+        
+        int32_t hx711Offset;
+        memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
+        
+        float loadKg;
+        memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
+        
+        float accelXG, accelYG, accelZG;
+        memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
+        memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
+        memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
+        
+        float gyroXDps, gyroYDps, gyroZDps;
+        memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
+        memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
+        memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
+        
+        float latitude, longitude, gpsAltitudeM;
+        memcpy(&latitude, &rxBuffer[index], 4); index += 4;
+        memcpy(&longitude, &rxBuffer[index], 4); index += 4;
+        memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
+        
+        uint32_t gpsUtc;
+        memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
+        
+        uint8_t satellites = rxBuffer[index++];
+        uint8_t fix = rxBuffer[index++];
+        
+        // crc kontrol
+        uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
+    
+        // asciiye çevirme
+        sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.6f,%.6f,%.2f,%lu,%d,%d,%04X\n",
+            flags, sequence, timeMs, hx711Raw, hx711Offset, loadKg, accelXG, 
+            accelYG, accelZG, gyroXDps, gyroYDps, gyroZDps, latitude, longitude,
+             gpsAltitudeM, gpsUtc, satellites, fix, crc16);
+                
+        return true;
+    }

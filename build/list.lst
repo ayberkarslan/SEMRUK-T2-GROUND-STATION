@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccEMQCom.s 			page 1
+ARM GAS  /tmp/ccYaW9Ai.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -28,7 +28,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   25              		.thumb_func
   27              	vListInitialise:
   28              	.LVL0:
-  29              	.LFB5:
+  29              	.LFB4:
    1:Middlewares/Third_Party/FreeRTOS/Source/list.c **** /*
    2:Middlewares/Third_Party/FreeRTOS/Source/list.c ****  * FreeRTOS Kernel V10.3.1
    3:Middlewares/Third_Party/FreeRTOS/Source/list.c ****  * Copyright (C) 2020 Amazon.com, Inc. or its affiliates.  All Rights Reserved.
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   27:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
   28:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
   29:Middlewares/Third_Party/FreeRTOS/Source/list.c **** #include <stdlib.h>
-ARM GAS  /tmp/ccEMQCom.s 			page 2
+ARM GAS  /tmp/ccYaW9Ai.s 			page 2
 
 
   30:Middlewares/Third_Party/FreeRTOS/Source/list.c **** #include "FreeRTOS.h"
@@ -118,12 +118,12 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   55              		.loc 1 58 48 view .LVU13
   59:Middlewares/Third_Party/FreeRTOS/Source/list.c **** }
   56              		.loc 1 59 1 is_stmt 0 view .LVU14
-ARM GAS  /tmp/ccEMQCom.s 			page 3
+ARM GAS  /tmp/ccYaW9Ai.s 			page 3
 
 
   57 0014 7047     		bx	lr
   58              		.cfi_endproc
-  59              	.LFE5:
+  59              	.LFE4:
   61              		.section	.text.vListInitialiseItem,"ax",%progbits
   62              		.align	1
   63              		.global	vListInitialiseItem
@@ -132,7 +132,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   66              		.thumb_func
   68              	vListInitialiseItem:
   69              	.LVL1:
-  70              	.LFB6:
+  70              	.LFB5:
   60:Middlewares/Third_Party/FreeRTOS/Source/list.c **** /*-----------------------------------------------------------*/
   61:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
   62:Middlewares/Third_Party/FreeRTOS/Source/list.c **** void vListInitialiseItem( ListItem_t * const pxItem )
@@ -159,7 +159,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   82              		.loc 1 71 1 is_stmt 0 view .LVU20
   83 0004 7047     		bx	lr
   84              		.cfi_endproc
-  85              	.LFE6:
+  85              	.LFE5:
   87              		.section	.text.vListInsertEnd,"ax",%progbits
   88              		.align	1
   89              		.global	vListInsertEnd
@@ -168,7 +168,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   92              		.thumb_func
   94              	vListInsertEnd:
   95              	.LVL2:
-  96              	.LFB7:
+  96              	.LFB6:
   72:Middlewares/Third_Party/FreeRTOS/Source/list.c **** /*-----------------------------------------------------------*/
   73:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
   74:Middlewares/Third_Party/FreeRTOS/Source/list.c **** void vListInsertEnd( List_t * const pxList, ListItem_t * const pxNewListItem )
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
   99              		@ args = 0, pretend = 0, frame = 0
  100              		@ frame_needed = 0, uses_anonymous_args = 0
  101              		@ link register save eliminated.
-ARM GAS  /tmp/ccEMQCom.s 			page 4
+ARM GAS  /tmp/ccYaW9Ai.s 			page 4
 
 
   76:Middlewares/Third_Party/FreeRTOS/Source/list.c **** ListItem_t * const pxIndex = pxList->pxIndex;
@@ -238,12 +238,12 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  132 0012 0360     		str	r3, [r0]
  100:Middlewares/Third_Party/FreeRTOS/Source/list.c **** }
  133              		.loc 1 100 1 view .LVU41
-ARM GAS  /tmp/ccEMQCom.s 			page 5
+ARM GAS  /tmp/ccYaW9Ai.s 			page 5
 
 
  134 0014 7047     		bx	lr
  135              		.cfi_endproc
- 136              	.LFE7:
+ 136              	.LFE6:
  138              		.section	.text.vListInsert,"ax",%progbits
  139              		.align	1
  140              		.global	vListInsert
@@ -252,7 +252,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  143              		.thumb_func
  145              	vListInsert:
  146              	.LVL5:
- 147              	.LFB8:
+ 147              	.LFB7:
  101:Middlewares/Third_Party/FreeRTOS/Source/list.c **** /*-----------------------------------------------------------*/
  102:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
  103:Middlewares/Third_Party/FreeRTOS/Source/list.c **** void vListInsert( List_t * const pxList, ListItem_t * const pxNewListItem )
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  168              		.loc 1 122 2 view .LVU49
  169              		.loc 1 122 4 is_stmt 0 view .LVU50
  170 000a BCF1FF3F 		cmp	ip, #-1
-ARM GAS  /tmp/ccEMQCom.s 			page 6
+ARM GAS  /tmp/ccYaW9Ai.s 			page 6
 
 
  171 000e 11D0     		beq	.L9
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  190              		.loc 1 157 24 view .LVU58
  191 0020 4360     		str	r3, [r0, #4]
  158:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 	pxNewListItem->pxNext->pxPrevious = pxNewListItem;
-ARM GAS  /tmp/ccEMQCom.s 			page 7
+ARM GAS  /tmp/ccYaW9Ai.s 			page 7
 
 
  192              		.loc 1 158 2 is_stmt 1 view .LVU59
@@ -409,7 +409,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  225              		.loc 1 124 14 view .LVU73
  226 0036 F2E7     		b	.L6
  227              		.cfi_endproc
- 228              	.LFE8:
+ 228              	.LFE7:
  230              		.section	.text.uxListRemove,"ax",%progbits
  231              		.align	1
  232              		.global	uxListRemove
@@ -418,10 +418,10 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  235              		.thumb_func
  237              	uxListRemove:
  238              	.LVL12:
-ARM GAS  /tmp/ccEMQCom.s 			page 8
+ARM GAS  /tmp/ccYaW9Ai.s 			page 8
 
 
- 239              	.LFB9:
+ 239              	.LFB8:
  168:Middlewares/Third_Party/FreeRTOS/Source/list.c **** /*-----------------------------------------------------------*/
  169:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
  170:Middlewares/Third_Party/FreeRTOS/Source/list.c **** UBaseType_t uxListRemove( ListItem_t * const pxItemToRemove )
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  191:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 
  192:Middlewares/Third_Party/FreeRTOS/Source/list.c **** 	pxItemToRemove->pxContainer = NULL;
  270              		.loc 1 192 2 view .LVU89
-ARM GAS  /tmp/ccEMQCom.s 			page 9
+ARM GAS  /tmp/ccYaW9Ai.s 			page 9
 
 
  271              		.loc 1 192 30 is_stmt 0 view .LVU90
@@ -512,27 +512,27 @@ ARM GAS  /tmp/ccEMQCom.s 			page 1
  292 0022 5A60     		str	r2, [r3, #4]
  293 0024 F5E7     		b	.L11
  294              		.cfi_endproc
- 295              	.LFE9:
+ 295              	.LFE8:
  297              		.text
  298              	.Letext0:
  299              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
  300              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
  301              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
  302              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/include/list.h"
-ARM GAS  /tmp/ccEMQCom.s 			page 10
+ARM GAS  /tmp/ccYaW9Ai.s 			page 10
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 list.c
-     /tmp/ccEMQCom.s:21     .text.vListInitialise:00000000 $t
-     /tmp/ccEMQCom.s:27     .text.vListInitialise:00000000 vListInitialise
-     /tmp/ccEMQCom.s:62     .text.vListInitialiseItem:00000000 $t
-     /tmp/ccEMQCom.s:68     .text.vListInitialiseItem:00000000 vListInitialiseItem
-     /tmp/ccEMQCom.s:88     .text.vListInsertEnd:00000000 $t
-     /tmp/ccEMQCom.s:94     .text.vListInsertEnd:00000000 vListInsertEnd
-     /tmp/ccEMQCom.s:139    .text.vListInsert:00000000 $t
-     /tmp/ccEMQCom.s:145    .text.vListInsert:00000000 vListInsert
-     /tmp/ccEMQCom.s:231    .text.uxListRemove:00000000 $t
-     /tmp/ccEMQCom.s:237    .text.uxListRemove:00000000 uxListRemove
+     /tmp/ccYaW9Ai.s:21     .text.vListInitialise:00000000 $t
+     /tmp/ccYaW9Ai.s:27     .text.vListInitialise:00000000 vListInitialise
+     /tmp/ccYaW9Ai.s:62     .text.vListInitialiseItem:00000000 $t
+     /tmp/ccYaW9Ai.s:68     .text.vListInitialiseItem:00000000 vListInitialiseItem
+     /tmp/ccYaW9Ai.s:88     .text.vListInsertEnd:00000000 $t
+     /tmp/ccYaW9Ai.s:94     .text.vListInsertEnd:00000000 vListInsertEnd
+     /tmp/ccYaW9Ai.s:139    .text.vListInsert:00000000 $t
+     /tmp/ccYaW9Ai.s:145    .text.vListInsert:00000000 vListInsert
+     /tmp/ccYaW9Ai.s:231    .text.uxListRemove:00000000 $t
+     /tmp/ccYaW9Ai.s:237    .text.uxListRemove:00000000 uxListRemove
 
 NO UNDEFINED SYMBOLS

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccgYl2TI.s 			page 1
+ARM GAS  /tmp/cc7nSoGO.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
   35              	.LCFI0:
   36              		.cfi_def_cfa_offset 8
   37              		.cfi_offset 4, -8
-ARM GAS  /tmp/ccgYl2TI.s 			page 2
+ARM GAS  /tmp/cc7nSoGO.s 			page 2
 
 
   38              		.cfi_offset 14, -4
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
   88 000e FFF7FEFF 		bl	E22_WaitBusy
   89              	.LVL4:
   28:Src/ebyte_e22.c ****     HAL_GPIO_WritePin(he22->nss_port, he22->nss_pin, GPIO_PIN_RESET);
-ARM GAS  /tmp/ccgYl2TI.s 			page 3
+ARM GAS  /tmp/cc7nSoGO.s 			page 3
 
 
   90              		.loc 1 28 5 view .LVU12
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  140              	.LFB136:
   35:Src/ebyte_e22.c **** 
   36:Src/ebyte_e22.c **** static void E22_ReadCommand(E22_HandleTypeDef *he22, uint8_t cmd, uint8_t *buffer, uint16_t size) {
-ARM GAS  /tmp/ccgYl2TI.s 			page 4
+ARM GAS  /tmp/cc7nSoGO.s 			page 4
 
 
  141              		.loc 1 36 99 is_stmt 1 view -0
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  189 0042 3DB1     		cbz	r5, .L8
  190              		.loc 1 42 18 discriminator 1 view .LVU31
  191 0044 36B1     		cbz	r6, .L8
-ARM GAS  /tmp/ccgYl2TI.s 			page 5
+ARM GAS  /tmp/cc7nSoGO.s 			page 5
 
 
   43:Src/ebyte_e22.c ****         HAL_SPI_Receive(he22->hspi, buffer, size, HAL_MAX_DELAY);
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
   49:Src/ebyte_e22.c ****     // 1. Hardware Reset
   50:Src/ebyte_e22.c ****     HAL_GPIO_WritePin(he22->rst_port, he22->rst_pin, GPIO_PIN_RESET);
  242              		.loc 1 50 5 is_stmt 1 view .LVU38
-ARM GAS  /tmp/ccgYl2TI.s 			page 6
+ARM GAS  /tmp/cc7nSoGO.s 			page 6
 
 
  243 0006 0022     		movs	r2, #0
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  284 0046 2B46     		mov	r3, r5
  285 0048 0DF11E02 		add	r2, sp, #30
  286 004c 8A21     		movs	r1, #138
-ARM GAS  /tmp/ccgYl2TI.s 			page 7
+ARM GAS  /tmp/cc7nSoGO.s 			page 7
 
 
  287 004e 2046     		mov	r0, r4
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  333 0094 1E4B     		ldr	r3, .L12
  334 0096 0593     		str	r3, [sp, #20]
   72:Src/ebyte_e22.c ****     E22_WriteCommand(he22, SX126X_CMD_SET_PA_CONFIG, paConfig, 4);
-ARM GAS  /tmp/ccgYl2TI.s 			page 8
+ARM GAS  /tmp/cc7nSoGO.s 			page 8
 
 
  335              		.loc 1 72 5 is_stmt 1 view .LVU66
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  376 00e2 93E80300 		ldm	r3, {r0, r1}
  377 00e6 0190     		str	r0, [sp, #4]
  378 00e8 ADF80810 		strh	r1, [sp, #8]	@ movhi
-ARM GAS  /tmp/ccgYl2TI.s 			page 9
+ARM GAS  /tmp/cc7nSoGO.s 			page 9
 
 
   86:Src/ebyte_e22.c ****     E22_WriteCommand(he22, SX126X_CMD_SET_PACKET_PARAMS, pktParams, 6);
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  427              	E22_SetModeRX:
  428              	.LVL37:
  429              	.LFB138:
-ARM GAS  /tmp/ccgYl2TI.s 			page 10
+ARM GAS  /tmp/cc7nSoGO.s 			page 10
 
 
   94:Src/ebyte_e22.c **** 
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  475              		.cfi_def_cfa_offset 8
  476              		@ sp needed
  477 0036 10BD     		pop	{r4, pc}
-ARM GAS  /tmp/ccgYl2TI.s 			page 11
+ARM GAS  /tmp/cc7nSoGO.s 			page 11
 
 
  478              	.LVL42:
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  529              		.loc 1 107 5 is_stmt 1 view .LVU102
  530 0016 0122     		movs	r2, #1
  531 0018 218E     		ldrh	r1, [r4, #48]
-ARM GAS  /tmp/ccgYl2TI.s 			page 12
+ARM GAS  /tmp/cc7nSoGO.s 			page 12
 
 
  532 001a E06A     		ldr	r0, [r4, #44]
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  575 0070 FFF7FEFF 		bl	HAL_SPI_Transmit
  576              	.LVL52:
  119:Src/ebyte_e22.c ****     HAL_SPI_Transmit(he22->hspi, offset, 2, HAL_MAX_DELAY); // Adres (0x00)
-ARM GAS  /tmp/ccgYl2TI.s 			page 13
+ARM GAS  /tmp/cc7nSoGO.s 			page 13
 
 
  577              		.loc 1 119 5 view .LVU113
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  626              	E22_Receive:
  627              	.LVL57:
  628              	.LFB140:
-ARM GAS  /tmp/ccgYl2TI.s 			page 14
+ARM GAS  /tmp/cc7nSoGO.s 			page 14
 
 
  127:Src/ebyte_e22.c **** 
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  146:Src/ebyte_e22.c ****         uint8_t offset[2] = {bufStatus[1], 0x00}; // Pointer
  147:Src/ebyte_e22.c ****         HAL_SPI_Transmit(he22->hspi, offset, 2, HAL_MAX_DELAY);
  148:Src/ebyte_e22.c ****         HAL_SPI_Receive(he22->hspi, data, *length, HAL_MAX_DELAY);
-ARM GAS  /tmp/ccgYl2TI.s 			page 15
+ARM GAS  /tmp/cc7nSoGO.s 			page 15
 
 
  149:Src/ebyte_e22.c ****         HAL_GPIO_WritePin(he22->nss_port, he22->nss_pin, GPIO_PIN_SET);
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  701 0042 FFF7FEFF 		bl	HAL_GPIO_WritePin
  702              	.LVL64:
  144:Src/ebyte_e22.c ****         HAL_SPI_Transmit(he22->hspi, &rcmd, 1, HAL_MAX_DELAY);
-ARM GAS  /tmp/ccgYl2TI.s 			page 16
+ARM GAS  /tmp/cc7nSoGO.s 			page 16
 
 
  703              		.loc 1 144 9 view .LVU140
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  746 0098 0223     		movs	r3, #2
  747 009a 04AA     		add	r2, sp, #16
  748 009c 1946     		mov	r1, r3
-ARM GAS  /tmp/ccgYl2TI.s 			page 17
+ARM GAS  /tmp/cc7nSoGO.s 			page 17
 
 
  749 009e 2046     		mov	r0, r4
@@ -990,29 +990,29 @@ ARM GAS  /tmp/ccgYl2TI.s 			page 1
  773              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
  774              		.file 9 "Inc/ebyte_e22.h"
  775              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
-ARM GAS  /tmp/ccgYl2TI.s 			page 18
+ARM GAS  /tmp/cc7nSoGO.s 			page 18
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 ebyte_e22.c
-     /tmp/ccgYl2TI.s:21     .text.E22_WaitBusy:00000000 $t
-     /tmp/ccgYl2TI.s:26     .text.E22_WaitBusy:00000000 E22_WaitBusy
-     /tmp/ccgYl2TI.s:60     .text.E22_WriteCommand:00000000 $t
-     /tmp/ccgYl2TI.s:65     .text.E22_WriteCommand:00000000 E22_WriteCommand
-     /tmp/ccgYl2TI.s:133    .text.E22_ReadCommand:00000000 $t
-     /tmp/ccgYl2TI.s:138    .text.E22_ReadCommand:00000000 E22_ReadCommand
-     /tmp/ccgYl2TI.s:217    .text.E22_Init:00000000 $t
-     /tmp/ccgYl2TI.s:223    .text.E22_Init:00000000 E22_Init
-     /tmp/ccgYl2TI.s:409    .text.E22_Init:00000110 $d
-     /tmp/ccgYl2TI.s:417    .rodata.E22_SetModeRX.str1.4:00000000 $d
-     /tmp/ccgYl2TI.s:421    .text.E22_SetModeRX:00000000 $t
-     /tmp/ccgYl2TI.s:427    .text.E22_SetModeRX:00000000 E22_SetModeRX
-     /tmp/ccgYl2TI.s:483    .text.E22_SetModeRX:00000038 $d
-     /tmp/ccgYl2TI.s:488    .text.E22_Transmit:00000000 $t
-     /tmp/ccgYl2TI.s:494    .text.E22_Transmit:00000000 E22_Transmit
-     /tmp/ccgYl2TI.s:620    .text.E22_Receive:00000000 $t
-     /tmp/ccgYl2TI.s:626    .text.E22_Receive:00000000 E22_Receive
-     /tmp/ccgYl2TI.s:761    .rodata:00000000 $d
+     /tmp/cc7nSoGO.s:21     .text.E22_WaitBusy:00000000 $t
+     /tmp/cc7nSoGO.s:26     .text.E22_WaitBusy:00000000 E22_WaitBusy
+     /tmp/cc7nSoGO.s:60     .text.E22_WriteCommand:00000000 $t
+     /tmp/cc7nSoGO.s:65     .text.E22_WriteCommand:00000000 E22_WriteCommand
+     /tmp/cc7nSoGO.s:133    .text.E22_ReadCommand:00000000 $t
+     /tmp/cc7nSoGO.s:138    .text.E22_ReadCommand:00000000 E22_ReadCommand
+     /tmp/cc7nSoGO.s:217    .text.E22_Init:00000000 $t
+     /tmp/cc7nSoGO.s:223    .text.E22_Init:00000000 E22_Init
+     /tmp/cc7nSoGO.s:409    .text.E22_Init:00000110 $d
+     /tmp/cc7nSoGO.s:417    .rodata.E22_SetModeRX.str1.4:00000000 $d
+     /tmp/cc7nSoGO.s:421    .text.E22_SetModeRX:00000000 $t
+     /tmp/cc7nSoGO.s:427    .text.E22_SetModeRX:00000000 E22_SetModeRX
+     /tmp/cc7nSoGO.s:483    .text.E22_SetModeRX:00000038 $d
+     /tmp/cc7nSoGO.s:488    .text.E22_Transmit:00000000 $t
+     /tmp/cc7nSoGO.s:494    .text.E22_Transmit:00000000 E22_Transmit
+     /tmp/cc7nSoGO.s:620    .text.E22_Receive:00000000 $t
+     /tmp/cc7nSoGO.s:626    .text.E22_Receive:00000000 E22_Receive
+     /tmp/cc7nSoGO.s:761    .rodata:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_GPIO_ReadPin

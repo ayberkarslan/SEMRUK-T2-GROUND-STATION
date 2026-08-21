@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccYSK4Hu.s 			page 1
+ARM GAS  /tmp/ccekkBqW.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
   27:Src/usbd_conf.c **** #include "usbd_cdc.h"
   28:Src/usbd_conf.c **** 
   29:Src/usbd_conf.c **** /* USER CODE BEGIN Includes */
-ARM GAS  /tmp/ccYSK4Hu.s 			page 2
+ARM GAS  /tmp/ccekkBqW.s 			page 2
 
 
   30:Src/usbd_conf.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
   43              		.cfi_def_cfa_offset 136
   44 0004 0446     		mov	r4, r0
   71:Src/usbd_conf.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
-ARM GAS  /tmp/ccYSK4Hu.s 			page 3
+ARM GAS  /tmp/ccekkBqW.s 			page 3
 
 
   45              		.loc 1 71 3 is_stmt 1 view .LVU2
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  102:Src/usbd_conf.c **** 
  103:Src/usbd_conf.c ****     /* Peripheral interrupt init */
  104:Src/usbd_conf.c ****     HAL_NVIC_SetPriority(OTG_FS_IRQn, 5, 0);
-ARM GAS  /tmp/ccYSK4Hu.s 			page 4
+ARM GAS  /tmp/ccekkBqW.s 			page 4
 
 
  105:Src/usbd_conf.c ****     HAL_NVIC_EnableIRQ(OTG_FS_IRQn);
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  106              		.loc 1 88 5 is_stmt 1 view .LVU21
  107 0044 236B     		ldr	r3, [r4, #48]
  108 0046 03F00103 		and	r3, r3, #1
-ARM GAS  /tmp/ccYSK4Hu.s 			page 5
+ARM GAS  /tmp/ccekkBqW.s 			page 5
 
 
  109 004a 0093     		str	r3, [sp]
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  146              		.loc 1 101 5 view .LVU38
  147 0074 0195     		str	r5, [sp, #4]
  101:Src/usbd_conf.c **** 
-ARM GAS  /tmp/ccYSK4Hu.s 			page 6
+ARM GAS  /tmp/ccekkBqW.s 			page 6
 
 
  148              		.loc 1 101 5 view .LVU39
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  111:Src/usbd_conf.c **** 
  112:Src/usbd_conf.c **** void HAL_PCD_MspDeInit(PCD_HandleTypeDef* pcdHandle)
  113:Src/usbd_conf.c **** {
-ARM GAS  /tmp/ccYSK4Hu.s 			page 7
+ARM GAS  /tmp/ccekkBqW.s 			page 7
 
 
  197              		.loc 1 113 1 view -0
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  227              	.LVL15:
  126:Src/usbd_conf.c **** 
  228              		.loc 1 126 5 is_stmt 0 view .LVU56
-ARM GAS  /tmp/ccYSK4Hu.s 			page 8
+ARM GAS  /tmp/ccekkBqW.s 			page 8
 
 
  229 001c FFF7FEFF 		bl	HAL_GPIO_DeInit
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  271              	.LVL20:
  149:Src/usbd_conf.c **** }
  272              		.loc 1 149 1 view .LVU63
-ARM GAS  /tmp/ccYSK4Hu.s 			page 9
+ARM GAS  /tmp/ccekkBqW.s 			page 9
 
 
  273 000e 08BD     		pop	{r3, pc}
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  315              		.thumb
  316              		.thumb_func
  318              	HAL_PCD_DataInStageCallback:
-ARM GAS  /tmp/ccYSK4Hu.s 			page 10
+ARM GAS  /tmp/ccekkBqW.s 			page 10
 
 
  319              	.LVL24:
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  185:Src/usbd_conf.c ****   */
  186:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
  187:Src/usbd_conf.c **** static void PCD_SOFCallback(PCD_HandleTypeDef *hpcd)
-ARM GAS  /tmp/ccYSK4Hu.s 			page 11
+ARM GAS  /tmp/ccekkBqW.s 			page 11
 
 
  188:Src/usbd_conf.c **** #else
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  393              		.cfi_def_cfa_offset 8
  394              		.cfi_offset 4, -8
  395              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccYSK4Hu.s 			page 12
+ARM GAS  /tmp/ccekkBqW.s 			page 12
 
 
  396 0002 0446     		mov	r4, r0
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  218:Src/usbd_conf.c ****   }
  429              		.loc 1 218 5 is_stmt 0 view .LVU92
  430 0024 F2E7     		b	.L26
-ARM GAS  /tmp/ccYSK4Hu.s 			page 13
+ARM GAS  /tmp/ccekkBqW.s 			page 13
 
 
  431              		.cfi_endproc
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  468 001a E37A     		ldrb	r3, [r4, #11]	@ zero_extendqisi2
  469              		.loc 1 244 6 view .LVU100
  470 001c 23B1     		cbz	r3, .L28
-ARM GAS  /tmp/ccYSK4Hu.s 			page 14
+ARM GAS  /tmp/ccekkBqW.s 			page 14
 
 
  245:Src/usbd_conf.c ****   {
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  508              		.cfi_offset 3, -8
  509              		.cfi_offset 14, -4
  264:Src/usbd_conf.c ****   /* USER CODE BEGIN 3 */
-ARM GAS  /tmp/ccYSK4Hu.s 			page 15
+ARM GAS  /tmp/ccekkBqW.s 			page 15
 
 
  265:Src/usbd_conf.c **** 
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  547              		.loc 1 283 1 view .LVU115
  548 000a 08BD     		pop	{r3, pc}
  549              		.cfi_endproc
-ARM GAS  /tmp/ccYSK4Hu.s 			page 16
+ARM GAS  /tmp/ccekkBqW.s 			page 16
 
 
  550              	.LFE147:
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  299:Src/usbd_conf.c **** 
  300:Src/usbd_conf.c **** /**
  301:Src/usbd_conf.c ****   * @brief  Connect callback.
-ARM GAS  /tmp/ccYSK4Hu.s 			page 17
+ARM GAS  /tmp/ccekkBqW.s 			page 17
 
 
  302:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  626              		@ args = 0, pretend = 0, frame = 0
  627              		@ frame_needed = 0, uses_anonymous_args = 0
  628              		.loc 1 324 1 is_stmt 0 view .LVU127
-ARM GAS  /tmp/ccYSK4Hu.s 			page 18
+ARM GAS  /tmp/ccekkBqW.s 			page 18
 
 
  629 0000 08B5     		push	{r3, lr}
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  346:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
  347:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
  348:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
-ARM GAS  /tmp/ccYSK4Hu.s 			page 19
+ARM GAS  /tmp/ccekkBqW.s 			page 19
 
 
  349:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  342:Src/usbd_conf.c ****   pdev->pData = &hpcd_USB_OTG_FS;
  683              		.loc 1 342 25 view .LVU141
  684 000e C0F8E034 		str	r3, [r0, #1248]
-ARM GAS  /tmp/ccYSK4Hu.s 			page 20
+ARM GAS  /tmp/ccekkBqW.s 			page 20
 
 
  343:Src/usbd_conf.c **** 
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  353:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
  719              		.loc 1 353 44 is_stmt 0 view .LVU162
  720 0030 8373     		strb	r3, [r0, #14]
-ARM GAS  /tmp/ccYSK4Hu.s 			page 21
+ARM GAS  /tmp/ccekkBqW.s 			page 21
 
 
  354:Src/usbd_conf.c ****   if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  766              		.global	USBD_LL_IsStallEP
  767              		.syntax unified
  768              		.thumb
-ARM GAS  /tmp/ccYSK4Hu.s 			page 22
+ARM GAS  /tmp/ccekkBqW.s 			page 22
 
 
  769              		.thumb_func
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  431:Src/usbd_conf.c **** }
  432:Src/usbd_conf.c **** 
  433:Src/usbd_conf.c **** /**
-ARM GAS  /tmp/ccYSK4Hu.s 			page 23
+ARM GAS  /tmp/ccekkBqW.s 			page 23
 
 
  434:Src/usbd_conf.c ****   * @brief  Opens an endpoint of the low level driver.
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  488:Src/usbd_conf.c **** 
  489:Src/usbd_conf.c **** /**
  490:Src/usbd_conf.c ****   * @brief  Sets a Stall condition on an endpoint of the Low Level Driver.
-ARM GAS  /tmp/ccYSK4Hu.s 			page 24
+ARM GAS  /tmp/ccekkBqW.s 			page 24
 
 
  491:Src/usbd_conf.c ****   * @param  pdev: Device handle
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  783              		.loc 1 535 3 is_stmt 1 view .LVU177
  784              		.loc 1 535 5 is_stmt 0 view .LVU178
  785 0004 11F0800F 		tst	r1, #128
-ARM GAS  /tmp/ccYSK4Hu.s 			page 25
+ARM GAS  /tmp/ccekkBqW.s 			page 25
 
 
  786 0008 08D1     		bne	.L57
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  545:Src/usbd_conf.c **** /**
  546:Src/usbd_conf.c ****   * @brief  Assigns a USB address to the device.
  547:Src/usbd_conf.c ****   * @param  pdev: Device handle
-ARM GAS  /tmp/ccYSK4Hu.s 			page 26
+ARM GAS  /tmp/ccekkBqW.s 			page 26
 
 
  548:Src/usbd_conf.c ****   * @param  dev_addr: Device address
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  602:Src/usbd_conf.c **** 
  603:Src/usbd_conf.c **** /**
  604:Src/usbd_conf.c ****   * @brief  Returns the last transferred packet size.
-ARM GAS  /tmp/ccYSK4Hu.s 			page 27
+ARM GAS  /tmp/ccekkBqW.s 			page 27
 
 
  605:Src/usbd_conf.c ****   * @param  pdev: Device handle
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  867              		.cfi_def_cfa_offset 8
  868              		.cfi_offset 4, -8
  869              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccYSK4Hu.s 			page 28
+ARM GAS  /tmp/ccekkBqW.s 			page 28
 
 
  870 0002 0446     		mov	r4, r0
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  648:Src/usbd_conf.c **** }
  898              		.loc 1 648 1 view .LVU207
  899 002e 0CE0     		b	.L60
-ARM GAS  /tmp/ccYSK4Hu.s 			page 29
+ARM GAS  /tmp/ccekkBqW.s 			page 29
 
 
  900              	.LVL82:
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  945              		.syntax unified
  946              		.thumb
  947              		.thumb_func
-ARM GAS  /tmp/ccYSK4Hu.s 			page 30
+ARM GAS  /tmp/ccekkBqW.s 			page 30
 
 
  949              	USBD_static_malloc:
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  978              	USBD_static_free:
  979              	.LVL89:
  980              	.LFB167:
-ARM GAS  /tmp/ccYSK4Hu.s 			page 31
+ARM GAS  /tmp/ccekkBqW.s 			page 31
 
 
  676:Src/usbd_conf.c **** 
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1017              	.LFE168:
  1019              		.section	.text.USBD_Get_USB_Status,"ax",%progbits
  1020              		.align	1
-ARM GAS  /tmp/ccYSK4Hu.s 			page 32
+ARM GAS  /tmp/ccekkBqW.s 			page 32
 
 
  1021              		.global	USBD_Get_USB_Status
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1054              	.LVL95:
  1055              	.L82:
  712:Src/usbd_conf.c ****     break;
-ARM GAS  /tmp/ccYSK4Hu.s 			page 33
+ARM GAS  /tmp/ccekkBqW.s 			page 33
 
 
  1056              		.loc 1 712 18 view .LVU237
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  394:Src/usbd_conf.c **** 
  1096              		.loc 1 394 3 is_stmt 1 view .LVU247
  394:Src/usbd_conf.c **** 
-ARM GAS  /tmp/ccYSK4Hu.s 			page 34
+ARM GAS  /tmp/ccekkBqW.s 			page 34
 
 
  1097              		.loc 1 394 17 is_stmt 0 view .LVU248
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  414:Src/usbd_conf.c **** 
  1141              		.loc 1 414 1 is_stmt 0 view .LVU261
  1142 000e 08BD     		pop	{r3, pc}
-ARM GAS  /tmp/ccYSK4Hu.s 			page 35
+ARM GAS  /tmp/ccekkBqW.s 			page 35
 
 
  1143              		.cfi_endproc
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1189              		.syntax unified
  1190              		.thumb
  1191              		.thumb_func
-ARM GAS  /tmp/ccYSK4Hu.s 			page 36
+ARM GAS  /tmp/ccekkBqW.s 			page 36
 
 
  1193              	USBD_LL_OpenEP:
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1236              		.thumb_func
  1238              	USBD_LL_CloseEP:
  1239              	.LVL118:
-ARM GAS  /tmp/ccYSK4Hu.s 			page 37
+ARM GAS  /tmp/ccekkBqW.s 			page 37
 
 
  1240              	.LFB156:
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1284              		@ frame_needed = 0, uses_anonymous_args = 0
  478:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
  1285              		.loc 1 478 1 is_stmt 0 view .LVU297
-ARM GAS  /tmp/ccYSK4Hu.s 			page 38
+ARM GAS  /tmp/ccekkBqW.s 			page 38
 
 
  1286 0000 08B5     		push	{r3, lr}
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  497:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
  1331              		.loc 1 497 3 is_stmt 1 view .LVU309
  1332              	.LVL129:
-ARM GAS  /tmp/ccYSK4Hu.s 			page 39
+ARM GAS  /tmp/ccekkBqW.s 			page 39
 
 
  498:Src/usbd_conf.c **** 
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1375              		.loc 1 518 16 is_stmt 0 view .LVU323
  1376 0002 D0F8C802 		ldr	r0, [r0, #712]
  1377              	.LVL135:
-ARM GAS  /tmp/ccYSK4Hu.s 			page 40
+ARM GAS  /tmp/ccekkBqW.s 			page 40
 
 
  518:Src/usbd_conf.c **** 
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1421              		.loc 1 558 3 is_stmt 1 view .LVU336
  558:Src/usbd_conf.c **** 
  1422              		.loc 1 558 17 is_stmt 0 view .LVU337
-ARM GAS  /tmp/ccYSK4Hu.s 			page 41
+ARM GAS  /tmp/ccekkBqW.s 			page 41
 
 
  1423 000a FFF7FEFF 		bl	USBD_Get_USB_Status
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1466              		.loc 1 581 1 is_stmt 0 view .LVU350
  1467 000e 08BD     		pop	{r3, pc}
  1468              		.cfi_endproc
-ARM GAS  /tmp/ccYSK4Hu.s 			page 42
+ARM GAS  /tmp/ccekkBqW.s 			page 42
 
 
  1469              	.LFE162:
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1516      00000000 
  1516      00000000 
  1516      00000000 
-ARM GAS  /tmp/ccYSK4Hu.s 			page 43
+ARM GAS  /tmp/ccekkBqW.s 			page 43
 
 
  1516      00000000 
@@ -2549,90 +2549,90 @@ ARM GAS  /tmp/ccYSK4Hu.s 			page 1
  1539              		.file 15 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
  1540              		.file 16 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h"
  1541              		.file 17 "<built-in>"
-ARM GAS  /tmp/ccYSK4Hu.s 			page 44
+ARM GAS  /tmp/ccekkBqW.s 			page 44
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usbd_conf.c
-     /tmp/ccYSK4Hu.s:21     .text.HAL_PCD_MspInit:00000000 $t
-     /tmp/ccYSK4Hu.s:27     .text.HAL_PCD_MspInit:00000000 HAL_PCD_MspInit
-     /tmp/ccYSK4Hu.s:182    .text.HAL_PCD_MspInit:000000a0 $d
-     /tmp/ccYSK4Hu.s:188    .text.HAL_PCD_MspDeInit:00000000 $t
-     /tmp/ccYSK4Hu.s:194    .text.HAL_PCD_MspDeInit:00000000 HAL_PCD_MspDeInit
-     /tmp/ccYSK4Hu.s:240    .text.HAL_PCD_MspDeInit:00000028 $d
-     /tmp/ccYSK4Hu.s:246    .text.HAL_PCD_SetupStageCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:252    .text.HAL_PCD_SetupStageCallback:00000000 HAL_PCD_SetupStageCallback
-     /tmp/ccYSK4Hu.s:278    .text.HAL_PCD_DataOutStageCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:284    .text.HAL_PCD_DataOutStageCallback:00000000 HAL_PCD_DataOutStageCallback
-     /tmp/ccYSK4Hu.s:312    .text.HAL_PCD_DataInStageCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:318    .text.HAL_PCD_DataInStageCallback:00000000 HAL_PCD_DataInStageCallback
-     /tmp/ccYSK4Hu.s:346    .text.HAL_PCD_SOFCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:352    .text.HAL_PCD_SOFCallback:00000000 HAL_PCD_SOFCallback
-     /tmp/ccYSK4Hu.s:377    .text.HAL_PCD_ResetCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:383    .text.HAL_PCD_ResetCallback:00000000 HAL_PCD_ResetCallback
-     /tmp/ccYSK4Hu.s:435    .text.HAL_PCD_SuspendCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:441    .text.HAL_PCD_SuspendCallback:00000000 HAL_PCD_SuspendCallback
-     /tmp/ccYSK4Hu.s:486    .text.HAL_PCD_SuspendCallback:0000002c $d
-     /tmp/ccYSK4Hu.s:491    .text.HAL_PCD_ResumeCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:497    .text.HAL_PCD_ResumeCallback:00000000 HAL_PCD_ResumeCallback
-     /tmp/ccYSK4Hu.s:522    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:528    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 HAL_PCD_ISOOUTIncompleteCallback
-     /tmp/ccYSK4Hu.s:553    .text.HAL_PCD_ISOINIncompleteCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:559    .text.HAL_PCD_ISOINIncompleteCallback:00000000 HAL_PCD_ISOINIncompleteCallback
-     /tmp/ccYSK4Hu.s:584    .text.HAL_PCD_ConnectCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:590    .text.HAL_PCD_ConnectCallback:00000000 HAL_PCD_ConnectCallback
-     /tmp/ccYSK4Hu.s:615    .text.HAL_PCD_DisconnectCallback:00000000 $t
-     /tmp/ccYSK4Hu.s:621    .text.HAL_PCD_DisconnectCallback:00000000 HAL_PCD_DisconnectCallback
-     /tmp/ccYSK4Hu.s:646    .text.USBD_LL_Init:00000000 $t
-     /tmp/ccYSK4Hu.s:652    .text.USBD_LL_Init:00000000 USBD_LL_Init
-     /tmp/ccYSK4Hu.s:760    .text.USBD_LL_Init:00000060 $d
-     /tmp/ccYSK4Hu.s:1522   .bss.hpcd_USB_OTG_FS:00000000 hpcd_USB_OTG_FS
-     /tmp/ccYSK4Hu.s:765    .text.USBD_LL_IsStallEP:00000000 $t
-     /tmp/ccYSK4Hu.s:771    .text.USBD_LL_IsStallEP:00000000 USBD_LL_IsStallEP
-     /tmp/ccYSK4Hu.s:819    .text.USBD_LL_GetRxDataSize:00000000 $t
-     /tmp/ccYSK4Hu.s:825    .text.USBD_LL_GetRxDataSize:00000000 USBD_LL_GetRxDataSize
-     /tmp/ccYSK4Hu.s:851    .text.HAL_PCDEx_LPM_Callback:00000000 $t
-     /tmp/ccYSK4Hu.s:857    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
-     /tmp/ccYSK4Hu.s:938    .text.HAL_PCDEx_LPM_Callback:0000005c $d
-     /tmp/ccYSK4Hu.s:943    .text.USBD_static_malloc:00000000 $t
-     /tmp/ccYSK4Hu.s:949    .text.USBD_static_malloc:00000000 USBD_static_malloc
-     /tmp/ccYSK4Hu.s:967    .text.USBD_static_malloc:00000004 $d
-     /tmp/ccYSK4Hu.s:1515   .bss.mem.0:00000000 mem.0
-     /tmp/ccYSK4Hu.s:972    .text.USBD_static_free:00000000 $t
-     /tmp/ccYSK4Hu.s:978    .text.USBD_static_free:00000000 USBD_static_free
-     /tmp/ccYSK4Hu.s:992    .text.USBD_LL_Delay:00000000 $t
-     /tmp/ccYSK4Hu.s:998    .text.USBD_LL_Delay:00000000 USBD_LL_Delay
-     /tmp/ccYSK4Hu.s:1020   .text.USBD_Get_USB_Status:00000000 $t
-     /tmp/ccYSK4Hu.s:1026   .text.USBD_Get_USB_Status:00000000 USBD_Get_USB_Status
-     /tmp/ccYSK4Hu.s:1040   .text.USBD_Get_USB_Status:00000008 $d
-     /tmp/ccYSK4Hu.s:1044   .text.USBD_Get_USB_Status:0000000c $t
-     /tmp/ccYSK4Hu.s:1067   .text.USBD_LL_DeInit:00000000 $t
-     /tmp/ccYSK4Hu.s:1073   .text.USBD_LL_DeInit:00000000 USBD_LL_DeInit
-     /tmp/ccYSK4Hu.s:1107   .text.USBD_LL_Start:00000000 $t
-ARM GAS  /tmp/ccYSK4Hu.s 			page 45
+     /tmp/ccekkBqW.s:21     .text.HAL_PCD_MspInit:00000000 $t
+     /tmp/ccekkBqW.s:27     .text.HAL_PCD_MspInit:00000000 HAL_PCD_MspInit
+     /tmp/ccekkBqW.s:182    .text.HAL_PCD_MspInit:000000a0 $d
+     /tmp/ccekkBqW.s:188    .text.HAL_PCD_MspDeInit:00000000 $t
+     /tmp/ccekkBqW.s:194    .text.HAL_PCD_MspDeInit:00000000 HAL_PCD_MspDeInit
+     /tmp/ccekkBqW.s:240    .text.HAL_PCD_MspDeInit:00000028 $d
+     /tmp/ccekkBqW.s:246    .text.HAL_PCD_SetupStageCallback:00000000 $t
+     /tmp/ccekkBqW.s:252    .text.HAL_PCD_SetupStageCallback:00000000 HAL_PCD_SetupStageCallback
+     /tmp/ccekkBqW.s:278    .text.HAL_PCD_DataOutStageCallback:00000000 $t
+     /tmp/ccekkBqW.s:284    .text.HAL_PCD_DataOutStageCallback:00000000 HAL_PCD_DataOutStageCallback
+     /tmp/ccekkBqW.s:312    .text.HAL_PCD_DataInStageCallback:00000000 $t
+     /tmp/ccekkBqW.s:318    .text.HAL_PCD_DataInStageCallback:00000000 HAL_PCD_DataInStageCallback
+     /tmp/ccekkBqW.s:346    .text.HAL_PCD_SOFCallback:00000000 $t
+     /tmp/ccekkBqW.s:352    .text.HAL_PCD_SOFCallback:00000000 HAL_PCD_SOFCallback
+     /tmp/ccekkBqW.s:377    .text.HAL_PCD_ResetCallback:00000000 $t
+     /tmp/ccekkBqW.s:383    .text.HAL_PCD_ResetCallback:00000000 HAL_PCD_ResetCallback
+     /tmp/ccekkBqW.s:435    .text.HAL_PCD_SuspendCallback:00000000 $t
+     /tmp/ccekkBqW.s:441    .text.HAL_PCD_SuspendCallback:00000000 HAL_PCD_SuspendCallback
+     /tmp/ccekkBqW.s:486    .text.HAL_PCD_SuspendCallback:0000002c $d
+     /tmp/ccekkBqW.s:491    .text.HAL_PCD_ResumeCallback:00000000 $t
+     /tmp/ccekkBqW.s:497    .text.HAL_PCD_ResumeCallback:00000000 HAL_PCD_ResumeCallback
+     /tmp/ccekkBqW.s:522    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 $t
+     /tmp/ccekkBqW.s:528    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 HAL_PCD_ISOOUTIncompleteCallback
+     /tmp/ccekkBqW.s:553    .text.HAL_PCD_ISOINIncompleteCallback:00000000 $t
+     /tmp/ccekkBqW.s:559    .text.HAL_PCD_ISOINIncompleteCallback:00000000 HAL_PCD_ISOINIncompleteCallback
+     /tmp/ccekkBqW.s:584    .text.HAL_PCD_ConnectCallback:00000000 $t
+     /tmp/ccekkBqW.s:590    .text.HAL_PCD_ConnectCallback:00000000 HAL_PCD_ConnectCallback
+     /tmp/ccekkBqW.s:615    .text.HAL_PCD_DisconnectCallback:00000000 $t
+     /tmp/ccekkBqW.s:621    .text.HAL_PCD_DisconnectCallback:00000000 HAL_PCD_DisconnectCallback
+     /tmp/ccekkBqW.s:646    .text.USBD_LL_Init:00000000 $t
+     /tmp/ccekkBqW.s:652    .text.USBD_LL_Init:00000000 USBD_LL_Init
+     /tmp/ccekkBqW.s:760    .text.USBD_LL_Init:00000060 $d
+     /tmp/ccekkBqW.s:1522   .bss.hpcd_USB_OTG_FS:00000000 hpcd_USB_OTG_FS
+     /tmp/ccekkBqW.s:765    .text.USBD_LL_IsStallEP:00000000 $t
+     /tmp/ccekkBqW.s:771    .text.USBD_LL_IsStallEP:00000000 USBD_LL_IsStallEP
+     /tmp/ccekkBqW.s:819    .text.USBD_LL_GetRxDataSize:00000000 $t
+     /tmp/ccekkBqW.s:825    .text.USBD_LL_GetRxDataSize:00000000 USBD_LL_GetRxDataSize
+     /tmp/ccekkBqW.s:851    .text.HAL_PCDEx_LPM_Callback:00000000 $t
+     /tmp/ccekkBqW.s:857    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
+     /tmp/ccekkBqW.s:938    .text.HAL_PCDEx_LPM_Callback:0000005c $d
+     /tmp/ccekkBqW.s:943    .text.USBD_static_malloc:00000000 $t
+     /tmp/ccekkBqW.s:949    .text.USBD_static_malloc:00000000 USBD_static_malloc
+     /tmp/ccekkBqW.s:967    .text.USBD_static_malloc:00000004 $d
+     /tmp/ccekkBqW.s:1515   .bss.mem.0:00000000 mem.0
+     /tmp/ccekkBqW.s:972    .text.USBD_static_free:00000000 $t
+     /tmp/ccekkBqW.s:978    .text.USBD_static_free:00000000 USBD_static_free
+     /tmp/ccekkBqW.s:992    .text.USBD_LL_Delay:00000000 $t
+     /tmp/ccekkBqW.s:998    .text.USBD_LL_Delay:00000000 USBD_LL_Delay
+     /tmp/ccekkBqW.s:1020   .text.USBD_Get_USB_Status:00000000 $t
+     /tmp/ccekkBqW.s:1026   .text.USBD_Get_USB_Status:00000000 USBD_Get_USB_Status
+     /tmp/ccekkBqW.s:1040   .text.USBD_Get_USB_Status:00000008 $d
+     /tmp/ccekkBqW.s:1044   .text.USBD_Get_USB_Status:0000000c $t
+     /tmp/ccekkBqW.s:1067   .text.USBD_LL_DeInit:00000000 $t
+     /tmp/ccekkBqW.s:1073   .text.USBD_LL_DeInit:00000000 USBD_LL_DeInit
+     /tmp/ccekkBqW.s:1107   .text.USBD_LL_Start:00000000 $t
+ARM GAS  /tmp/ccekkBqW.s 			page 45
 
 
-     /tmp/ccYSK4Hu.s:1113   .text.USBD_LL_Start:00000000 USBD_LL_Start
-     /tmp/ccYSK4Hu.s:1147   .text.USBD_LL_Stop:00000000 $t
-     /tmp/ccYSK4Hu.s:1153   .text.USBD_LL_Stop:00000000 USBD_LL_Stop
-     /tmp/ccYSK4Hu.s:1187   .text.USBD_LL_OpenEP:00000000 $t
-     /tmp/ccYSK4Hu.s:1193   .text.USBD_LL_OpenEP:00000000 USBD_LL_OpenEP
-     /tmp/ccYSK4Hu.s:1232   .text.USBD_LL_CloseEP:00000000 $t
-     /tmp/ccYSK4Hu.s:1238   .text.USBD_LL_CloseEP:00000000 USBD_LL_CloseEP
-     /tmp/ccYSK4Hu.s:1272   .text.USBD_LL_FlushEP:00000000 $t
-     /tmp/ccYSK4Hu.s:1278   .text.USBD_LL_FlushEP:00000000 USBD_LL_FlushEP
-     /tmp/ccYSK4Hu.s:1312   .text.USBD_LL_StallEP:00000000 $t
-     /tmp/ccYSK4Hu.s:1318   .text.USBD_LL_StallEP:00000000 USBD_LL_StallEP
-     /tmp/ccYSK4Hu.s:1352   .text.USBD_LL_ClearStallEP:00000000 $t
-     /tmp/ccYSK4Hu.s:1358   .text.USBD_LL_ClearStallEP:00000000 USBD_LL_ClearStallEP
-     /tmp/ccYSK4Hu.s:1392   .text.USBD_LL_SetUSBAddress:00000000 $t
-     /tmp/ccYSK4Hu.s:1398   .text.USBD_LL_SetUSBAddress:00000000 USBD_LL_SetUSBAddress
-     /tmp/ccYSK4Hu.s:1432   .text.USBD_LL_Transmit:00000000 $t
-     /tmp/ccYSK4Hu.s:1438   .text.USBD_LL_Transmit:00000000 USBD_LL_Transmit
-     /tmp/ccYSK4Hu.s:1472   .text.USBD_LL_PrepareReceive:00000000 $t
-     /tmp/ccYSK4Hu.s:1478   .text.USBD_LL_PrepareReceive:00000000 USBD_LL_PrepareReceive
-     /tmp/ccYSK4Hu.s:1512   .bss.mem.0:00000000 $d
-     /tmp/ccYSK4Hu.s:1519   .bss.hpcd_USB_OTG_FS:00000000 $d
+     /tmp/ccekkBqW.s:1113   .text.USBD_LL_Start:00000000 USBD_LL_Start
+     /tmp/ccekkBqW.s:1147   .text.USBD_LL_Stop:00000000 $t
+     /tmp/ccekkBqW.s:1153   .text.USBD_LL_Stop:00000000 USBD_LL_Stop
+     /tmp/ccekkBqW.s:1187   .text.USBD_LL_OpenEP:00000000 $t
+     /tmp/ccekkBqW.s:1193   .text.USBD_LL_OpenEP:00000000 USBD_LL_OpenEP
+     /tmp/ccekkBqW.s:1232   .text.USBD_LL_CloseEP:00000000 $t
+     /tmp/ccekkBqW.s:1238   .text.USBD_LL_CloseEP:00000000 USBD_LL_CloseEP
+     /tmp/ccekkBqW.s:1272   .text.USBD_LL_FlushEP:00000000 $t
+     /tmp/ccekkBqW.s:1278   .text.USBD_LL_FlushEP:00000000 USBD_LL_FlushEP
+     /tmp/ccekkBqW.s:1312   .text.USBD_LL_StallEP:00000000 $t
+     /tmp/ccekkBqW.s:1318   .text.USBD_LL_StallEP:00000000 USBD_LL_StallEP
+     /tmp/ccekkBqW.s:1352   .text.USBD_LL_ClearStallEP:00000000 $t
+     /tmp/ccekkBqW.s:1358   .text.USBD_LL_ClearStallEP:00000000 USBD_LL_ClearStallEP
+     /tmp/ccekkBqW.s:1392   .text.USBD_LL_SetUSBAddress:00000000 $t
+     /tmp/ccekkBqW.s:1398   .text.USBD_LL_SetUSBAddress:00000000 USBD_LL_SetUSBAddress
+     /tmp/ccekkBqW.s:1432   .text.USBD_LL_Transmit:00000000 $t
+     /tmp/ccekkBqW.s:1438   .text.USBD_LL_Transmit:00000000 USBD_LL_Transmit
+     /tmp/ccekkBqW.s:1472   .text.USBD_LL_PrepareReceive:00000000 $t
+     /tmp/ccekkBqW.s:1478   .text.USBD_LL_PrepareReceive:00000000 USBD_LL_PrepareReceive
+     /tmp/ccekkBqW.s:1512   .bss.mem.0:00000000 $d
+     /tmp/ccekkBqW.s:1519   .bss.hpcd_USB_OTG_FS:00000000 $d
 
 UNDEFINED SYMBOLS
 memset
@@ -2669,7 +2669,7 @@ HAL_PCD_EP_Close
 HAL_PCD_EP_Flush
 HAL_PCD_EP_SetStall
 HAL_PCD_EP_ClrStall
-ARM GAS  /tmp/ccYSK4Hu.s 			page 46
+ARM GAS  /tmp/ccekkBqW.s 			page 46
 
 
 HAL_PCD_SetAddress
