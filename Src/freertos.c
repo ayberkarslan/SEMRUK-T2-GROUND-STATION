@@ -155,10 +155,7 @@ void StartDefaultTask(void const * argument)
 void StartTelemetryTask(void const * argument)
 {
   /* USER CODE BEGIN StartTelemetryTask */
-  /* Infinite loop */
-  for(;;)
-  {
-   Config_Init();
+     Config_Init();
     
       
       YRT_RFM98_DEV rfm98_dev;
@@ -183,6 +180,31 @@ void StartTelemetryTask(void const * argument)
       // modülü başlat
       YRT_RFM98_Init(&rfm98_dev);
       YRT_RFM98_Config(&rfm98_dev);
+  /* Infinite loop */
+  for(;;)
+  {
+
+        // PC4 high olduysa veri gelmiştir
+        if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET) 
+        {
+            uint8_t rxBuffer[56] = {0};
+            char usbBuffer[256] = {0};
+
+            // spiden veriyi çekiyoruz 56bytelik
+            if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 
+            {
+                // verileri alıp crc hesaplayacak 
+                if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
+                {
+                    // usbyte fırlat
+                    CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
+                }
+            }
+        }
+        
+
+        osDelay(1); 
+
   }
   /* USER CODE END StartTelemetryTask */
 }
