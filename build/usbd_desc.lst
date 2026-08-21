@@ -1,0 +1,1227 @@
+ARM GAS  /tmp/cc5C1vwh.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"usbd_desc.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/usbd_desc.c"
+  20              		.section	.text.USBD_FS_DeviceDescriptor,"ax",%progbits
+  21              		.align	1
+  22              		.global	USBD_FS_DeviceDescriptor
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	USBD_FS_DeviceDescriptor:
+  28              	.LVL0:
+  29              	.LFB138:
+   1:Src/usbd_desc.c **** /* USER CODE BEGIN Header */
+   2:Src/usbd_desc.c **** /**
+   3:Src/usbd_desc.c ****   ******************************************************************************
+   4:Src/usbd_desc.c ****   * @file           : usbd_desc.c
+   5:Src/usbd_desc.c ****   * @version        : v1.0_Cube
+   6:Src/usbd_desc.c ****   * @brief          : This file implements the USB device descriptors.
+   7:Src/usbd_desc.c ****   ******************************************************************************
+   8:Src/usbd_desc.c ****   * @attention
+   9:Src/usbd_desc.c ****   *
+  10:Src/usbd_desc.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Src/usbd_desc.c ****   * All rights reserved.
+  12:Src/usbd_desc.c ****   *
+  13:Src/usbd_desc.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Src/usbd_desc.c ****   * in the root directory of this software component.
+  15:Src/usbd_desc.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Src/usbd_desc.c ****   *
+  17:Src/usbd_desc.c ****   ******************************************************************************
+  18:Src/usbd_desc.c ****   */
+  19:Src/usbd_desc.c **** /* USER CODE END Header */
+  20:Src/usbd_desc.c **** 
+  21:Src/usbd_desc.c **** /* Includes ------------------------------------------------------------------*/
+  22:Src/usbd_desc.c **** #include "usbd_core.h"
+  23:Src/usbd_desc.c **** #include "usbd_desc.h"
+  24:Src/usbd_desc.c **** #include "usbd_conf.h"
+  25:Src/usbd_desc.c **** 
+  26:Src/usbd_desc.c **** /* USER CODE BEGIN INCLUDE */
+  27:Src/usbd_desc.c **** 
+  28:Src/usbd_desc.c **** /* USER CODE END INCLUDE */
+  29:Src/usbd_desc.c **** 
+ARM GAS  /tmp/cc5C1vwh.s 			page 2
+
+
+  30:Src/usbd_desc.c **** /* Private typedef -----------------------------------------------------------*/
+  31:Src/usbd_desc.c **** /* Private define ------------------------------------------------------------*/
+  32:Src/usbd_desc.c **** /* Private macro -------------------------------------------------------------*/
+  33:Src/usbd_desc.c **** 
+  34:Src/usbd_desc.c **** /* USER CODE BEGIN PV */
+  35:Src/usbd_desc.c **** /* Private variables ---------------------------------------------------------*/
+  36:Src/usbd_desc.c **** 
+  37:Src/usbd_desc.c **** /* USER CODE END PV */
+  38:Src/usbd_desc.c **** 
+  39:Src/usbd_desc.c **** /** @addtogroup STM32_USB_OTG_DEVICE_LIBRARY
+  40:Src/usbd_desc.c ****   * @{
+  41:Src/usbd_desc.c ****   */
+  42:Src/usbd_desc.c **** 
+  43:Src/usbd_desc.c **** /** @addtogroup USBD_DESC
+  44:Src/usbd_desc.c ****   * @{
+  45:Src/usbd_desc.c ****   */
+  46:Src/usbd_desc.c **** 
+  47:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_TypesDefinitions USBD_DESC_Private_TypesDefinitions
+  48:Src/usbd_desc.c ****   * @brief Private types.
+  49:Src/usbd_desc.c ****   * @{
+  50:Src/usbd_desc.c ****   */
+  51:Src/usbd_desc.c **** 
+  52:Src/usbd_desc.c **** /* USER CODE BEGIN PRIVATE_TYPES */
+  53:Src/usbd_desc.c **** 
+  54:Src/usbd_desc.c **** /* USER CODE END PRIVATE_TYPES */
+  55:Src/usbd_desc.c **** 
+  56:Src/usbd_desc.c **** /**
+  57:Src/usbd_desc.c ****   * @}
+  58:Src/usbd_desc.c ****   */
+  59:Src/usbd_desc.c **** 
+  60:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Defines USBD_DESC_Private_Defines
+  61:Src/usbd_desc.c ****   * @brief Private defines.
+  62:Src/usbd_desc.c ****   * @{
+  63:Src/usbd_desc.c ****   */
+  64:Src/usbd_desc.c **** 
+  65:Src/usbd_desc.c **** #define USBD_VID     1155
+  66:Src/usbd_desc.c **** #define USBD_LANGID_STRING     1033
+  67:Src/usbd_desc.c **** #define USBD_MANUFACTURER_STRING     "STMicroelectronics"
+  68:Src/usbd_desc.c **** #define USBD_PID_FS     22336
+  69:Src/usbd_desc.c **** #define USBD_PRODUCT_STRING_FS     "STM32 Virtual ComPort"
+  70:Src/usbd_desc.c **** #define USBD_CONFIGURATION_STRING_FS     "CDC Config"
+  71:Src/usbd_desc.c **** #define USBD_INTERFACE_STRING_FS     "CDC Interface"
+  72:Src/usbd_desc.c **** 
+  73:Src/usbd_desc.c **** #define USB_SIZ_BOS_DESC            0x0C
+  74:Src/usbd_desc.c **** 
+  75:Src/usbd_desc.c **** /* USER CODE BEGIN PRIVATE_DEFINES */
+  76:Src/usbd_desc.c **** 
+  77:Src/usbd_desc.c **** /* USER CODE END PRIVATE_DEFINES */
+  78:Src/usbd_desc.c **** 
+  79:Src/usbd_desc.c **** /**
+  80:Src/usbd_desc.c ****   * @}
+  81:Src/usbd_desc.c ****   */
+  82:Src/usbd_desc.c **** 
+  83:Src/usbd_desc.c **** /* USER CODE BEGIN 0 */
+  84:Src/usbd_desc.c **** 
+  85:Src/usbd_desc.c **** /* USER CODE END 0 */
+  86:Src/usbd_desc.c **** 
+ARM GAS  /tmp/cc5C1vwh.s 			page 3
+
+
+  87:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Macros USBD_DESC_Private_Macros
+  88:Src/usbd_desc.c ****   * @brief Private macros.
+  89:Src/usbd_desc.c ****   * @{
+  90:Src/usbd_desc.c ****   */
+  91:Src/usbd_desc.c **** 
+  92:Src/usbd_desc.c **** /* USER CODE BEGIN PRIVATE_MACRO */
+  93:Src/usbd_desc.c **** 
+  94:Src/usbd_desc.c **** /* USER CODE END PRIVATE_MACRO */
+  95:Src/usbd_desc.c **** 
+  96:Src/usbd_desc.c **** /**
+  97:Src/usbd_desc.c ****   * @}
+  98:Src/usbd_desc.c ****   */
+  99:Src/usbd_desc.c **** 
+ 100:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_FunctionPrototypes USBD_DESC_Private_FunctionPrototypes
+ 101:Src/usbd_desc.c ****   * @brief Private functions declaration.
+ 102:Src/usbd_desc.c ****   * @{
+ 103:Src/usbd_desc.c ****   */
+ 104:Src/usbd_desc.c **** 
+ 105:Src/usbd_desc.c **** static void Get_SerialNum(void);
+ 106:Src/usbd_desc.c **** static void IntToUnicode(uint32_t value, uint8_t * pbuf, uint8_t len);
+ 107:Src/usbd_desc.c **** 
+ 108:Src/usbd_desc.c **** /**
+ 109:Src/usbd_desc.c ****   * @}
+ 110:Src/usbd_desc.c ****   */
+ 111:Src/usbd_desc.c **** 
+ 112:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_FunctionPrototypes USBD_DESC_Private_FunctionPrototypes
+ 113:Src/usbd_desc.c ****   * @brief Private functions declaration for FS.
+ 114:Src/usbd_desc.c ****   * @{
+ 115:Src/usbd_desc.c ****   */
+ 116:Src/usbd_desc.c **** 
+ 117:Src/usbd_desc.c **** uint8_t * USBD_FS_DeviceDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 118:Src/usbd_desc.c **** uint8_t * USBD_FS_LangIDStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 119:Src/usbd_desc.c **** uint8_t * USBD_FS_ManufacturerStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 120:Src/usbd_desc.c **** uint8_t * USBD_FS_ProductStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 121:Src/usbd_desc.c **** uint8_t * USBD_FS_SerialStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 122:Src/usbd_desc.c **** uint8_t * USBD_FS_ConfigStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 123:Src/usbd_desc.c **** uint8_t * USBD_FS_InterfaceStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 124:Src/usbd_desc.c **** #if (USBD_LPM_ENABLED == 1)
+ 125:Src/usbd_desc.c **** uint8_t * USBD_FS_USR_BOSDescriptor(USBD_SpeedTypeDef speed, uint16_t *length);
+ 126:Src/usbd_desc.c **** #endif /* (USBD_LPM_ENABLED == 1) */
+ 127:Src/usbd_desc.c **** 
+ 128:Src/usbd_desc.c **** /**
+ 129:Src/usbd_desc.c ****   * @}
+ 130:Src/usbd_desc.c ****   */
+ 131:Src/usbd_desc.c **** 
+ 132:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Variables USBD_DESC_Private_Variables
+ 133:Src/usbd_desc.c ****   * @brief Private variables.
+ 134:Src/usbd_desc.c ****   * @{
+ 135:Src/usbd_desc.c ****   */
+ 136:Src/usbd_desc.c **** 
+ 137:Src/usbd_desc.c **** USBD_DescriptorsTypeDef FS_Desc =
+ 138:Src/usbd_desc.c **** {
+ 139:Src/usbd_desc.c ****   USBD_FS_DeviceDescriptor
+ 140:Src/usbd_desc.c **** , USBD_FS_LangIDStrDescriptor
+ 141:Src/usbd_desc.c **** , USBD_FS_ManufacturerStrDescriptor
+ 142:Src/usbd_desc.c **** , USBD_FS_ProductStrDescriptor
+ 143:Src/usbd_desc.c **** , USBD_FS_SerialStrDescriptor
+ARM GAS  /tmp/cc5C1vwh.s 			page 4
+
+
+ 144:Src/usbd_desc.c **** , USBD_FS_ConfigStrDescriptor
+ 145:Src/usbd_desc.c **** , USBD_FS_InterfaceStrDescriptor
+ 146:Src/usbd_desc.c **** #if (USBD_LPM_ENABLED == 1)
+ 147:Src/usbd_desc.c **** , USBD_FS_USR_BOSDescriptor
+ 148:Src/usbd_desc.c **** #endif /* (USBD_LPM_ENABLED == 1) */
+ 149:Src/usbd_desc.c **** };
+ 150:Src/usbd_desc.c **** 
+ 151:Src/usbd_desc.c **** #if defined ( __ICCARM__ ) /* IAR Compiler */
+ 152:Src/usbd_desc.c ****   #pragma data_alignment=4
+ 153:Src/usbd_desc.c **** #endif /* defined ( __ICCARM__ ) */
+ 154:Src/usbd_desc.c **** /** USB standard device descriptor. */
+ 155:Src/usbd_desc.c **** __ALIGN_BEGIN uint8_t USBD_FS_DeviceDesc[USB_LEN_DEV_DESC] __ALIGN_END =
+ 156:Src/usbd_desc.c **** {
+ 157:Src/usbd_desc.c ****   0x12,                       /*bLength */
+ 158:Src/usbd_desc.c ****   USB_DESC_TYPE_DEVICE,       /*bDescriptorType*/
+ 159:Src/usbd_desc.c **** #if (USBD_LPM_ENABLED == 1)
+ 160:Src/usbd_desc.c ****   0x01,                       /*bcdUSB */ /* changed to USB version 2.01
+ 161:Src/usbd_desc.c ****                                              in order to support LPM L1 suspend
+ 162:Src/usbd_desc.c ****                                              resume test of USBCV3.0*/
+ 163:Src/usbd_desc.c **** #else
+ 164:Src/usbd_desc.c ****   0x00,                       /*bcdUSB */
+ 165:Src/usbd_desc.c **** #endif /* (USBD_LPM_ENABLED == 1) */
+ 166:Src/usbd_desc.c ****   0x02,
+ 167:Src/usbd_desc.c ****   0x02,                       /*bDeviceClass*/
+ 168:Src/usbd_desc.c ****   0x02,                       /*bDeviceSubClass*/
+ 169:Src/usbd_desc.c ****   0x00,                       /*bDeviceProtocol*/
+ 170:Src/usbd_desc.c ****   USB_MAX_EP0_SIZE,           /*bMaxPacketSize*/
+ 171:Src/usbd_desc.c ****   LOBYTE(USBD_VID),           /*idVendor*/
+ 172:Src/usbd_desc.c ****   HIBYTE(USBD_VID),           /*idVendor*/
+ 173:Src/usbd_desc.c ****   LOBYTE(USBD_PID_FS),        /*idProduct*/
+ 174:Src/usbd_desc.c ****   HIBYTE(USBD_PID_FS),        /*idProduct*/
+ 175:Src/usbd_desc.c ****   0x00,                       /*bcdDevice rel. 2.00*/
+ 176:Src/usbd_desc.c ****   0x02,
+ 177:Src/usbd_desc.c ****   USBD_IDX_MFC_STR,           /*Index of manufacturer  string*/
+ 178:Src/usbd_desc.c ****   USBD_IDX_PRODUCT_STR,       /*Index of product string*/
+ 179:Src/usbd_desc.c ****   USBD_IDX_SERIAL_STR,        /*Index of serial number string*/
+ 180:Src/usbd_desc.c ****   USBD_MAX_NUM_CONFIGURATION  /*bNumConfigurations*/
+ 181:Src/usbd_desc.c **** };
+ 182:Src/usbd_desc.c **** 
+ 183:Src/usbd_desc.c **** /* USB_DeviceDescriptor */
+ 184:Src/usbd_desc.c **** /** BOS descriptor. */
+ 185:Src/usbd_desc.c **** #if (USBD_LPM_ENABLED == 1)
+ 186:Src/usbd_desc.c **** #if defined ( __ICCARM__ ) /* IAR Compiler */
+ 187:Src/usbd_desc.c ****   #pragma data_alignment=4
+ 188:Src/usbd_desc.c **** #endif /* defined ( __ICCARM__ ) */
+ 189:Src/usbd_desc.c **** __ALIGN_BEGIN uint8_t USBD_FS_BOSDesc[USB_SIZ_BOS_DESC] __ALIGN_END =
+ 190:Src/usbd_desc.c **** {
+ 191:Src/usbd_desc.c ****   0x5,
+ 192:Src/usbd_desc.c ****   USB_DESC_TYPE_BOS,
+ 193:Src/usbd_desc.c ****   0xC,
+ 194:Src/usbd_desc.c ****   0x0,
+ 195:Src/usbd_desc.c ****   0x1,  /* 1 device capability*/
+ 196:Src/usbd_desc.c ****         /* device capability*/
+ 197:Src/usbd_desc.c ****   0x7,
+ 198:Src/usbd_desc.c ****   USB_DEVICE_CAPABITY_TYPE,
+ 199:Src/usbd_desc.c ****   0x2,
+ 200:Src/usbd_desc.c ****   0x2,  /* LPM capability bit set*/
+ARM GAS  /tmp/cc5C1vwh.s 			page 5
+
+
+ 201:Src/usbd_desc.c ****   0x0,
+ 202:Src/usbd_desc.c ****   0x0,
+ 203:Src/usbd_desc.c ****   0x0
+ 204:Src/usbd_desc.c **** };
+ 205:Src/usbd_desc.c **** #endif /* (USBD_LPM_ENABLED == 1) */
+ 206:Src/usbd_desc.c **** 
+ 207:Src/usbd_desc.c **** /**
+ 208:Src/usbd_desc.c ****   * @}
+ 209:Src/usbd_desc.c ****   */
+ 210:Src/usbd_desc.c **** 
+ 211:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Variables USBD_DESC_Private_Variables
+ 212:Src/usbd_desc.c ****   * @brief Private variables.
+ 213:Src/usbd_desc.c ****   * @{
+ 214:Src/usbd_desc.c ****   */
+ 215:Src/usbd_desc.c **** 
+ 216:Src/usbd_desc.c **** #if defined ( __ICCARM__ ) /* IAR Compiler */
+ 217:Src/usbd_desc.c ****   #pragma data_alignment=4
+ 218:Src/usbd_desc.c **** #endif /* defined ( __ICCARM__ ) */
+ 219:Src/usbd_desc.c **** 
+ 220:Src/usbd_desc.c **** /** USB lang identifier descriptor. */
+ 221:Src/usbd_desc.c **** __ALIGN_BEGIN uint8_t USBD_LangIDDesc[USB_LEN_LANGID_STR_DESC] __ALIGN_END =
+ 222:Src/usbd_desc.c **** {
+ 223:Src/usbd_desc.c ****      USB_LEN_LANGID_STR_DESC,
+ 224:Src/usbd_desc.c ****      USB_DESC_TYPE_STRING,
+ 225:Src/usbd_desc.c ****      LOBYTE(USBD_LANGID_STRING),
+ 226:Src/usbd_desc.c ****      HIBYTE(USBD_LANGID_STRING)
+ 227:Src/usbd_desc.c **** };
+ 228:Src/usbd_desc.c **** 
+ 229:Src/usbd_desc.c **** #if defined ( __ICCARM__ ) /* IAR Compiler */
+ 230:Src/usbd_desc.c ****   #pragma data_alignment=4
+ 231:Src/usbd_desc.c **** #endif /* defined ( __ICCARM__ ) */
+ 232:Src/usbd_desc.c **** /* Internal string descriptor. */
+ 233:Src/usbd_desc.c **** __ALIGN_BEGIN uint8_t USBD_StrDesc[USBD_MAX_STR_DESC_SIZ] __ALIGN_END;
+ 234:Src/usbd_desc.c **** 
+ 235:Src/usbd_desc.c **** #if defined ( __ICCARM__ ) /*!< IAR Compiler */
+ 236:Src/usbd_desc.c ****   #pragma data_alignment=4
+ 237:Src/usbd_desc.c **** #endif
+ 238:Src/usbd_desc.c **** __ALIGN_BEGIN uint8_t USBD_StringSerial[USB_SIZ_STRING_SERIAL] __ALIGN_END = {
+ 239:Src/usbd_desc.c ****   USB_SIZ_STRING_SERIAL,
+ 240:Src/usbd_desc.c ****   USB_DESC_TYPE_STRING,
+ 241:Src/usbd_desc.c **** };
+ 242:Src/usbd_desc.c **** 
+ 243:Src/usbd_desc.c **** /**
+ 244:Src/usbd_desc.c ****   * @}
+ 245:Src/usbd_desc.c ****   */
+ 246:Src/usbd_desc.c **** 
+ 247:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Functions USBD_DESC_Private_Functions
+ 248:Src/usbd_desc.c ****   * @brief Private functions.
+ 249:Src/usbd_desc.c ****   * @{
+ 250:Src/usbd_desc.c ****   */
+ 251:Src/usbd_desc.c **** 
+ 252:Src/usbd_desc.c **** /**
+ 253:Src/usbd_desc.c ****   * @brief  Return the device descriptor
+ 254:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 255:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 256:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 257:Src/usbd_desc.c ****   */
+ARM GAS  /tmp/cc5C1vwh.s 			page 6
+
+
+ 258:Src/usbd_desc.c **** uint8_t * USBD_FS_DeviceDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 259:Src/usbd_desc.c **** {
+  30              		.loc 1 259 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+ 260:Src/usbd_desc.c ****   UNUSED(speed);
+  35              		.loc 1 260 3 view .LVU1
+ 261:Src/usbd_desc.c ****   *length = sizeof(USBD_FS_DeviceDesc);
+  36              		.loc 1 261 3 view .LVU2
+  37              		.loc 1 261 11 is_stmt 0 view .LVU3
+  38 0000 1223     		movs	r3, #18
+  39 0002 0B80     		strh	r3, [r1]	@ movhi
+ 262:Src/usbd_desc.c ****   return USBD_FS_DeviceDesc;
+  40              		.loc 1 262 3 is_stmt 1 view .LVU4
+ 263:Src/usbd_desc.c **** }
+  41              		.loc 1 263 1 is_stmt 0 view .LVU5
+  42 0004 0048     		ldr	r0, .L2
+  43              	.LVL1:
+  44              		.loc 1 263 1 view .LVU6
+  45 0006 7047     		bx	lr
+  46              	.L3:
+  47              		.align	2
+  48              	.L2:
+  49 0008 00000000 		.word	USBD_FS_DeviceDesc
+  50              		.cfi_endproc
+  51              	.LFE138:
+  53              		.section	.text.USBD_FS_LangIDStrDescriptor,"ax",%progbits
+  54              		.align	1
+  55              		.global	USBD_FS_LangIDStrDescriptor
+  56              		.syntax unified
+  57              		.thumb
+  58              		.thumb_func
+  60              	USBD_FS_LangIDStrDescriptor:
+  61              	.LVL2:
+  62              	.LFB139:
+ 264:Src/usbd_desc.c **** 
+ 265:Src/usbd_desc.c **** /**
+ 266:Src/usbd_desc.c ****   * @brief  Return the LangID string descriptor
+ 267:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 268:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 269:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 270:Src/usbd_desc.c ****   */
+ 271:Src/usbd_desc.c **** uint8_t * USBD_FS_LangIDStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 272:Src/usbd_desc.c **** {
+  63              		.loc 1 272 1 is_stmt 1 view -0
+  64              		.cfi_startproc
+  65              		@ args = 0, pretend = 0, frame = 0
+  66              		@ frame_needed = 0, uses_anonymous_args = 0
+  67              		@ link register save eliminated.
+ 273:Src/usbd_desc.c ****   UNUSED(speed);
+  68              		.loc 1 273 3 view .LVU8
+ 274:Src/usbd_desc.c ****   *length = sizeof(USBD_LangIDDesc);
+  69              		.loc 1 274 3 view .LVU9
+  70              		.loc 1 274 11 is_stmt 0 view .LVU10
+  71 0000 0423     		movs	r3, #4
+ARM GAS  /tmp/cc5C1vwh.s 			page 7
+
+
+  72 0002 0B80     		strh	r3, [r1]	@ movhi
+ 275:Src/usbd_desc.c ****   return USBD_LangIDDesc;
+  73              		.loc 1 275 3 is_stmt 1 view .LVU11
+ 276:Src/usbd_desc.c **** }
+  74              		.loc 1 276 1 is_stmt 0 view .LVU12
+  75 0004 0048     		ldr	r0, .L5
+  76              	.LVL3:
+  77              		.loc 1 276 1 view .LVU13
+  78 0006 7047     		bx	lr
+  79              	.L6:
+  80              		.align	2
+  81              	.L5:
+  82 0008 00000000 		.word	USBD_LangIDDesc
+  83              		.cfi_endproc
+  84              	.LFE139:
+  86              		.section	.text.USBD_FS_USR_BOSDescriptor,"ax",%progbits
+  87              		.align	1
+  88              		.global	USBD_FS_USR_BOSDescriptor
+  89              		.syntax unified
+  90              		.thumb
+  91              		.thumb_func
+  93              	USBD_FS_USR_BOSDescriptor:
+  94              	.LVL4:
+  95              	.LFB145:
+ 277:Src/usbd_desc.c **** 
+ 278:Src/usbd_desc.c **** /**
+ 279:Src/usbd_desc.c ****   * @brief  Return the product string descriptor
+ 280:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 281:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 282:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 283:Src/usbd_desc.c ****   */
+ 284:Src/usbd_desc.c **** uint8_t * USBD_FS_ProductStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 285:Src/usbd_desc.c **** {
+ 286:Src/usbd_desc.c ****   if(speed == 0)
+ 287:Src/usbd_desc.c ****   {
+ 288:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_PRODUCT_STRING_FS, USBD_StrDesc, length);
+ 289:Src/usbd_desc.c ****   }
+ 290:Src/usbd_desc.c ****   else
+ 291:Src/usbd_desc.c ****   {
+ 292:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_PRODUCT_STRING_FS, USBD_StrDesc, length);
+ 293:Src/usbd_desc.c ****   }
+ 294:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 295:Src/usbd_desc.c **** }
+ 296:Src/usbd_desc.c **** 
+ 297:Src/usbd_desc.c **** /**
+ 298:Src/usbd_desc.c ****   * @brief  Return the manufacturer string descriptor
+ 299:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 300:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 301:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 302:Src/usbd_desc.c ****   */
+ 303:Src/usbd_desc.c **** uint8_t * USBD_FS_ManufacturerStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 304:Src/usbd_desc.c **** {
+ 305:Src/usbd_desc.c ****   UNUSED(speed);
+ 306:Src/usbd_desc.c ****   USBD_GetString((uint8_t *)USBD_MANUFACTURER_STRING, USBD_StrDesc, length);
+ 307:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 308:Src/usbd_desc.c **** }
+ 309:Src/usbd_desc.c **** 
+ARM GAS  /tmp/cc5C1vwh.s 			page 8
+
+
+ 310:Src/usbd_desc.c **** /**
+ 311:Src/usbd_desc.c ****   * @brief  Return the serial number string descriptor
+ 312:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 313:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 314:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 315:Src/usbd_desc.c ****   */
+ 316:Src/usbd_desc.c **** uint8_t * USBD_FS_SerialStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 317:Src/usbd_desc.c **** {
+ 318:Src/usbd_desc.c ****   UNUSED(speed);
+ 319:Src/usbd_desc.c ****   *length = USB_SIZ_STRING_SERIAL;
+ 320:Src/usbd_desc.c **** 
+ 321:Src/usbd_desc.c ****   /* Update the serial number string descriptor with the data from the unique
+ 322:Src/usbd_desc.c ****    * ID */
+ 323:Src/usbd_desc.c ****   Get_SerialNum();
+ 324:Src/usbd_desc.c ****   /* USER CODE BEGIN USBD_FS_SerialStrDescriptor */
+ 325:Src/usbd_desc.c **** 
+ 326:Src/usbd_desc.c ****   /* USER CODE END USBD_FS_SerialStrDescriptor */
+ 327:Src/usbd_desc.c ****   return (uint8_t *) USBD_StringSerial;
+ 328:Src/usbd_desc.c **** }
+ 329:Src/usbd_desc.c **** 
+ 330:Src/usbd_desc.c **** /**
+ 331:Src/usbd_desc.c ****   * @brief  Return the configuration string descriptor
+ 332:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 333:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 334:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 335:Src/usbd_desc.c ****   */
+ 336:Src/usbd_desc.c **** uint8_t * USBD_FS_ConfigStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 337:Src/usbd_desc.c **** {
+ 338:Src/usbd_desc.c ****   if(speed == USBD_SPEED_HIGH)
+ 339:Src/usbd_desc.c ****   {
+ 340:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_CONFIGURATION_STRING_FS, USBD_StrDesc, length);
+ 341:Src/usbd_desc.c ****   }
+ 342:Src/usbd_desc.c ****   else
+ 343:Src/usbd_desc.c ****   {
+ 344:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_CONFIGURATION_STRING_FS, USBD_StrDesc, length);
+ 345:Src/usbd_desc.c ****   }
+ 346:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 347:Src/usbd_desc.c **** }
+ 348:Src/usbd_desc.c **** 
+ 349:Src/usbd_desc.c **** /**
+ 350:Src/usbd_desc.c ****   * @brief  Return the interface string descriptor
+ 351:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 352:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 353:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 354:Src/usbd_desc.c ****   */
+ 355:Src/usbd_desc.c **** uint8_t * USBD_FS_InterfaceStrDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 356:Src/usbd_desc.c **** {
+ 357:Src/usbd_desc.c ****   if(speed == 0)
+ 358:Src/usbd_desc.c ****   {
+ 359:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_INTERFACE_STRING_FS, USBD_StrDesc, length);
+ 360:Src/usbd_desc.c ****   }
+ 361:Src/usbd_desc.c ****   else
+ 362:Src/usbd_desc.c ****   {
+ 363:Src/usbd_desc.c ****     USBD_GetString((uint8_t *)USBD_INTERFACE_STRING_FS, USBD_StrDesc, length);
+ 364:Src/usbd_desc.c ****   }
+ 365:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 366:Src/usbd_desc.c **** }
+ARM GAS  /tmp/cc5C1vwh.s 			page 9
+
+
+ 367:Src/usbd_desc.c **** 
+ 368:Src/usbd_desc.c **** #if (USBD_LPM_ENABLED == 1)
+ 369:Src/usbd_desc.c **** /**
+ 370:Src/usbd_desc.c ****   * @brief  Return the BOS descriptor
+ 371:Src/usbd_desc.c ****   * @param  speed : Current device speed
+ 372:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
+ 373:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
+ 374:Src/usbd_desc.c ****   */
+ 375:Src/usbd_desc.c **** uint8_t * USBD_FS_USR_BOSDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
+ 376:Src/usbd_desc.c **** {
+  96              		.loc 1 376 1 is_stmt 1 view -0
+  97              		.cfi_startproc
+  98              		@ args = 0, pretend = 0, frame = 0
+  99              		@ frame_needed = 0, uses_anonymous_args = 0
+ 100              		@ link register save eliminated.
+ 377:Src/usbd_desc.c ****   UNUSED(speed);
+ 101              		.loc 1 377 3 view .LVU15
+ 378:Src/usbd_desc.c ****   *length = sizeof(USBD_FS_BOSDesc);
+ 102              		.loc 1 378 3 view .LVU16
+ 103              		.loc 1 378 11 is_stmt 0 view .LVU17
+ 104 0000 0C23     		movs	r3, #12
+ 105 0002 0B80     		strh	r3, [r1]	@ movhi
+ 379:Src/usbd_desc.c ****   return (uint8_t*)USBD_FS_BOSDesc;
+ 106              		.loc 1 379 3 is_stmt 1 view .LVU18
+ 380:Src/usbd_desc.c **** }
+ 107              		.loc 1 380 1 is_stmt 0 view .LVU19
+ 108 0004 0048     		ldr	r0, .L8
+ 109              	.LVL5:
+ 110              		.loc 1 380 1 view .LVU20
+ 111 0006 7047     		bx	lr
+ 112              	.L9:
+ 113              		.align	2
+ 114              	.L8:
+ 115 0008 00000000 		.word	USBD_FS_BOSDesc
+ 116              		.cfi_endproc
+ 117              	.LFE145:
+ 119              		.section	.text.IntToUnicode,"ax",%progbits
+ 120              		.align	1
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 125              	IntToUnicode:
+ 126              	.LVL6:
+ 127              	.LFB147:
+ 381:Src/usbd_desc.c **** #endif /* (USBD_LPM_ENABLED == 1) */
+ 382:Src/usbd_desc.c **** 
+ 383:Src/usbd_desc.c **** /**
+ 384:Src/usbd_desc.c ****   * @brief  Create the serial number string descriptor
+ 385:Src/usbd_desc.c ****   * @param  None
+ 386:Src/usbd_desc.c ****   * @retval None
+ 387:Src/usbd_desc.c ****   */
+ 388:Src/usbd_desc.c **** static void Get_SerialNum(void)
+ 389:Src/usbd_desc.c **** {
+ 390:Src/usbd_desc.c ****   uint32_t deviceserial0;
+ 391:Src/usbd_desc.c ****   uint32_t deviceserial1;
+ 392:Src/usbd_desc.c ****   uint32_t deviceserial2;
+ 393:Src/usbd_desc.c **** 
+ARM GAS  /tmp/cc5C1vwh.s 			page 10
+
+
+ 394:Src/usbd_desc.c ****   deviceserial0 = *(uint32_t *) DEVICE_ID1;
+ 395:Src/usbd_desc.c ****   deviceserial1 = *(uint32_t *) DEVICE_ID2;
+ 396:Src/usbd_desc.c ****   deviceserial2 = *(uint32_t *) DEVICE_ID3;
+ 397:Src/usbd_desc.c **** 
+ 398:Src/usbd_desc.c ****   deviceserial0 += deviceserial2;
+ 399:Src/usbd_desc.c **** 
+ 400:Src/usbd_desc.c ****   if (deviceserial0 != 0)
+ 401:Src/usbd_desc.c ****   {
+ 402:Src/usbd_desc.c ****     IntToUnicode(deviceserial0, &USBD_StringSerial[2], 8);
+ 403:Src/usbd_desc.c ****     IntToUnicode(deviceserial1, &USBD_StringSerial[18], 4);
+ 404:Src/usbd_desc.c ****   }
+ 405:Src/usbd_desc.c **** }
+ 406:Src/usbd_desc.c **** 
+ 407:Src/usbd_desc.c **** /**
+ 408:Src/usbd_desc.c ****   * @brief  Convert Hex 32Bits value into char
+ 409:Src/usbd_desc.c ****   * @param  value: value to convert
+ 410:Src/usbd_desc.c ****   * @param  pbuf: pointer to the buffer
+ 411:Src/usbd_desc.c ****   * @param  len: buffer length
+ 412:Src/usbd_desc.c ****   * @retval None
+ 413:Src/usbd_desc.c ****   */
+ 414:Src/usbd_desc.c **** static void IntToUnicode(uint32_t value, uint8_t * pbuf, uint8_t len)
+ 415:Src/usbd_desc.c **** {
+ 128              		.loc 1 415 1 is_stmt 1 view -0
+ 129              		.cfi_startproc
+ 130              		@ args = 0, pretend = 0, frame = 0
+ 131              		@ frame_needed = 0, uses_anonymous_args = 0
+ 416:Src/usbd_desc.c ****   uint8_t idx = 0;
+ 132              		.loc 1 416 3 view .LVU22
+ 417:Src/usbd_desc.c **** 
+ 418:Src/usbd_desc.c ****   for (idx = 0; idx < len; idx++)
+ 133              		.loc 1 418 3 view .LVU23
+ 134              		.loc 1 418 12 is_stmt 0 view .LVU24
+ 135 0000 0023     		movs	r3, #0
+ 136              	.LVL7:
+ 137              		.loc 1 418 21 is_stmt 1 discriminator 2 view .LVU25
+ 138 0002 9342     		cmp	r3, r2
+ 139 0004 1DD2     		bcs	.L18
+ 415:Src/usbd_desc.c ****   uint8_t idx = 0;
+ 140              		.loc 1 415 1 is_stmt 0 view .LVU26
+ 141 0006 00B5     		push	{lr}
+ 142              	.LCFI0:
+ 143              		.cfi_def_cfa_offset 4
+ 144              		.cfi_offset 14, -4
+ 145 0008 10E0     		b	.L14
+ 146              	.L12:
+ 419:Src/usbd_desc.c ****   {
+ 420:Src/usbd_desc.c ****     if (((value >> 28)) < 0xA)
+ 421:Src/usbd_desc.c ****     {
+ 422:Src/usbd_desc.c ****       pbuf[2 * idx] = (value >> 28) + '0';
+ 423:Src/usbd_desc.c ****     }
+ 424:Src/usbd_desc.c ****     else
+ 425:Src/usbd_desc.c ****     {
+ 426:Src/usbd_desc.c ****       pbuf[2 * idx] = (value >> 28) + 'A' - 10;
+ 147              		.loc 1 426 7 is_stmt 1 view .LVU27
+ 148              		.loc 1 426 43 is_stmt 0 view .LVU28
+ 149 000a 0CF1370C 		add	ip, ip, #55
+ 150              		.loc 1 426 21 view .LVU29
+ARM GAS  /tmp/cc5C1vwh.s 			page 11
+
+
+ 151 000e 01F813C0 		strb	ip, [r1, r3, lsl #1]
+ 152              	.L13:
+ 427:Src/usbd_desc.c ****     }
+ 428:Src/usbd_desc.c **** 
+ 429:Src/usbd_desc.c ****     value = value << 4;
+ 153              		.loc 1 429 5 is_stmt 1 view .LVU30
+ 154              		.loc 1 429 11 is_stmt 0 view .LVU31
+ 155 0012 0001     		lsls	r0, r0, #4
+ 156              	.LVL8:
+ 430:Src/usbd_desc.c **** 
+ 431:Src/usbd_desc.c ****     pbuf[2 * idx + 1] = 0;
+ 157              		.loc 1 431 5 is_stmt 1 view .LVU32
+ 158              		.loc 1 431 12 is_stmt 0 view .LVU33
+ 159 0014 4FEA430C 		lsl	ip, r3, #1
+ 160              		.loc 1 431 18 view .LVU34
+ 161 0018 0CF1010C 		add	ip, ip, #1
+ 162              		.loc 1 431 23 view .LVU35
+ 163 001c 4FF0000E 		mov	lr, #0
+ 164 0020 01F80CE0 		strb	lr, [r1, ip]
+ 418:Src/usbd_desc.c ****   {
+ 165              		.loc 1 418 31 is_stmt 1 discriminator 1 view .LVU36
+ 166 0024 0133     		adds	r3, r3, #1
+ 167              	.LVL9:
+ 418:Src/usbd_desc.c ****   {
+ 168              		.loc 1 418 31 is_stmt 0 discriminator 1 view .LVU37
+ 169 0026 DBB2     		uxtb	r3, r3
+ 170              	.LVL10:
+ 418:Src/usbd_desc.c ****   {
+ 171              		.loc 1 418 21 is_stmt 1 discriminator 2 view .LVU38
+ 172 0028 9342     		cmp	r3, r2
+ 173 002a 09D2     		bcs	.L19
+ 174              	.L14:
+ 420:Src/usbd_desc.c ****     {
+ 175              		.loc 1 420 5 view .LVU39
+ 420:Src/usbd_desc.c ****     {
+ 176              		.loc 1 420 17 is_stmt 0 view .LVU40
+ 177 002c 4FEA107C 		lsr	ip, r0, #28
+ 420:Src/usbd_desc.c ****     {
+ 178              		.loc 1 420 8 view .LVU41
+ 179 0030 B0F1204F 		cmp	r0, #-1610612736
+ 180 0034 E9D2     		bcs	.L12
+ 422:Src/usbd_desc.c ****     }
+ 181              		.loc 1 422 7 is_stmt 1 view .LVU42
+ 422:Src/usbd_desc.c ****     }
+ 182              		.loc 1 422 37 is_stmt 0 view .LVU43
+ 183 0036 0CF1300C 		add	ip, ip, #48
+ 422:Src/usbd_desc.c ****     }
+ 184              		.loc 1 422 21 view .LVU44
+ 185 003a 01F813C0 		strb	ip, [r1, r3, lsl #1]
+ 186 003e E8E7     		b	.L13
+ 187              	.L19:
+ 432:Src/usbd_desc.c ****   }
+ 433:Src/usbd_desc.c **** }
+ 188              		.loc 1 433 1 view .LVU45
+ 189 0040 00BD     		pop	{pc}
+ 190              	.L18:
+ 191              	.LCFI1:
+ARM GAS  /tmp/cc5C1vwh.s 			page 12
+
+
+ 192              		.cfi_def_cfa_offset 0
+ 193              		.cfi_restore 14
+ 194              		.loc 1 433 1 view .LVU46
+ 195 0042 7047     		bx	lr
+ 196              		.cfi_endproc
+ 197              	.LFE147:
+ 199              		.section	.text.Get_SerialNum,"ax",%progbits
+ 200              		.align	1
+ 201              		.syntax unified
+ 202              		.thumb
+ 203              		.thumb_func
+ 205              	Get_SerialNum:
+ 206              	.LFB146:
+ 389:Src/usbd_desc.c ****   uint32_t deviceserial0;
+ 207              		.loc 1 389 1 is_stmt 1 view -0
+ 208              		.cfi_startproc
+ 209              		@ args = 0, pretend = 0, frame = 0
+ 210              		@ frame_needed = 0, uses_anonymous_args = 0
+ 390:Src/usbd_desc.c ****   uint32_t deviceserial1;
+ 211              		.loc 1 390 3 view .LVU48
+ 391:Src/usbd_desc.c ****   uint32_t deviceserial2;
+ 212              		.loc 1 391 3 view .LVU49
+ 392:Src/usbd_desc.c **** 
+ 213              		.loc 1 392 3 view .LVU50
+ 394:Src/usbd_desc.c ****   deviceserial1 = *(uint32_t *) DEVICE_ID2;
+ 214              		.loc 1 394 3 view .LVU51
+ 394:Src/usbd_desc.c ****   deviceserial1 = *(uint32_t *) DEVICE_ID2;
+ 215              		.loc 1 394 17 is_stmt 0 view .LVU52
+ 216 0000 0B4B     		ldr	r3, .L27
+ 217 0002 D3F8100A 		ldr	r0, [r3, #2576]
+ 218              	.LVL11:
+ 395:Src/usbd_desc.c ****   deviceserial2 = *(uint32_t *) DEVICE_ID3;
+ 219              		.loc 1 395 3 is_stmt 1 view .LVU53
+ 395:Src/usbd_desc.c ****   deviceserial2 = *(uint32_t *) DEVICE_ID3;
+ 220              		.loc 1 395 17 is_stmt 0 view .LVU54
+ 221 0006 D3F8142A 		ldr	r2, [r3, #2580]
+ 222              	.LVL12:
+ 396:Src/usbd_desc.c **** 
+ 223              		.loc 1 396 3 is_stmt 1 view .LVU55
+ 396:Src/usbd_desc.c **** 
+ 224              		.loc 1 396 17 is_stmt 0 view .LVU56
+ 225 000a D3F8183A 		ldr	r3, [r3, #2584]
+ 226              	.LVL13:
+ 398:Src/usbd_desc.c **** 
+ 227              		.loc 1 398 3 is_stmt 1 view .LVU57
+ 400:Src/usbd_desc.c ****   {
+ 228              		.loc 1 400 3 view .LVU58
+ 400:Src/usbd_desc.c ****   {
+ 229              		.loc 1 400 6 is_stmt 0 view .LVU59
+ 230 000e C018     		adds	r0, r0, r3
+ 231              	.LVL14:
+ 400:Src/usbd_desc.c ****   {
+ 232              		.loc 1 400 6 view .LVU60
+ 233 0010 00D1     		bne	.L26
+ 234 0012 7047     		bx	lr
+ 235              	.L26:
+ 389:Src/usbd_desc.c ****   uint32_t deviceserial0;
+ARM GAS  /tmp/cc5C1vwh.s 			page 13
+
+
+ 236              		.loc 1 389 1 view .LVU61
+ 237 0014 10B5     		push	{r4, lr}
+ 238              	.LCFI2:
+ 239              		.cfi_def_cfa_offset 8
+ 240              		.cfi_offset 4, -8
+ 241              		.cfi_offset 14, -4
+ 242 0016 1446     		mov	r4, r2
+ 402:Src/usbd_desc.c ****     IntToUnicode(deviceserial1, &USBD_StringSerial[18], 4);
+ 243              		.loc 1 402 5 is_stmt 1 view .LVU62
+ 244 0018 0822     		movs	r2, #8
+ 245              	.LVL15:
+ 402:Src/usbd_desc.c ****     IntToUnicode(deviceserial1, &USBD_StringSerial[18], 4);
+ 246              		.loc 1 402 5 is_stmt 0 view .LVU63
+ 247 001a 0649     		ldr	r1, .L27+4
+ 248 001c FFF7FEFF 		bl	IntToUnicode
+ 249              	.LVL16:
+ 403:Src/usbd_desc.c ****   }
+ 250              		.loc 1 403 5 is_stmt 1 view .LVU64
+ 251 0020 0422     		movs	r2, #4
+ 252 0022 044B     		ldr	r3, .L27+4
+ 253 0024 03F11001 		add	r1, r3, #16
+ 254 0028 2046     		mov	r0, r4
+ 255 002a FFF7FEFF 		bl	IntToUnicode
+ 256              	.LVL17:
+ 405:Src/usbd_desc.c **** 
+ 257              		.loc 1 405 1 is_stmt 0 view .LVU65
+ 258 002e 10BD     		pop	{r4, pc}
+ 259              	.LVL18:
+ 260              	.L28:
+ 405:Src/usbd_desc.c **** 
+ 261              		.loc 1 405 1 view .LVU66
+ 262              		.align	2
+ 263              	.L27:
+ 264 0030 0070FF1F 		.word	536834048
+ 265 0034 02000000 		.word	USBD_StringSerial+2
+ 266              		.cfi_endproc
+ 267              	.LFE146:
+ 269              		.section	.text.USBD_FS_SerialStrDescriptor,"ax",%progbits
+ 270              		.align	1
+ 271              		.global	USBD_FS_SerialStrDescriptor
+ 272              		.syntax unified
+ 273              		.thumb
+ 274              		.thumb_func
+ 276              	USBD_FS_SerialStrDescriptor:
+ 277              	.LVL19:
+ 278              	.LFB142:
+ 317:Src/usbd_desc.c ****   UNUSED(speed);
+ 279              		.loc 1 317 1 is_stmt 1 view -0
+ 280              		.cfi_startproc
+ 281              		@ args = 0, pretend = 0, frame = 0
+ 282              		@ frame_needed = 0, uses_anonymous_args = 0
+ 317:Src/usbd_desc.c ****   UNUSED(speed);
+ 283              		.loc 1 317 1 is_stmt 0 view .LVU68
+ 284 0000 08B5     		push	{r3, lr}
+ 285              	.LCFI3:
+ 286              		.cfi_def_cfa_offset 8
+ 287              		.cfi_offset 3, -8
+ARM GAS  /tmp/cc5C1vwh.s 			page 14
+
+
+ 288              		.cfi_offset 14, -4
+ 318:Src/usbd_desc.c ****   *length = USB_SIZ_STRING_SERIAL;
+ 289              		.loc 1 318 3 is_stmt 1 view .LVU69
+ 319:Src/usbd_desc.c **** 
+ 290              		.loc 1 319 3 view .LVU70
+ 319:Src/usbd_desc.c **** 
+ 291              		.loc 1 319 11 is_stmt 0 view .LVU71
+ 292 0002 1A23     		movs	r3, #26
+ 293 0004 0B80     		strh	r3, [r1]	@ movhi
+ 323:Src/usbd_desc.c ****   /* USER CODE BEGIN USBD_FS_SerialStrDescriptor */
+ 294              		.loc 1 323 3 is_stmt 1 view .LVU72
+ 295 0006 FFF7FEFF 		bl	Get_SerialNum
+ 296              	.LVL20:
+ 327:Src/usbd_desc.c **** }
+ 297              		.loc 1 327 3 view .LVU73
+ 328:Src/usbd_desc.c **** 
+ 298              		.loc 1 328 1 is_stmt 0 view .LVU74
+ 299 000a 0148     		ldr	r0, .L31
+ 300 000c 08BD     		pop	{r3, pc}
+ 301              	.L32:
+ 302 000e 00BF     		.align	2
+ 303              	.L31:
+ 304 0010 00000000 		.word	USBD_StringSerial
+ 305              		.cfi_endproc
+ 306              	.LFE142:
+ 308              		.section	.rodata.USBD_FS_ProductStrDescriptor.str1.4,"aMS",%progbits,1
+ 309              		.align	2
+ 310              	.LC0:
+ 311 0000 53544D33 		.ascii	"STM32 Virtual ComPort\000"
+ 311      32205669 
+ 311      72747561 
+ 311      6C20436F 
+ 311      6D506F72 
+ 312              		.section	.text.USBD_FS_ProductStrDescriptor,"ax",%progbits
+ 313              		.align	1
+ 314              		.global	USBD_FS_ProductStrDescriptor
+ 315              		.syntax unified
+ 316              		.thumb
+ 317              		.thumb_func
+ 319              	USBD_FS_ProductStrDescriptor:
+ 320              	.LVL21:
+ 321              	.LFB140:
+ 285:Src/usbd_desc.c ****   if(speed == 0)
+ 322              		.loc 1 285 1 is_stmt 1 view -0
+ 323              		.cfi_startproc
+ 324              		@ args = 0, pretend = 0, frame = 0
+ 325              		@ frame_needed = 0, uses_anonymous_args = 0
+ 285:Src/usbd_desc.c ****   if(speed == 0)
+ 326              		.loc 1 285 1 is_stmt 0 view .LVU76
+ 327 0000 08B5     		push	{r3, lr}
+ 328              	.LCFI4:
+ 329              		.cfi_def_cfa_offset 8
+ 330              		.cfi_offset 3, -8
+ 331              		.cfi_offset 14, -4
+ 332 0002 0A46     		mov	r2, r1
+ 286:Src/usbd_desc.c ****   {
+ 333              		.loc 1 286 3 is_stmt 1 view .LVU77
+ARM GAS  /tmp/cc5C1vwh.s 			page 15
+
+
+ 286:Src/usbd_desc.c ****   {
+ 334              		.loc 1 286 5 is_stmt 0 view .LVU78
+ 335 0004 28B9     		cbnz	r0, .L34
+ 288:Src/usbd_desc.c ****   }
+ 336              		.loc 1 288 5 is_stmt 1 view .LVU79
+ 337 0006 0549     		ldr	r1, .L37
+ 338              	.LVL22:
+ 288:Src/usbd_desc.c ****   }
+ 339              		.loc 1 288 5 is_stmt 0 view .LVU80
+ 340 0008 0548     		ldr	r0, .L37+4
+ 341              	.LVL23:
+ 288:Src/usbd_desc.c ****   }
+ 342              		.loc 1 288 5 view .LVU81
+ 343 000a FFF7FEFF 		bl	USBD_GetString
+ 344              	.LVL24:
+ 345              	.L35:
+ 294:Src/usbd_desc.c **** }
+ 346              		.loc 1 294 3 is_stmt 1 view .LVU82
+ 295:Src/usbd_desc.c **** 
+ 347              		.loc 1 295 1 is_stmt 0 view .LVU83
+ 348 000e 0348     		ldr	r0, .L37
+ 349 0010 08BD     		pop	{r3, pc}
+ 350              	.LVL25:
+ 351              	.L34:
+ 292:Src/usbd_desc.c ****   }
+ 352              		.loc 1 292 5 is_stmt 1 view .LVU84
+ 353 0012 0249     		ldr	r1, .L37
+ 354              	.LVL26:
+ 292:Src/usbd_desc.c ****   }
+ 355              		.loc 1 292 5 is_stmt 0 view .LVU85
+ 356 0014 0248     		ldr	r0, .L37+4
+ 357              	.LVL27:
+ 292:Src/usbd_desc.c ****   }
+ 358              		.loc 1 292 5 view .LVU86
+ 359 0016 FFF7FEFF 		bl	USBD_GetString
+ 360              	.LVL28:
+ 292:Src/usbd_desc.c ****   }
+ 361              		.loc 1 292 5 view .LVU87
+ 362 001a F8E7     		b	.L35
+ 363              	.L38:
+ 364              		.align	2
+ 365              	.L37:
+ 366 001c 00000000 		.word	USBD_StrDesc
+ 367 0020 00000000 		.word	.LC0
+ 368              		.cfi_endproc
+ 369              	.LFE140:
+ 371              		.section	.rodata.USBD_FS_ManufacturerStrDescriptor.str1.4,"aMS",%progbits,1
+ 372              		.align	2
+ 373              	.LC1:
+ 374 0000 53544D69 		.ascii	"STMicroelectronics\000"
+ 374      63726F65 
+ 374      6C656374 
+ 374      726F6E69 
+ 374      637300
+ 375              		.section	.text.USBD_FS_ManufacturerStrDescriptor,"ax",%progbits
+ 376              		.align	1
+ 377              		.global	USBD_FS_ManufacturerStrDescriptor
+ARM GAS  /tmp/cc5C1vwh.s 			page 16
+
+
+ 378              		.syntax unified
+ 379              		.thumb
+ 380              		.thumb_func
+ 382              	USBD_FS_ManufacturerStrDescriptor:
+ 383              	.LVL29:
+ 384              	.LFB141:
+ 304:Src/usbd_desc.c ****   UNUSED(speed);
+ 385              		.loc 1 304 1 is_stmt 1 view -0
+ 386              		.cfi_startproc
+ 387              		@ args = 0, pretend = 0, frame = 0
+ 388              		@ frame_needed = 0, uses_anonymous_args = 0
+ 304:Src/usbd_desc.c ****   UNUSED(speed);
+ 389              		.loc 1 304 1 is_stmt 0 view .LVU89
+ 390 0000 10B5     		push	{r4, lr}
+ 391              	.LCFI5:
+ 392              		.cfi_def_cfa_offset 8
+ 393              		.cfi_offset 4, -8
+ 394              		.cfi_offset 14, -4
+ 395 0002 0A46     		mov	r2, r1
+ 305:Src/usbd_desc.c ****   USBD_GetString((uint8_t *)USBD_MANUFACTURER_STRING, USBD_StrDesc, length);
+ 396              		.loc 1 305 3 is_stmt 1 view .LVU90
+ 306:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 397              		.loc 1 306 3 view .LVU91
+ 398 0004 034C     		ldr	r4, .L41
+ 399 0006 2146     		mov	r1, r4
+ 400              	.LVL30:
+ 306:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 401              		.loc 1 306 3 is_stmt 0 view .LVU92
+ 402 0008 0348     		ldr	r0, .L41+4
+ 403              	.LVL31:
+ 306:Src/usbd_desc.c ****   return USBD_StrDesc;
+ 404              		.loc 1 306 3 view .LVU93
+ 405 000a FFF7FEFF 		bl	USBD_GetString
+ 406              	.LVL32:
+ 307:Src/usbd_desc.c **** }
+ 407              		.loc 1 307 3 is_stmt 1 view .LVU94
+ 308:Src/usbd_desc.c **** 
+ 408              		.loc 1 308 1 is_stmt 0 view .LVU95
+ 409 000e 2046     		mov	r0, r4
+ 410 0010 10BD     		pop	{r4, pc}
+ 411              	.L42:
+ 412 0012 00BF     		.align	2
+ 413              	.L41:
+ 414 0014 00000000 		.word	USBD_StrDesc
+ 415 0018 00000000 		.word	.LC1
+ 416              		.cfi_endproc
+ 417              	.LFE141:
+ 419              		.section	.rodata.USBD_FS_ConfigStrDescriptor.str1.4,"aMS",%progbits,1
+ 420              		.align	2
+ 421              	.LC2:
+ 422 0000 43444320 		.ascii	"CDC Config\000"
+ 422      436F6E66 
+ 422      696700
+ 423              		.section	.text.USBD_FS_ConfigStrDescriptor,"ax",%progbits
+ 424              		.align	1
+ 425              		.global	USBD_FS_ConfigStrDescriptor
+ 426              		.syntax unified
+ARM GAS  /tmp/cc5C1vwh.s 			page 17
+
+
+ 427              		.thumb
+ 428              		.thumb_func
+ 430              	USBD_FS_ConfigStrDescriptor:
+ 431              	.LVL33:
+ 432              	.LFB143:
+ 337:Src/usbd_desc.c ****   if(speed == USBD_SPEED_HIGH)
+ 433              		.loc 1 337 1 is_stmt 1 view -0
+ 434              		.cfi_startproc
+ 435              		@ args = 0, pretend = 0, frame = 0
+ 436              		@ frame_needed = 0, uses_anonymous_args = 0
+ 337:Src/usbd_desc.c ****   if(speed == USBD_SPEED_HIGH)
+ 437              		.loc 1 337 1 is_stmt 0 view .LVU97
+ 438 0000 08B5     		push	{r3, lr}
+ 439              	.LCFI6:
+ 440              		.cfi_def_cfa_offset 8
+ 441              		.cfi_offset 3, -8
+ 442              		.cfi_offset 14, -4
+ 443 0002 0A46     		mov	r2, r1
+ 338:Src/usbd_desc.c ****   {
+ 444              		.loc 1 338 3 is_stmt 1 view .LVU98
+ 338:Src/usbd_desc.c ****   {
+ 445              		.loc 1 338 5 is_stmt 0 view .LVU99
+ 446 0004 28B9     		cbnz	r0, .L44
+ 340:Src/usbd_desc.c ****   }
+ 447              		.loc 1 340 5 is_stmt 1 view .LVU100
+ 448 0006 0549     		ldr	r1, .L47
+ 449              	.LVL34:
+ 340:Src/usbd_desc.c ****   }
+ 450              		.loc 1 340 5 is_stmt 0 view .LVU101
+ 451 0008 0548     		ldr	r0, .L47+4
+ 452              	.LVL35:
+ 340:Src/usbd_desc.c ****   }
+ 453              		.loc 1 340 5 view .LVU102
+ 454 000a FFF7FEFF 		bl	USBD_GetString
+ 455              	.LVL36:
+ 456              	.L45:
+ 346:Src/usbd_desc.c **** }
+ 457              		.loc 1 346 3 is_stmt 1 view .LVU103
+ 347:Src/usbd_desc.c **** 
+ 458              		.loc 1 347 1 is_stmt 0 view .LVU104
+ 459 000e 0348     		ldr	r0, .L47
+ 460 0010 08BD     		pop	{r3, pc}
+ 461              	.LVL37:
+ 462              	.L44:
+ 344:Src/usbd_desc.c ****   }
+ 463              		.loc 1 344 5 is_stmt 1 view .LVU105
+ 464 0012 0249     		ldr	r1, .L47
+ 465              	.LVL38:
+ 344:Src/usbd_desc.c ****   }
+ 466              		.loc 1 344 5 is_stmt 0 view .LVU106
+ 467 0014 0248     		ldr	r0, .L47+4
+ 468              	.LVL39:
+ 344:Src/usbd_desc.c ****   }
+ 469              		.loc 1 344 5 view .LVU107
+ 470 0016 FFF7FEFF 		bl	USBD_GetString
+ 471              	.LVL40:
+ 344:Src/usbd_desc.c ****   }
+ARM GAS  /tmp/cc5C1vwh.s 			page 18
+
+
+ 472              		.loc 1 344 5 view .LVU108
+ 473 001a F8E7     		b	.L45
+ 474              	.L48:
+ 475              		.align	2
+ 476              	.L47:
+ 477 001c 00000000 		.word	USBD_StrDesc
+ 478 0020 00000000 		.word	.LC2
+ 479              		.cfi_endproc
+ 480              	.LFE143:
+ 482              		.section	.rodata.USBD_FS_InterfaceStrDescriptor.str1.4,"aMS",%progbits,1
+ 483              		.align	2
+ 484              	.LC3:
+ 485 0000 43444320 		.ascii	"CDC Interface\000"
+ 485      496E7465 
+ 485      72666163 
+ 485      6500
+ 486              		.section	.text.USBD_FS_InterfaceStrDescriptor,"ax",%progbits
+ 487              		.align	1
+ 488              		.global	USBD_FS_InterfaceStrDescriptor
+ 489              		.syntax unified
+ 490              		.thumb
+ 491              		.thumb_func
+ 493              	USBD_FS_InterfaceStrDescriptor:
+ 494              	.LVL41:
+ 495              	.LFB144:
+ 356:Src/usbd_desc.c ****   if(speed == 0)
+ 496              		.loc 1 356 1 is_stmt 1 view -0
+ 497              		.cfi_startproc
+ 498              		@ args = 0, pretend = 0, frame = 0
+ 499              		@ frame_needed = 0, uses_anonymous_args = 0
+ 356:Src/usbd_desc.c ****   if(speed == 0)
+ 500              		.loc 1 356 1 is_stmt 0 view .LVU110
+ 501 0000 08B5     		push	{r3, lr}
+ 502              	.LCFI7:
+ 503              		.cfi_def_cfa_offset 8
+ 504              		.cfi_offset 3, -8
+ 505              		.cfi_offset 14, -4
+ 506 0002 0A46     		mov	r2, r1
+ 357:Src/usbd_desc.c ****   {
+ 507              		.loc 1 357 3 is_stmt 1 view .LVU111
+ 357:Src/usbd_desc.c ****   {
+ 508              		.loc 1 357 5 is_stmt 0 view .LVU112
+ 509 0004 28B9     		cbnz	r0, .L50
+ 359:Src/usbd_desc.c ****   }
+ 510              		.loc 1 359 5 is_stmt 1 view .LVU113
+ 511 0006 0549     		ldr	r1, .L53
+ 512              	.LVL42:
+ 359:Src/usbd_desc.c ****   }
+ 513              		.loc 1 359 5 is_stmt 0 view .LVU114
+ 514 0008 0548     		ldr	r0, .L53+4
+ 515              	.LVL43:
+ 359:Src/usbd_desc.c ****   }
+ 516              		.loc 1 359 5 view .LVU115
+ 517 000a FFF7FEFF 		bl	USBD_GetString
+ 518              	.LVL44:
+ 519              	.L51:
+ 365:Src/usbd_desc.c **** }
+ARM GAS  /tmp/cc5C1vwh.s 			page 19
+
+
+ 520              		.loc 1 365 3 is_stmt 1 view .LVU116
+ 366:Src/usbd_desc.c **** 
+ 521              		.loc 1 366 1 is_stmt 0 view .LVU117
+ 522 000e 0348     		ldr	r0, .L53
+ 523 0010 08BD     		pop	{r3, pc}
+ 524              	.LVL45:
+ 525              	.L50:
+ 363:Src/usbd_desc.c ****   }
+ 526              		.loc 1 363 5 is_stmt 1 view .LVU118
+ 527 0012 0249     		ldr	r1, .L53
+ 528              	.LVL46:
+ 363:Src/usbd_desc.c ****   }
+ 529              		.loc 1 363 5 is_stmt 0 view .LVU119
+ 530 0014 0248     		ldr	r0, .L53+4
+ 531              	.LVL47:
+ 363:Src/usbd_desc.c ****   }
+ 532              		.loc 1 363 5 view .LVU120
+ 533 0016 FFF7FEFF 		bl	USBD_GetString
+ 534              	.LVL48:
+ 363:Src/usbd_desc.c ****   }
+ 535              		.loc 1 363 5 view .LVU121
+ 536 001a F8E7     		b	.L51
+ 537              	.L54:
+ 538              		.align	2
+ 539              	.L53:
+ 540 001c 00000000 		.word	USBD_StrDesc
+ 541 0020 00000000 		.word	.LC3
+ 542              		.cfi_endproc
+ 543              	.LFE144:
+ 545              		.global	USBD_StringSerial
+ 546              		.section	.data.USBD_StringSerial,"aw"
+ 547              		.align	2
+ 550              	USBD_StringSerial:
+ 551 0000 1A0300   		.ascii	"\032\003\000"
+ 552 0003 00000000 		.space	23
+ 552      00000000 
+ 552      00000000 
+ 552      00000000 
+ 552      00000000 
+ 553              		.global	USBD_StrDesc
+ 554              		.section	.bss.USBD_StrDesc,"aw",%nobits
+ 555              		.align	2
+ 558              	USBD_StrDesc:
+ 559 0000 00000000 		.space	512
+ 559      00000000 
+ 559      00000000 
+ 559      00000000 
+ 559      00000000 
+ 560              		.global	USBD_LangIDDesc
+ 561              		.section	.data.USBD_LangIDDesc,"aw"
+ 562              		.align	2
+ 565              	USBD_LangIDDesc:
+ 566 0000 04030904 		.ascii	"\004\003\011\004"
+ 567              		.global	USBD_FS_BOSDesc
+ 568              		.section	.data.USBD_FS_BOSDesc,"aw"
+ 569              		.align	2
+ 572              	USBD_FS_BOSDesc:
+ARM GAS  /tmp/cc5C1vwh.s 			page 20
+
+
+ 573 0000 050F0C00 		.ascii	"\005\017\014\000\001\007\020\002\002\000\000\000"
+ 573      01071002 
+ 573      02000000 
+ 574              		.global	USBD_FS_DeviceDesc
+ 575              		.section	.data.USBD_FS_DeviceDesc,"aw"
+ 576              		.align	2
+ 579              	USBD_FS_DeviceDesc:
+ 580 0000 12010102 		.ascii	"\022\001\001\002\002\002\000@\203\004@W\000\002\001"
+ 580      02020040 
+ 580      83044057 
+ 580      000201
+ 581 000f 020301   		.ascii	"\002\003\001"
+ 582              		.global	FS_Desc
+ 583              		.section	.data.FS_Desc,"aw"
+ 584              		.align	2
+ 587              	FS_Desc:
+ 588 0000 00000000 		.word	USBD_FS_DeviceDescriptor
+ 589 0004 00000000 		.word	USBD_FS_LangIDStrDescriptor
+ 590 0008 00000000 		.word	USBD_FS_ManufacturerStrDescriptor
+ 591 000c 00000000 		.word	USBD_FS_ProductStrDescriptor
+ 592 0010 00000000 		.word	USBD_FS_SerialStrDescriptor
+ 593 0014 00000000 		.word	USBD_FS_ConfigStrDescriptor
+ 594 0018 00000000 		.word	USBD_FS_InterfaceStrDescriptor
+ 595 001c 00000000 		.word	USBD_FS_USR_BOSDescriptor
+ 596              		.text
+ 597              	.Letext0:
+ 598              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 599              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 600              		.file 4 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h"
+ 601              		.file 5 "Inc/usbd_desc.h"
+ 602              		.file 6 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h"
+ARM GAS  /tmp/cc5C1vwh.s 			page 21
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usbd_desc.c
+     /tmp/cc5C1vwh.s:21     .text.USBD_FS_DeviceDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:27     .text.USBD_FS_DeviceDescriptor:00000000 USBD_FS_DeviceDescriptor
+     /tmp/cc5C1vwh.s:49     .text.USBD_FS_DeviceDescriptor:00000008 $d
+     /tmp/cc5C1vwh.s:579    .data.USBD_FS_DeviceDesc:00000000 USBD_FS_DeviceDesc
+     /tmp/cc5C1vwh.s:54     .text.USBD_FS_LangIDStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:60     .text.USBD_FS_LangIDStrDescriptor:00000000 USBD_FS_LangIDStrDescriptor
+     /tmp/cc5C1vwh.s:82     .text.USBD_FS_LangIDStrDescriptor:00000008 $d
+     /tmp/cc5C1vwh.s:565    .data.USBD_LangIDDesc:00000000 USBD_LangIDDesc
+     /tmp/cc5C1vwh.s:87     .text.USBD_FS_USR_BOSDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:93     .text.USBD_FS_USR_BOSDescriptor:00000000 USBD_FS_USR_BOSDescriptor
+     /tmp/cc5C1vwh.s:115    .text.USBD_FS_USR_BOSDescriptor:00000008 $d
+     /tmp/cc5C1vwh.s:572    .data.USBD_FS_BOSDesc:00000000 USBD_FS_BOSDesc
+     /tmp/cc5C1vwh.s:120    .text.IntToUnicode:00000000 $t
+     /tmp/cc5C1vwh.s:125    .text.IntToUnicode:00000000 IntToUnicode
+     /tmp/cc5C1vwh.s:200    .text.Get_SerialNum:00000000 $t
+     /tmp/cc5C1vwh.s:205    .text.Get_SerialNum:00000000 Get_SerialNum
+     /tmp/cc5C1vwh.s:264    .text.Get_SerialNum:00000030 $d
+     /tmp/cc5C1vwh.s:550    .data.USBD_StringSerial:00000000 USBD_StringSerial
+     /tmp/cc5C1vwh.s:270    .text.USBD_FS_SerialStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:276    .text.USBD_FS_SerialStrDescriptor:00000000 USBD_FS_SerialStrDescriptor
+     /tmp/cc5C1vwh.s:304    .text.USBD_FS_SerialStrDescriptor:00000010 $d
+     /tmp/cc5C1vwh.s:309    .rodata.USBD_FS_ProductStrDescriptor.str1.4:00000000 $d
+     /tmp/cc5C1vwh.s:313    .text.USBD_FS_ProductStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:319    .text.USBD_FS_ProductStrDescriptor:00000000 USBD_FS_ProductStrDescriptor
+     /tmp/cc5C1vwh.s:366    .text.USBD_FS_ProductStrDescriptor:0000001c $d
+     /tmp/cc5C1vwh.s:558    .bss.USBD_StrDesc:00000000 USBD_StrDesc
+     /tmp/cc5C1vwh.s:372    .rodata.USBD_FS_ManufacturerStrDescriptor.str1.4:00000000 $d
+     /tmp/cc5C1vwh.s:376    .text.USBD_FS_ManufacturerStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:382    .text.USBD_FS_ManufacturerStrDescriptor:00000000 USBD_FS_ManufacturerStrDescriptor
+     /tmp/cc5C1vwh.s:414    .text.USBD_FS_ManufacturerStrDescriptor:00000014 $d
+     /tmp/cc5C1vwh.s:420    .rodata.USBD_FS_ConfigStrDescriptor.str1.4:00000000 $d
+     /tmp/cc5C1vwh.s:424    .text.USBD_FS_ConfigStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:430    .text.USBD_FS_ConfigStrDescriptor:00000000 USBD_FS_ConfigStrDescriptor
+     /tmp/cc5C1vwh.s:477    .text.USBD_FS_ConfigStrDescriptor:0000001c $d
+     /tmp/cc5C1vwh.s:483    .rodata.USBD_FS_InterfaceStrDescriptor.str1.4:00000000 $d
+     /tmp/cc5C1vwh.s:487    .text.USBD_FS_InterfaceStrDescriptor:00000000 $t
+     /tmp/cc5C1vwh.s:493    .text.USBD_FS_InterfaceStrDescriptor:00000000 USBD_FS_InterfaceStrDescriptor
+     /tmp/cc5C1vwh.s:540    .text.USBD_FS_InterfaceStrDescriptor:0000001c $d
+     /tmp/cc5C1vwh.s:547    .data.USBD_StringSerial:00000000 $d
+     /tmp/cc5C1vwh.s:555    .bss.USBD_StrDesc:00000000 $d
+     /tmp/cc5C1vwh.s:562    .data.USBD_LangIDDesc:00000000 $d
+     /tmp/cc5C1vwh.s:569    .data.USBD_FS_BOSDesc:00000000 $d
+     /tmp/cc5C1vwh.s:576    .data.USBD_FS_DeviceDesc:00000000 $d
+     /tmp/cc5C1vwh.s:587    .data.FS_Desc:00000000 FS_Desc
+     /tmp/cc5C1vwh.s:584    .data.FS_Desc:00000000 $d
+
+UNDEFINED SYMBOLS
+USBD_GetString

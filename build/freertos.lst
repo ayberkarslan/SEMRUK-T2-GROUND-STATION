@@ -1,0 +1,717 @@
+ARM GAS  /tmp/ccoM3moK.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"freertos.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/freertos.c"
+  20              		.section	.text.StartDefaultTask,"ax",%progbits
+  21              		.align	1
+  22              		.global	StartDefaultTask
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	StartDefaultTask:
+  28              	.LVL0:
+  29              	.LFB145:
+   1:Src/freertos.c **** /* USER CODE BEGIN Header */
+   2:Src/freertos.c **** /**
+   3:Src/freertos.c ****   ******************************************************************************
+   4:Src/freertos.c ****   * File Name          : freertos.c
+   5:Src/freertos.c ****   * Description        : Code for freertos applications
+   6:Src/freertos.c ****   ******************************************************************************
+   7:Src/freertos.c ****   * @attention
+   8:Src/freertos.c ****   *
+   9:Src/freertos.c ****   * Copyright (c) 2026 STMicroelectronics.
+  10:Src/freertos.c ****   * All rights reserved.
+  11:Src/freertos.c ****   *
+  12:Src/freertos.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:Src/freertos.c ****   * in the root directory of this software component.
+  14:Src/freertos.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  15:Src/freertos.c ****   *
+  16:Src/freertos.c ****   ******************************************************************************
+  17:Src/freertos.c ****   */
+  18:Src/freertos.c **** /* USER CODE END Header */
+  19:Src/freertos.c **** 
+  20:Src/freertos.c **** /* Includes ------------------------------------------------------------------*/
+  21:Src/freertos.c **** #include "FreeRTOS.h"
+  22:Src/freertos.c **** #include "task.h"
+  23:Src/freertos.c **** #include "main.h"
+  24:Src/freertos.c **** #include "cmsis_os.h"
+  25:Src/freertos.c **** 
+  26:Src/freertos.c **** /* Private includes ----------------------------------------------------------*/
+  27:Src/freertos.c **** /* USER CODE BEGIN Includes */
+  28:Src/freertos.c ****     #include "def.h"
+  29:Src/freertos.c ****     #include "telemetry.h"
+ARM GAS  /tmp/ccoM3moK.s 			page 2
+
+
+  30:Src/freertos.c ****     #include "yrt_api.h"
+  31:Src/freertos.c ****     #include "usbd_cdc_if.h"
+  32:Src/freertos.c ****     #include <string.h>
+  33:Src/freertos.c **** 
+  34:Src/freertos.c **** 
+  35:Src/freertos.c ****     extern SPI_HandleTypeDef hspi1;
+  36:Src/freertos.c **** /* USER CODE END Includes */
+  37:Src/freertos.c **** 
+  38:Src/freertos.c **** /* Private typedef -----------------------------------------------------------*/
+  39:Src/freertos.c **** /* USER CODE BEGIN PTD */
+  40:Src/freertos.c **** 
+  41:Src/freertos.c **** /* USER CODE END PTD */
+  42:Src/freertos.c **** 
+  43:Src/freertos.c **** /* Private define ------------------------------------------------------------*/
+  44:Src/freertos.c **** /* USER CODE BEGIN PD */
+  45:Src/freertos.c **** 
+  46:Src/freertos.c **** /* USER CODE END PD */
+  47:Src/freertos.c **** 
+  48:Src/freertos.c **** /* Private macro -------------------------------------------------------------*/
+  49:Src/freertos.c **** /* USER CODE BEGIN PM */
+  50:Src/freertos.c **** 
+  51:Src/freertos.c **** /* USER CODE END PM */
+  52:Src/freertos.c **** 
+  53:Src/freertos.c **** /* Private variables ---------------------------------------------------------*/
+  54:Src/freertos.c **** /* USER CODE BEGIN Variables */
+  55:Src/freertos.c **** 
+  56:Src/freertos.c **** /* USER CODE END Variables */
+  57:Src/freertos.c **** osThreadId defaultTaskHandle;
+  58:Src/freertos.c **** osThreadId TelemetryTaskHandle;
+  59:Src/freertos.c **** 
+  60:Src/freertos.c **** /* Private function prototypes -----------------------------------------------*/
+  61:Src/freertos.c **** /* USER CODE BEGIN FunctionPrototypes */
+  62:Src/freertos.c **** 
+  63:Src/freertos.c **** /* USER CODE END FunctionPrototypes */
+  64:Src/freertos.c **** 
+  65:Src/freertos.c **** void StartDefaultTask(void const * argument);
+  66:Src/freertos.c **** void StartTelemetryTask(void const * argument);
+  67:Src/freertos.c **** 
+  68:Src/freertos.c **** extern void MX_USB_DEVICE_Init(void);
+  69:Src/freertos.c **** void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
+  70:Src/freertos.c **** 
+  71:Src/freertos.c **** /* GetIdleTaskMemory prototype (linked to static allocation support) */
+  72:Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  73:Src/freertos.c **** 
+  74:Src/freertos.c **** /* USER CODE BEGIN GET_IDLE_TASK_MEMORY */
+  75:Src/freertos.c **** static StaticTask_t xIdleTaskTCBBuffer;
+  76:Src/freertos.c **** static StackType_t xIdleStack[configMINIMAL_STACK_SIZE];
+  77:Src/freertos.c **** 
+  78:Src/freertos.c **** void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskS
+  79:Src/freertos.c **** {
+  80:Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+  81:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+  82:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+  83:Src/freertos.c ****   /* place for user code */
+  84:Src/freertos.c **** }
+  85:Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+  86:Src/freertos.c **** 
+ARM GAS  /tmp/ccoM3moK.s 			page 3
+
+
+  87:Src/freertos.c **** /**
+  88:Src/freertos.c ****   * @brief  FreeRTOS initialization
+  89:Src/freertos.c ****   * @param  None
+  90:Src/freertos.c ****   * @retval None
+  91:Src/freertos.c ****   */
+  92:Src/freertos.c **** void MX_FREERTOS_Init(void) {
+  93:Src/freertos.c ****   /* USER CODE BEGIN Init */
+  94:Src/freertos.c **** 
+  95:Src/freertos.c ****   /* USER CODE END Init */
+  96:Src/freertos.c **** 
+  97:Src/freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+  98:Src/freertos.c ****   /* add mutexes, ... */
+  99:Src/freertos.c ****   /* USER CODE END RTOS_MUTEX */
+ 100:Src/freertos.c **** 
+ 101:Src/freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+ 102:Src/freertos.c ****   /* add semaphores, ... */
+ 103:Src/freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
+ 104:Src/freertos.c **** 
+ 105:Src/freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+ 106:Src/freertos.c ****   /* start timers, add new ones, ... */
+ 107:Src/freertos.c ****   /* USER CODE END RTOS_TIMERS */
+ 108:Src/freertos.c **** 
+ 109:Src/freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+ 110:Src/freertos.c ****   /* add queues, ... */
+ 111:Src/freertos.c ****   /* USER CODE END RTOS_QUEUES */
+ 112:Src/freertos.c **** 
+ 113:Src/freertos.c ****   /* Create the thread(s) */
+ 114:Src/freertos.c ****   /* definition and creation of defaultTask */
+ 115:Src/freertos.c ****   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
+ 116:Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 117:Src/freertos.c **** 
+ 118:Src/freertos.c ****   /* definition and creation of TelemetryTask */
+ 119:Src/freertos.c ****   osThreadDef(TelemetryTask, StartTelemetryTask, osPriorityNormal, 0, 1024);
+ 120:Src/freertos.c ****   TelemetryTaskHandle = osThreadCreate(osThread(TelemetryTask), NULL);
+ 121:Src/freertos.c **** 
+ 122:Src/freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
+ 123:Src/freertos.c ****   /* add threads, ... */
+ 124:Src/freertos.c ****   /* USER CODE END RTOS_THREADS */
+ 125:Src/freertos.c **** 
+ 126:Src/freertos.c **** }
+ 127:Src/freertos.c **** 
+ 128:Src/freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+ 129:Src/freertos.c **** /**
+ 130:Src/freertos.c ****   * @brief  Function implementing the defaultTask thread.
+ 131:Src/freertos.c ****   * @param  argument: Not used
+ 132:Src/freertos.c ****   * @retval None
+ 133:Src/freertos.c ****   */
+ 134:Src/freertos.c **** /* USER CODE END Header_StartDefaultTask */
+ 135:Src/freertos.c **** void StartDefaultTask(void const * argument)
+ 136:Src/freertos.c **** {
+  30              		.loc 1 136 1 view -0
+  31              		.cfi_startproc
+  32              		@ Volatile: function does not return.
+  33              		@ args = 0, pretend = 0, frame = 0
+  34              		@ frame_needed = 0, uses_anonymous_args = 0
+  35              		.loc 1 136 1 is_stmt 0 view .LVU1
+  36 0000 08B5     		push	{r3, lr}
+ARM GAS  /tmp/ccoM3moK.s 			page 4
+
+
+  37              	.LCFI0:
+  38              		.cfi_def_cfa_offset 8
+  39              		.cfi_offset 3, -8
+  40              		.cfi_offset 14, -4
+ 137:Src/freertos.c ****   /* init code for USB_DEVICE */
+ 138:Src/freertos.c ****   MX_USB_DEVICE_Init();
+  41              		.loc 1 138 3 is_stmt 1 view .LVU2
+  42 0002 FFF7FEFF 		bl	MX_USB_DEVICE_Init
+  43              	.LVL1:
+  44              	.L2:
+ 139:Src/freertos.c ****   /* USER CODE BEGIN StartDefaultTask */
+ 140:Src/freertos.c ****   /* Infinite loop */
+ 141:Src/freertos.c ****   for(;;)
+  45              		.loc 1 141 3 view .LVU3
+ 142:Src/freertos.c ****   {
+ 143:Src/freertos.c ****     osDelay(1);
+  46              		.loc 1 143 5 view .LVU4
+  47 0006 0120     		movs	r0, #1
+  48 0008 FFF7FEFF 		bl	osDelay
+  49              	.LVL2:
+ 141:Src/freertos.c ****   {
+  50              		.loc 1 141 3 discriminator 1 view .LVU5
+  51 000c FBE7     		b	.L2
+  52              		.cfi_endproc
+  53              	.LFE145:
+  55              		.section	.text.StartTelemetryTask,"ax",%progbits
+  56              		.align	1
+  57              		.global	StartTelemetryTask
+  58              		.syntax unified
+  59              		.thumb
+  60              		.thumb_func
+  62              	StartTelemetryTask:
+  63              	.LVL3:
+  64              	.LFB146:
+ 144:Src/freertos.c ****   }
+ 145:Src/freertos.c ****   /* USER CODE END StartDefaultTask */
+ 146:Src/freertos.c **** }
+ 147:Src/freertos.c **** 
+ 148:Src/freertos.c **** /* USER CODE BEGIN Header_StartTelemetryTask */
+ 149:Src/freertos.c **** /**
+ 150:Src/freertos.c **** * @brief Function implementing the TelemetryTask thread.
+ 151:Src/freertos.c **** * @param argument: Not used
+ 152:Src/freertos.c **** * @retval None
+ 153:Src/freertos.c **** */
+ 154:Src/freertos.c **** /* USER CODE END Header_StartTelemetryTask */
+ 155:Src/freertos.c **** void StartTelemetryTask(void const * argument)
+ 156:Src/freertos.c **** {
+  65              		.loc 1 156 1 view -0
+  66              		.cfi_startproc
+  67              		@ Volatile: function does not return.
+  68              		@ args = 0, pretend = 0, frame = 368
+  69              		@ frame_needed = 0, uses_anonymous_args = 0
+  70              		.loc 1 156 1 is_stmt 0 view .LVU7
+  71 0000 00B5     		push	{lr}
+  72              	.LCFI1:
+  73              		.cfi_def_cfa_offset 4
+  74              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccoM3moK.s 			page 5
+
+
+  75 0002 DDB0     		sub	sp, sp, #372
+  76              	.LCFI2:
+  77              		.cfi_def_cfa_offset 376
+ 157:Src/freertos.c ****   /* USER CODE BEGIN StartTelemetryTask */
+ 158:Src/freertos.c ****      Config_Init();
+  78              		.loc 1 158 6 is_stmt 1 view .LVU8
+  79 0004 FFF7FEFF 		bl	Config_Init
+  80              	.LVL4:
+ 159:Src/freertos.c ****     
+ 160:Src/freertos.c ****       
+ 161:Src/freertos.c ****       YRT_RFM98_DEV rfm98_dev;
+  81              		.loc 1 161 7 view .LVU9
+ 162:Src/freertos.c ****       rfm98_dev.hspi = &hspi1;
+  82              		.loc 1 162 7 view .LVU10
+  83              		.loc 1 162 22 is_stmt 0 view .LVU11
+  84 0008 2C4B     		ldr	r3, .L9
+  85 000a 4E93     		str	r3, [sp, #312]
+ 163:Src/freertos.c ****       
+ 164:Src/freertos.c ****       
+ 165:Src/freertos.c ****       rfm98_dev.nss_port = SPI1_NSS_GPIO_Port;
+  86              		.loc 1 165 7 is_stmt 1 view .LVU12
+  87              		.loc 1 165 26 is_stmt 0 view .LVU13
+  88 000c 2C4B     		ldr	r3, .L9+4
+  89 000e 4F93     		str	r3, [sp, #316]
+ 166:Src/freertos.c ****       rfm98_dev.nss_pin = SPI1_NSS_Pin;
+  90              		.loc 1 166 7 is_stmt 1 view .LVU14
+  91              		.loc 1 166 25 is_stmt 0 view .LVU15
+  92 0010 1023     		movs	r3, #16
+  93 0012 ADF84031 		strh	r3, [sp, #320]	@ movhi
+ 167:Src/freertos.c ****       rfm98_dev.rst_port = RESET_RFM98W_GPIO_Port;
+  94              		.loc 1 167 7 is_stmt 1 view .LVU16
+  95              		.loc 1 167 26 is_stmt 0 view .LVU17
+  96 0016 2B4A     		ldr	r2, .L9+8
+  97 0018 5592     		str	r2, [sp, #340]
+ 168:Src/freertos.c ****       rfm98_dev.rst_pin = RESET_RFM98W_Pin;
+  98              		.loc 1 168 7 is_stmt 1 view .LVU18
+  99              		.loc 1 168 25 is_stmt 0 view .LVU19
+ 100 001a 0122     		movs	r2, #1
+ 101 001c ADF85821 		strh	r2, [sp, #344]	@ movhi
+ 169:Src/freertos.c ****       rfm98_dev.dio0_port = GPIOC; 
+ 102              		.loc 1 169 7 is_stmt 1 view .LVU20
+ 103              		.loc 1 169 27 is_stmt 0 view .LVU21
+ 104 0020 294A     		ldr	r2, .L9+12
+ 105 0022 5192     		str	r2, [sp, #324]
+ 170:Src/freertos.c ****       rfm98_dev.dio0_pin = GPIO_PIN_4;
+ 106              		.loc 1 170 7 is_stmt 1 view .LVU22
+ 107              		.loc 1 170 26 is_stmt 0 view .LVU23
+ 108 0024 ADF84831 		strh	r3, [sp, #328]	@ movhi
+ 171:Src/freertos.c ****       
+ 172:Src/freertos.c ****       // sysConfigden gelen ayarlar
+ 173:Src/freertos.c ****       rfm98_dev.frequency = sysConfig.lora_frequency;
+ 109              		.loc 1 173 7 is_stmt 1 view .LVU24
+ 110              		.loc 1 173 38 is_stmt 0 view .LVU25
+ 111 0028 284B     		ldr	r3, .L9+16
+ 112              		.loc 1 173 27 view .LVU26
+ 113 002a D3ED027A 		vldr.32	s15, [r3, #8]	@ int
+ 114 002e F8EE677A 		vcvt.f32.u32	s15, s15
+ARM GAS  /tmp/ccoM3moK.s 			page 6
+
+
+ 115 0032 CDED577A 		vstr.32	s15, [sp, #348]
+ 174:Src/freertos.c ****       rfm98_dev.spreading_factor = sysConfig.lora_spreading_factor;
+ 116              		.loc 1 174 7 is_stmt 1 view .LVU27
+ 117              		.loc 1 174 45 is_stmt 0 view .LVU28
+ 118 0036 1A7B     		ldrb	r2, [r3, #12]	@ zero_extendqisi2
+ 119              		.loc 1 174 34 view .LVU29
+ 120 0038 8DF86221 		strb	r2, [sp, #354]
+ 175:Src/freertos.c ****       rfm98_dev.bandwidth = sysConfig.lora_bandwidth;
+ 121              		.loc 1 175 7 is_stmt 1 view .LVU30
+ 122              		.loc 1 175 38 is_stmt 0 view .LVU31
+ 123 003c 5A7B     		ldrb	r2, [r3, #13]	@ zero_extendqisi2
+ 124              		.loc 1 175 27 view .LVU32
+ 125 003e 8DF86021 		strb	r2, [sp, #352]
+ 176:Src/freertos.c ****       rfm98_dev.power = sysConfig.lora_power;
+ 126              		.loc 1 176 7 is_stmt 1 view .LVU33
+ 127              		.loc 1 176 34 is_stmt 0 view .LVU34
+ 128 0042 DB7B     		ldrb	r3, [r3, #15]	@ zero_extendqisi2
+ 129              		.loc 1 176 23 view .LVU35
+ 130 0044 8DF86331 		strb	r3, [sp, #355]
+ 177:Src/freertos.c ****       rfm98_dev.mode = YRT_TM_MODE_RX; //dinleme modu alıyoruz
+ 131              		.loc 1 177 7 is_stmt 1 view .LVU36
+ 132              		.loc 1 177 22 is_stmt 0 view .LVU37
+ 133 0048 4FF00103 		mov	r3, #1	@ movhi
+ 134 004c 8DF86431 		strb	r3, [sp, #356]
+ 178:Src/freertos.c ****       
+ 179:Src/freertos.c ****       // modülü başlat
+ 180:Src/freertos.c ****       YRT_RFM98_Init(&rfm98_dev);
+ 135              		.loc 1 180 7 is_stmt 1 view .LVU38
+ 136 0050 4EAC     		add	r4, sp, #312
+ 137 0052 2046     		mov	r0, r4
+ 138 0054 FFF7FEFF 		bl	YRT_RFM98_Init
+ 139              	.LVL5:
+ 181:Src/freertos.c ****       YRT_RFM98_Config(&rfm98_dev);
+ 140              		.loc 1 181 7 view .LVU39
+ 141 0058 2046     		mov	r0, r4
+ 142 005a FFF7FEFF 		bl	YRT_RFM98_Config
+ 143              	.LVL6:
+ 144 005e 02E0     		b	.L7
+ 145              	.L5:
+ 182:Src/freertos.c ****   /* Infinite loop */
+ 183:Src/freertos.c ****   for(;;)
+ 184:Src/freertos.c ****   {
+ 185:Src/freertos.c **** 
+ 186:Src/freertos.c ****         // PC4 high olduysa veri gelmiştir
+ 187:Src/freertos.c ****         if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET) 
+ 188:Src/freertos.c ****         {
+ 189:Src/freertos.c ****             uint8_t rxBuffer[56] = {0};
+ 190:Src/freertos.c ****             char usbBuffer[256] = {0};
+ 191:Src/freertos.c **** 
+ 192:Src/freertos.c ****             // spiden veriyi çekiyoruz 56bytelik
+ 193:Src/freertos.c ****             if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 
+ 194:Src/freertos.c ****             {
+ 195:Src/freertos.c ****                 // verileri alıp crc hesaplayacak 
+ 196:Src/freertos.c ****                 if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
+ 197:Src/freertos.c ****                 {
+ 198:Src/freertos.c ****                     // usbyte fırlat
+ 199:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
+ARM GAS  /tmp/ccoM3moK.s 			page 7
+
+
+ 200:Src/freertos.c ****                 }
+ 201:Src/freertos.c ****             }
+ 202:Src/freertos.c ****         }
+ 203:Src/freertos.c ****         
+ 204:Src/freertos.c **** 
+ 205:Src/freertos.c ****         osDelay(1); 
+ 146              		.loc 1 205 9 view .LVU40
+ 147 0060 0120     		movs	r0, #1
+ 148 0062 FFF7FEFF 		bl	osDelay
+ 149              	.LVL7:
+ 183:Src/freertos.c ****   {
+ 150              		.loc 1 183 3 discriminator 1 view .LVU41
+ 151              	.L7:
+ 183:Src/freertos.c ****   {
+ 152              		.loc 1 183 3 view .LVU42
+ 187:Src/freertos.c ****         {
+ 153              		.loc 1 187 9 view .LVU43
+ 187:Src/freertos.c ****         {
+ 154              		.loc 1 187 13 is_stmt 0 view .LVU44
+ 155 0066 1021     		movs	r1, #16
+ 156 0068 1748     		ldr	r0, .L9+12
+ 157 006a FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 158              	.LVL8:
+ 187:Src/freertos.c ****         {
+ 159              		.loc 1 187 12 discriminator 1 view .LVU45
+ 160 006e 0128     		cmp	r0, #1
+ 161 0070 F6D1     		bne	.L5
+ 162              	.LBB2:
+ 189:Src/freertos.c ****             char usbBuffer[256] = {0};
+ 163              		.loc 1 189 13 is_stmt 1 view .LVU46
+ 189:Src/freertos.c ****             char usbBuffer[256] = {0};
+ 164              		.loc 1 189 21 is_stmt 0 view .LVU47
+ 165 0072 3825     		movs	r5, #56
+ 166 0074 2A46     		mov	r2, r5
+ 167 0076 0021     		movs	r1, #0
+ 168 0078 6846     		mov	r0, sp
+ 169 007a FFF7FEFF 		bl	memset
+ 170              	.LVL9:
+ 190:Src/freertos.c **** 
+ 171              		.loc 1 190 13 is_stmt 1 view .LVU48
+ 190:Src/freertos.c **** 
+ 172              		.loc 1 190 18 is_stmt 0 view .LVU49
+ 173 007e 4FF48072 		mov	r2, #256
+ 174 0082 0021     		movs	r1, #0
+ 175 0084 0DEB0500 		add	r0, sp, r5
+ 176 0088 FFF7FEFF 		bl	memset
+ 177              	.LVL10:
+ 193:Src/freertos.c ****             {
+ 178              		.loc 1 193 13 is_stmt 1 view .LVU50
+ 193:Src/freertos.c ****             {
+ 179              		.loc 1 193 17 is_stmt 0 view .LVU51
+ 180 008c 2946     		mov	r1, r5
+ 181 008e 6846     		mov	r0, sp
+ 182 0090 FFF7FEFF 		bl	YRT_RFM98_ReceivePacket
+ 183              	.LVL11:
+ 193:Src/freertos.c ****             {
+ 184              		.loc 1 193 16 discriminator 1 view .LVU52
+ARM GAS  /tmp/ccoM3moK.s 			page 8
+
+
+ 185 0094 0028     		cmp	r0, #0
+ 186 0096 E3D1     		bne	.L5
+ 196:Src/freertos.c ****                 {
+ 187              		.loc 1 196 17 is_stmt 1 view .LVU53
+ 196:Src/freertos.c ****                 {
+ 188              		.loc 1 196 21 is_stmt 0 view .LVU54
+ 189 0098 0DEB0501 		add	r1, sp, r5
+ 190 009c 6846     		mov	r0, sp
+ 191 009e FFF7FEFF 		bl	Telemetry_ProcessPacket
+ 192              	.LVL12:
+ 196:Src/freertos.c ****                 {
+ 193              		.loc 1 196 20 discriminator 1 view .LVU55
+ 194 00a2 0028     		cmp	r0, #0
+ 195 00a4 DCD0     		beq	.L5
+ 199:Src/freertos.c ****                 }
+ 196              		.loc 1 199 21 is_stmt 1 view .LVU56
+ 199:Src/freertos.c ****                 }
+ 197              		.loc 1 199 58 is_stmt 0 view .LVU57
+ 198 00a6 0DEB0504 		add	r4, sp, r5
+ 199 00aa 2046     		mov	r0, r4
+ 200 00ac FFF7FEFF 		bl	strlen
+ 201              	.LVL13:
+ 199:Src/freertos.c ****                 }
+ 202              		.loc 1 199 21 discriminator 1 view .LVU58
+ 203 00b0 81B2     		uxth	r1, r0
+ 204 00b2 2046     		mov	r0, r4
+ 205 00b4 FFF7FEFF 		bl	CDC_Transmit_FS
+ 206              	.LVL14:
+ 207 00b8 D2E7     		b	.L5
+ 208              	.L10:
+ 209 00ba 00BF     		.align	2
+ 210              	.L9:
+ 211 00bc 00000000 		.word	hspi1
+ 212 00c0 00000240 		.word	1073872896
+ 213 00c4 00040240 		.word	1073873920
+ 214 00c8 00080240 		.word	1073874944
+ 215 00cc 00000000 		.word	sysConfig
+ 216              	.LBE2:
+ 217              		.cfi_endproc
+ 218              	.LFE146:
+ 220              		.section	.text.vApplicationGetIdleTaskMemory,"ax",%progbits
+ 221              		.align	1
+ 222              		.global	vApplicationGetIdleTaskMemory
+ 223              		.syntax unified
+ 224              		.thumb
+ 225              		.thumb_func
+ 227              	vApplicationGetIdleTaskMemory:
+ 228              	.LVL15:
+ 229              	.LFB143:
+  79:Src/freertos.c ****   *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+ 230              		.loc 1 79 1 is_stmt 1 view -0
+ 231              		.cfi_startproc
+ 232              		@ args = 0, pretend = 0, frame = 0
+ 233              		@ frame_needed = 0, uses_anonymous_args = 0
+ 234              		@ link register save eliminated.
+  80:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+ 235              		.loc 1 80 3 view .LVU60
+ARM GAS  /tmp/ccoM3moK.s 			page 9
+
+
+  80:Src/freertos.c ****   *ppxIdleTaskStackBuffer = &xIdleStack[0];
+ 236              		.loc 1 80 25 is_stmt 0 view .LVU61
+ 237 0000 034B     		ldr	r3, .L12
+ 238 0002 0360     		str	r3, [r0]
+  81:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+ 239              		.loc 1 81 3 is_stmt 1 view .LVU62
+  81:Src/freertos.c ****   *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+ 240              		.loc 1 81 27 is_stmt 0 view .LVU63
+ 241 0004 034B     		ldr	r3, .L12+4
+ 242 0006 0B60     		str	r3, [r1]
+  82:Src/freertos.c ****   /* place for user code */
+ 243              		.loc 1 82 3 is_stmt 1 view .LVU64
+  82:Src/freertos.c ****   /* place for user code */
+ 244              		.loc 1 82 25 is_stmt 0 view .LVU65
+ 245 0008 8023     		movs	r3, #128
+ 246 000a 1360     		str	r3, [r2]
+  84:Src/freertos.c **** /* USER CODE END GET_IDLE_TASK_MEMORY */
+ 247              		.loc 1 84 1 view .LVU66
+ 248 000c 7047     		bx	lr
+ 249              	.L13:
+ 250 000e 00BF     		.align	2
+ 251              	.L12:
+ 252 0010 00000000 		.word	xIdleTaskTCBBuffer
+ 253 0014 00000000 		.word	xIdleStack
+ 254              		.cfi_endproc
+ 255              	.LFE143:
+ 257              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+ 258              		.align	1
+ 259              		.global	MX_FREERTOS_Init
+ 260              		.syntax unified
+ 261              		.thumb
+ 262              		.thumb_func
+ 264              	MX_FREERTOS_Init:
+ 265              	.LFB144:
+  92:Src/freertos.c ****   /* USER CODE BEGIN Init */
+ 266              		.loc 1 92 29 is_stmt 1 view -0
+ 267              		.cfi_startproc
+ 268              		@ args = 0, pretend = 0, frame = 56
+ 269              		@ frame_needed = 0, uses_anonymous_args = 0
+ 270 0000 00B5     		push	{lr}
+ 271              	.LCFI3:
+ 272              		.cfi_def_cfa_offset 4
+ 273              		.cfi_offset 14, -4
+ 274 0002 8FB0     		sub	sp, sp, #60
+ 275              	.LCFI4:
+ 276              		.cfi_def_cfa_offset 64
+ 115:Src/freertos.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 277              		.loc 1 115 3 view .LVU68
+ 278 0004 0DF11C0C 		add	ip, sp, #28
+ 279 0008 DFF848E0 		ldr	lr, .L16+4
+ 280 000c BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 281 0010 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 282 0014 9EE80700 		ldm	lr, {r0, r1, r2}
+ 283 0018 8CE80700 		stm	ip, {r0, r1, r2}
+ 116:Src/freertos.c **** 
+ 284              		.loc 1 116 3 view .LVU69
+ 116:Src/freertos.c **** 
+ARM GAS  /tmp/ccoM3moK.s 			page 10
+
+
+ 285              		.loc 1 116 23 is_stmt 0 view .LVU70
+ 286 001c 0021     		movs	r1, #0
+ 287 001e 07A8     		add	r0, sp, #28
+ 288 0020 FFF7FEFF 		bl	osThreadCreate
+ 289              	.LVL16:
+ 116:Src/freertos.c **** 
+ 290              		.loc 1 116 21 discriminator 1 view .LVU71
+ 291 0024 0A4B     		ldr	r3, .L16
+ 292 0026 1860     		str	r0, [r3]
+ 119:Src/freertos.c ****   TelemetryTaskHandle = osThreadCreate(osThread(TelemetryTask), NULL);
+ 293              		.loc 1 119 3 is_stmt 1 view .LVU72
+ 294 0028 EE46     		mov	lr, sp
+ 295 002a 0A4B     		ldr	r3, .L16+4
+ 296 002c 03F11C0C 		add	ip, r3, #28
+ 297 0030 BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 298 0034 AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 299 0038 9CE80700 		ldm	ip, {r0, r1, r2}
+ 300 003c 8EE80700 		stm	lr, {r0, r1, r2}
+ 120:Src/freertos.c **** 
+ 301              		.loc 1 120 3 view .LVU73
+ 120:Src/freertos.c **** 
+ 302              		.loc 1 120 25 is_stmt 0 view .LVU74
+ 303 0040 0021     		movs	r1, #0
+ 304 0042 6846     		mov	r0, sp
+ 305 0044 FFF7FEFF 		bl	osThreadCreate
+ 306              	.LVL17:
+ 120:Src/freertos.c **** 
+ 307              		.loc 1 120 23 discriminator 1 view .LVU75
+ 308 0048 034B     		ldr	r3, .L16+8
+ 309 004a 1860     		str	r0, [r3]
+ 126:Src/freertos.c **** 
+ 310              		.loc 1 126 1 view .LVU76
+ 311 004c 0FB0     		add	sp, sp, #60
+ 312              	.LCFI5:
+ 313              		.cfi_def_cfa_offset 4
+ 314              		@ sp needed
+ 315 004e 00BD     		pop	{pc}
+ 316              	.L17:
+ 317              		.align	2
+ 318              	.L16:
+ 319 0050 00000000 		.word	defaultTaskHandle
+ 320 0054 00000000 		.word	.LANCHOR0
+ 321 0058 00000000 		.word	TelemetryTaskHandle
+ 322              		.cfi_endproc
+ 323              	.LFE144:
+ 325              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 326              		.align	2
+ 327              	.LC2:
+ 328 0000 54656C65 		.ascii	"TelemetryTask\000"
+ 328      6D657472 
+ 328      79546173 
+ 328      6B00
+ 329 000e 0000     		.align	2
+ 330              	.LC0:
+ 331 0010 64656661 		.ascii	"defaultTask\000"
+ 331      756C7454 
+ 331      61736B00 
+ARM GAS  /tmp/ccoM3moK.s 			page 11
+
+
+ 332              		.section	.bss.xIdleStack,"aw",%nobits
+ 333              		.align	2
+ 336              	xIdleStack:
+ 337 0000 00000000 		.space	512
+ 337      00000000 
+ 337      00000000 
+ 337      00000000 
+ 337      00000000 
+ 338              		.section	.bss.xIdleTaskTCBBuffer,"aw",%nobits
+ 339              		.align	2
+ 342              	xIdleTaskTCBBuffer:
+ 343 0000 00000000 		.space	84
+ 343      00000000 
+ 343      00000000 
+ 343      00000000 
+ 343      00000000 
+ 344              		.global	TelemetryTaskHandle
+ 345              		.section	.bss.TelemetryTaskHandle,"aw",%nobits
+ 346              		.align	2
+ 349              	TelemetryTaskHandle:
+ 350 0000 00000000 		.space	4
+ 351              		.global	defaultTaskHandle
+ 352              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 353              		.align	2
+ 356              	defaultTaskHandle:
+ 357 0000 00000000 		.space	4
+ 358              		.section	.rodata
+ 359              		.align	2
+ 360              		.set	.LANCHOR0,. + 0
+ 361              	.LC4:
+ 362 0000 10000000 		.word	.LC0
+ 363 0004 00000000 		.word	StartDefaultTask
+ 364 0008 0000     		.short	0
+ 365 000a 0000     		.space	2
+ 366 000c 00000000 		.word	0
+ 367 0010 80000000 		.word	128
+ 368 0014 00000000 		.word	0
+ 369 0018 00000000 		.word	0
+ 370              	.LC5:
+ 371 001c 00000000 		.word	.LC2
+ 372 0020 00000000 		.word	StartTelemetryTask
+ 373 0024 0000     		.short	0
+ 374 0026 0000     		.space	2
+ 375 0028 00000000 		.word	0
+ 376 002c 00040000 		.word	1024
+ 377 0030 00000000 		.word	0
+ 378 0034 00000000 		.word	0
+ 379              		.text
+ 380              	.Letext0:
+ 381              		.file 2 "/usr/lib/gcc/arm-none-eabi/16.1.0/include/stddef.h"
+ 382              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 383              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 384              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 385              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 386              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 387              		.file 8 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 388              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ARM GAS  /tmp/ccoM3moK.s 			page 12
+
+
+ 389              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 390              		.file 11 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 391              		.file 12 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
+ 392              		.file 13 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 393              		.file 14 "Inc/def.h"
+ 394              		.file 15 "Inc/yrt_def.h"
+ 395              		.file 16 "Inc/spi.h"
+ 396              		.file 17 "Inc/yrt_api.h"
+ 397              		.file 18 "Inc/usbd_cdc_if.h"
+ 398              		.file 19 "/usr/arm-none-eabi/include/string.h"
+ 399              		.file 20 "Inc/telemetry.h"
+ 400              		.file 21 "<built-in>"
+ARM GAS  /tmp/ccoM3moK.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 freertos.c
+     /tmp/ccoM3moK.s:21     .text.StartDefaultTask:00000000 $t
+     /tmp/ccoM3moK.s:27     .text.StartDefaultTask:00000000 StartDefaultTask
+     /tmp/ccoM3moK.s:56     .text.StartTelemetryTask:00000000 $t
+     /tmp/ccoM3moK.s:62     .text.StartTelemetryTask:00000000 StartTelemetryTask
+     /tmp/ccoM3moK.s:211    .text.StartTelemetryTask:000000bc $d
+     /tmp/ccoM3moK.s:221    .text.vApplicationGetIdleTaskMemory:00000000 $t
+     /tmp/ccoM3moK.s:227    .text.vApplicationGetIdleTaskMemory:00000000 vApplicationGetIdleTaskMemory
+     /tmp/ccoM3moK.s:252    .text.vApplicationGetIdleTaskMemory:00000010 $d
+     /tmp/ccoM3moK.s:342    .bss.xIdleTaskTCBBuffer:00000000 xIdleTaskTCBBuffer
+     /tmp/ccoM3moK.s:336    .bss.xIdleStack:00000000 xIdleStack
+     /tmp/ccoM3moK.s:258    .text.MX_FREERTOS_Init:00000000 $t
+     /tmp/ccoM3moK.s:264    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+     /tmp/ccoM3moK.s:319    .text.MX_FREERTOS_Init:00000050 $d
+     /tmp/ccoM3moK.s:356    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+     /tmp/ccoM3moK.s:349    .bss.TelemetryTaskHandle:00000000 TelemetryTaskHandle
+     /tmp/ccoM3moK.s:326    .rodata.str1.4:00000000 $d
+     /tmp/ccoM3moK.s:333    .bss.xIdleStack:00000000 $d
+     /tmp/ccoM3moK.s:339    .bss.xIdleTaskTCBBuffer:00000000 $d
+     /tmp/ccoM3moK.s:346    .bss.TelemetryTaskHandle:00000000 $d
+     /tmp/ccoM3moK.s:353    .bss.defaultTaskHandle:00000000 $d
+     /tmp/ccoM3moK.s:359    .rodata:00000000 $d
+
+UNDEFINED SYMBOLS
+MX_USB_DEVICE_Init
+osDelay
+Config_Init
+YRT_RFM98_Init
+YRT_RFM98_Config
+HAL_GPIO_ReadPin
+memset
+YRT_RFM98_ReceivePacket
+Telemetry_ProcessPacket
+strlen
+CDC_Transmit_FS
+hspi1
+sysConfig
+osThreadCreate

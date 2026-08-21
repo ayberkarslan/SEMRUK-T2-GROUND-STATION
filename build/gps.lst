@@ -1,0 +1,1095 @@
+ARM GAS  /tmp/ccxGzXRk.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"gps.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/gps.c"
+  20              		.section	.text.GPS_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	GPS_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	GPS_Init:
+  28              	.LVL0:
+  29              	.LFB137:
+   1:Src/gps.c     **** /*
+   2:Src/gps.c     ****  * gps.c
+   3:Src/gps.c     ****  *
+   4:Src/gps.c     ****  *  Created on: Nov 15, 2019
+   5:Src/gps.c     ****  *      Author: Bulanov Konstantin
+   6:Src/gps.c     ****  *
+   7:Src/gps.c     ****  *  Contact information
+   8:Src/gps.c     ****  *  -------------------
+   9:Src/gps.c     ****  *
+  10:Src/gps.c     ****  * e-mail   :  leech001@gmail.com
+  11:Src/gps.c     ****  */
+  12:Src/gps.c     **** 
+  13:Src/gps.c     **** /*
+  14:Src/gps.c     ****  * |---------------------------------------------------------------------------------
+  15:Src/gps.c     ****  * | Copyright (C) Bulanov Konstantin,2019
+  16:Src/gps.c     ****  * |
+  17:Src/gps.c     ****  * | This program is free software: you can redistribute it and/or modify
+  18:Src/gps.c     ****  * | it under the terms of the GNU General Public License as published by
+  19:Src/gps.c     ****  * | the Free Software Foundation, either version 3 of the License, or
+  20:Src/gps.c     ****  * | any later version.
+  21:Src/gps.c     ****  * |
+  22:Src/gps.c     ****  * | This program is distributed in the hope that it will be useful,
+  23:Src/gps.c     ****  * | but WITHOUT ANY WARRANTY; without even the implied warranty of
+  24:Src/gps.c     ****  * | MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  25:Src/gps.c     ****  * | GNU General Public License for more details.
+  26:Src/gps.c     ****  * |
+  27:Src/gps.c     ****  * | You should have received a copy of the GNU General Public License
+  28:Src/gps.c     ****  * | along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  29:Src/gps.c     ****  * |---------------------------------------------------------------------------------
+ARM GAS  /tmp/ccxGzXRk.s 			page 2
+
+
+  30:Src/gps.c     ****  */
+  31:Src/gps.c     **** 
+  32:Src/gps.c     **** #include "gps.h"
+  33:Src/gps.c     **** 
+  34:Src/gps.c     **** #include <stdio.h>
+  35:Src/gps.c     **** #include <string.h>
+  36:Src/gps.c     **** #include <usart.h>
+  37:Src/gps.c     **** 
+  38:Src/gps.c     **** UART_HandleTypeDef *gps_uart;
+  39:Src/gps.c     **** uint8_t rx_data = 0;
+  40:Src/gps.c     **** uint8_t rx_buffer[GPSBUFSIZE];
+  41:Src/gps.c     **** uint8_t rx_index = 0;
+  42:Src/gps.c     **** 
+  43:Src/gps.c     **** GPS_t GPS;
+  44:Src/gps.c     **** 
+  45:Src/gps.c     **** void GPS_Init(UART_HandleTypeDef *huart) {
+  30              		.loc 1 45 42 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 45 42 is_stmt 0 view .LVU1
+  35 0000 08B5     		push	{r3, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 3, -8
+  39              		.cfi_offset 14, -4
+  46:Src/gps.c     ****     gps_uart = huart;
+  40              		.loc 1 46 5 is_stmt 1 view .LVU2
+  41              		.loc 1 46 14 is_stmt 0 view .LVU3
+  42 0002 034B     		ldr	r3, .L3
+  43 0004 1860     		str	r0, [r3]
+  47:Src/gps.c     ****     HAL_UART_Receive_IT(gps_uart, &rx_data, 1);
+  44              		.loc 1 47 5 is_stmt 1 view .LVU4
+  45 0006 0122     		movs	r2, #1
+  46 0008 0249     		ldr	r1, .L3+4
+  47 000a FFF7FEFF 		bl	HAL_UART_Receive_IT
+  48              	.LVL1:
+  48:Src/gps.c     **** }
+  49              		.loc 1 48 1 is_stmt 0 view .LVU5
+  50 000e 08BD     		pop	{r3, pc}
+  51              	.L4:
+  52              		.align	2
+  53              	.L3:
+  54 0010 00000000 		.word	gps_uart
+  55 0014 00000000 		.word	rx_data
+  56              		.cfi_endproc
+  57              	.LFE137:
+  59              		.section	.rodata.GPS_validate.str1.4,"aMS",%progbits,1
+  60              		.align	2
+  61              	.LC0:
+  62 0000 25303258 		.ascii	"%02X\000"
+  62      00
+  63              		.section	.text.GPS_validate,"ax",%progbits
+  64              		.align	1
+  65              		.global	GPS_validate
+  66              		.syntax unified
+  67              		.thumb
+ARM GAS  /tmp/ccxGzXRk.s 			page 3
+
+
+  68              		.thumb_func
+  70              	GPS_validate:
+  71              	.LVL2:
+  72              	.LFB139:
+  49:Src/gps.c     **** 
+  50:Src/gps.c     **** void GPS_CallBack(float *data) {
+  51:Src/gps.c     ****     if (rx_data != '\n' && rx_index < sizeof(rx_buffer)) {
+  52:Src/gps.c     ****         rx_buffer[rx_index++] = rx_data;
+  53:Src/gps.c     ****     } else {
+  54:Src/gps.c     ****         if (GPS_validate((char *)rx_buffer)) GPS_parse((char *)rx_buffer);
+  55:Src/gps.c     ****         rx_index = 0;
+  56:Src/gps.c     ****         memset(rx_buffer, 0, sizeof(rx_buffer));
+  57:Src/gps.c     ****     }
+  58:Src/gps.c     ****     // gps.utc_time = GPS.utc_time + 30000;
+  59:Src/gps.c     ****     // gps.latitude = GPS.dec_latitude;
+  60:Src/gps.c     ****     // gps.longtitude = GPS.dec_longitude;
+  61:Src/gps.c     ****     // gps.altitude = GPS.msl_altitude;
+  62:Src/gps.c     ****     // gps.sat = GPS.satelites;
+  63:Src/gps.c     **** 
+  64:Src/gps.c     ****     data[0] = GPS.dec_latitude;
+  65:Src/gps.c     ****     data[1] = GPS.dec_longitude;
+  66:Src/gps.c     ****     data[2] = GPS.msl_altitude;
+  67:Src/gps.c     ****     data[3] = (float)GPS.satelites;
+  68:Src/gps.c     ****     data[4] = GPS.utc_time;
+  69:Src/gps.c     **** 
+  70:Src/gps.c     ****     HAL_UART_Receive_IT(gps_uart, &rx_data, 1);
+  71:Src/gps.c     **** }
+  72:Src/gps.c     **** 
+  73:Src/gps.c     **** int GPS_validate(char *nmeastr) {
+  73              		.loc 1 73 33 is_stmt 1 view -0
+  74              		.cfi_startproc
+  75              		@ args = 0, pretend = 0, frame = 8
+  76              		@ frame_needed = 0, uses_anonymous_args = 0
+  74:Src/gps.c     ****     char check[3];
+  77              		.loc 1 74 5 view .LVU7
+  75:Src/gps.c     ****     char checkcalcstr[3];
+  78              		.loc 1 75 5 view .LVU8
+  76:Src/gps.c     ****     int i;
+  79              		.loc 1 76 5 view .LVU9
+  77:Src/gps.c     ****     int calculated_check;
+  80              		.loc 1 77 5 view .LVU10
+  78:Src/gps.c     **** 
+  79:Src/gps.c     ****     i = 0;
+  81              		.loc 1 79 5 view .LVU11
+  80:Src/gps.c     ****     calculated_check = 0;
+  82              		.loc 1 80 5 view .LVU12
+  81:Src/gps.c     **** 
+  82:Src/gps.c     ****     // check to ensure that the string starts with a $
+  83:Src/gps.c     ****     if (nmeastr[i] == '$')
+  83              		.loc 1 83 5 view .LVU13
+  84              		.loc 1 83 16 is_stmt 0 view .LVU14
+  85 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  86              		.loc 1 83 8 view .LVU15
+  87 0002 242B     		cmp	r3, #36
+  88 0004 2AD0     		beq	.L11
+  89              	.LVL3:
+  90              	.L14:
+ARM GAS  /tmp/ccxGzXRk.s 			page 4
+
+
+  84:Src/gps.c     ****         i++;
+  85:Src/gps.c     ****     else
+  86:Src/gps.c     ****         return 0;
+  91              		.loc 1 86 16 view .LVU16
+  92 0006 0020     		movs	r0, #0
+  93              	.LVL4:
+  87:Src/gps.c     **** 
+  88:Src/gps.c     ****     // No NULL reached, 75 char largest possible NMEA message, no '*' reached
+  89:Src/gps.c     ****     while ((nmeastr[i] != 0) && (nmeastr[i] != '*') && (i < 75)) {
+  90:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+  91:Src/gps.c     ****         i++;
+  92:Src/gps.c     ****     }
+  93:Src/gps.c     **** 
+  94:Src/gps.c     ****     if (i >= 75) {
+  95:Src/gps.c     ****         return 0;  // the string was too long so return an error
+  96:Src/gps.c     ****     }
+  97:Src/gps.c     **** 
+  98:Src/gps.c     ****     if (nmeastr[i] == '*') {
+  99:Src/gps.c     ****         check[0] = nmeastr[i + 1];  // put hex chars in check string
+ 100:Src/gps.c     ****         check[1] = nmeastr[i + 2];
+ 101:Src/gps.c     ****         check[2] = 0;
+ 102:Src/gps.c     ****     } else
+ 103:Src/gps.c     ****         return 0;  // no checksum separator found there for invalid
+ 104:Src/gps.c     **** 
+ 105:Src/gps.c     ****     sprintf(checkcalcstr, "%02X", calculated_check);
+ 106:Src/gps.c     ****     return ((checkcalcstr[0] == check[0]) && (checkcalcstr[1] == check[1])) ? 1
+ 107:Src/gps.c     ****                                                                             : 0;
+ 108:Src/gps.c     **** }
+  94              		.loc 1 108 1 view .LVU17
+  95 0008 7047     		bx	lr
+  96              	.LVL5:
+  97              	.L9:
+  90:Src/gps.c     ****         i++;
+  98              		.loc 1 90 9 is_stmt 1 view .LVU18
+  90:Src/gps.c     ****         i++;
+  99              		.loc 1 90 26 is_stmt 0 view .LVU19
+ 100 000a 4A40     		eors	r2, r2, r1
+ 101              	.LVL6:
+  91:Src/gps.c     ****     }
+ 102              		.loc 1 91 9 is_stmt 1 view .LVU20
+  91:Src/gps.c     ****     }
+ 103              		.loc 1 91 10 is_stmt 0 view .LVU21
+ 104 000c 0133     		adds	r3, r3, #1
+ 105              	.LVL7:
+ 106              	.L6:
+  89:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+ 107              		.loc 1 89 53 is_stmt 1 discriminator 1 view .LVU22
+  89:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+ 108              		.loc 1 89 20 is_stmt 0 discriminator 1 view .LVU23
+ 109 000e 9C46     		mov	ip, r3
+ 110 0010 C15C     		ldrb	r1, [r0, r3]	@ zero_extendqisi2
+  89:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+ 111              		.loc 1 89 53 discriminator 1 view .LVU24
+ 112 0012 19B1     		cbz	r1, .L8
+  89:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+ 113              		.loc 1 89 30 discriminator 2 view .LVU25
+ 114 0014 2A29     		cmp	r1, #42
+ARM GAS  /tmp/ccxGzXRk.s 			page 5
+
+
+ 115 0016 01D0     		beq	.L8
+  89:Src/gps.c     ****         calculated_check ^= nmeastr[i];  // calculate the checksum
+ 116              		.loc 1 89 53 discriminator 3 view .LVU26
+ 117 0018 4A2B     		cmp	r3, #74
+ 118 001a F6DD     		ble	.L9
+ 119              	.L8:
+  94:Src/gps.c     ****         return 0;  // the string was too long so return an error
+ 120              		.loc 1 94 5 is_stmt 1 view .LVU27
+  94:Src/gps.c     ****         return 0;  // the string was too long so return an error
+ 121              		.loc 1 94 8 is_stmt 0 view .LVU28
+ 122 001c 4A2B     		cmp	r3, #74
+ 123 001e F2DC     		bgt	.L14
+  98:Src/gps.c     ****         check[0] = nmeastr[i + 1];  // put hex chars in check string
+ 124              		.loc 1 98 5 is_stmt 1 view .LVU29
+  98:Src/gps.c     ****         check[0] = nmeastr[i + 1];  // put hex chars in check string
+ 125              		.loc 1 98 8 is_stmt 0 view .LVU30
+ 126 0020 2A29     		cmp	r1, #42
+ 127 0022 F0D1     		bne	.L14
+  73:Src/gps.c     ****     char check[3];
+ 128              		.loc 1 73 33 view .LVU31
+ 129 0024 30B5     		push	{r4, r5, lr}
+ 130              	.LCFI1:
+ 131              		.cfi_def_cfa_offset 12
+ 132              		.cfi_offset 4, -12
+ 133              		.cfi_offset 5, -8
+ 134              		.cfi_offset 14, -4
+ 135 0026 83B0     		sub	sp, sp, #12
+ 136              	.LCFI2:
+ 137              		.cfi_def_cfa_offset 24
+  99:Src/gps.c     ****         check[1] = nmeastr[i + 2];
+ 138              		.loc 1 99 9 is_stmt 1 view .LVU32
+  99:Src/gps.c     ****         check[1] = nmeastr[i + 2];
+ 139              		.loc 1 99 30 is_stmt 0 view .LVU33
+ 140 0028 0CF10103 		add	r3, ip, #1
+ 141              	.LVL8:
+  99:Src/gps.c     ****         check[1] = nmeastr[i + 2];
+ 142              		.loc 1 99 27 view .LVU34
+ 143 002c C45C     		ldrb	r4, [r0, r3]	@ zero_extendqisi2
+  99:Src/gps.c     ****         check[1] = nmeastr[i + 2];
+ 144              		.loc 1 99 18 view .LVU35
+ 145 002e 8DF80440 		strb	r4, [sp, #4]
+ 100:Src/gps.c     ****         check[2] = 0;
+ 146              		.loc 1 100 9 is_stmt 1 view .LVU36
+ 100:Src/gps.c     ****         check[2] = 0;
+ 147              		.loc 1 100 30 is_stmt 0 view .LVU37
+ 148 0032 0CF1020C 		add	ip, ip, #2
+ 149              	.LVL9:
+ 100:Src/gps.c     ****         check[2] = 0;
+ 150              		.loc 1 100 27 view .LVU38
+ 151 0036 10F80C30 		ldrb	r3, [r0, ip]	@ zero_extendqisi2
+ 152 003a 1D46     		mov	r5, r3
+ 100:Src/gps.c     ****         check[2] = 0;
+ 153              		.loc 1 100 18 view .LVU39
+ 154 003c 8DF80530 		strb	r3, [sp, #5]
+ 101:Src/gps.c     ****     } else
+ 155              		.loc 1 101 9 is_stmt 1 view .LVU40
+ 101:Src/gps.c     ****     } else
+ARM GAS  /tmp/ccxGzXRk.s 			page 6
+
+
+ 156              		.loc 1 101 18 is_stmt 0 view .LVU41
+ 157 0040 0023     		movs	r3, #0
+ 158 0042 8DF80630 		strb	r3, [sp, #6]
+ 105:Src/gps.c     ****     return ((checkcalcstr[0] == check[0]) && (checkcalcstr[1] == check[1])) ? 1
+ 159              		.loc 1 105 5 is_stmt 1 view .LVU42
+ 160 0046 0B49     		ldr	r1, .L18
+ 161 0048 6846     		mov	r0, sp
+ 162              	.LVL10:
+ 105:Src/gps.c     ****     return ((checkcalcstr[0] == check[0]) && (checkcalcstr[1] == check[1])) ? 1
+ 163              		.loc 1 105 5 is_stmt 0 view .LVU43
+ 164 004a FFF7FEFF 		bl	sprintf
+ 165              	.LVL11:
+ 106:Src/gps.c     ****                                                                             : 0;
+ 166              		.loc 1 106 5 is_stmt 1 view .LVU44
+ 106:Src/gps.c     ****                                                                             : 0;
+ 167              		.loc 1 106 26 is_stmt 0 view .LVU45
+ 168 004e 9DF80030 		ldrb	r3, [sp]	@ zero_extendqisi2
+ 107:Src/gps.c     **** }
+ 169              		.loc 1 107 77 view .LVU46
+ 170 0052 9C42     		cmp	r4, r3
+ 171 0054 05D0     		beq	.L17
+  86:Src/gps.c     **** 
+ 172              		.loc 1 86 16 view .LVU47
+ 173 0056 0020     		movs	r0, #0
+ 174              	.L5:
+ 175              		.loc 1 108 1 view .LVU48
+ 176 0058 03B0     		add	sp, sp, #12
+ 177              	.LCFI3:
+ 178              		.cfi_def_cfa_offset 12
+ 179              		@ sp needed
+ 180 005a 30BD     		pop	{r4, r5, pc}
+ 181              	.LVL12:
+ 182              	.L11:
+ 183              	.LCFI4:
+ 184              		.cfi_def_cfa_offset 0
+ 185              		.cfi_restore 4
+ 186              		.cfi_restore 5
+ 187              		.cfi_restore 14
+  80:Src/gps.c     **** 
+ 188              		.loc 1 80 22 view .LVU49
+ 189 005c 0022     		movs	r2, #0
+  84:Src/gps.c     ****     else
+ 190              		.loc 1 84 10 view .LVU50
+ 191 005e 0123     		movs	r3, #1
+ 192 0060 D5E7     		b	.L6
+ 193              	.LVL13:
+ 194              	.L17:
+ 195              	.LCFI5:
+ 196              		.cfi_def_cfa_offset 24
+ 197              		.cfi_offset 4, -12
+ 198              		.cfi_offset 5, -8
+ 199              		.cfi_offset 14, -4
+ 106:Src/gps.c     ****                                                                             : 0;
+ 200              		.loc 1 106 59 discriminator 1 view .LVU51
+ 201 0062 9DF80130 		ldrb	r3, [sp, #1]	@ zero_extendqisi2
+ 107:Src/gps.c     **** }
+ 202              		.loc 1 107 77 discriminator 1 view .LVU52
+ARM GAS  /tmp/ccxGzXRk.s 			page 7
+
+
+ 203 0066 9D42     		cmp	r5, r3
+ 204 0068 01D0     		beq	.L12
+ 107:Src/gps.c     **** }
+ 205              		.loc 1 107 77 discriminator 3 view .LVU53
+ 206 006a 0020     		movs	r0, #0
+ 207 006c F4E7     		b	.L5
+ 208              	.L12:
+ 107:Src/gps.c     **** }
+ 209              		.loc 1 107 77 discriminator 2 view .LVU54
+ 210 006e 0120     		movs	r0, #1
+ 211 0070 F2E7     		b	.L5
+ 212              	.L19:
+ 213 0072 00BF     		.align	2
+ 214              	.L18:
+ 215 0074 00000000 		.word	.LC0
+ 216              		.cfi_endproc
+ 217              	.LFE139:
+ 219              		.section	.text.GPS_nmea_to_dec,"ax",%progbits
+ 220              		.align	1
+ 221              		.global	GPS_nmea_to_dec
+ 222              		.syntax unified
+ 223              		.thumb
+ 224              		.thumb_func
+ 226              	GPS_nmea_to_dec:
+ 227              	.LVL14:
+ 228              	.LFB141:
+ 109:Src/gps.c     **** 
+ 110:Src/gps.c     **** void GPS_parse(char *GPSstrParse) {
+ 111:Src/gps.c     ****     if (!strncmp(GPSstrParse, "$GNGGA", 6)) {
+ 112:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGGA,%f,%f,%c,%f,%c,%d,%d,%f,%f,%c",
+ 113:Src/gps.c     ****                    &GPS.utc_time, &GPS.nmea_latitude, &GPS.ns,
+ 114:Src/gps.c     ****                    &GPS.nmea_longitude, &GPS.ew, &GPS.lock, &GPS.satelites,
+ 115:Src/gps.c     ****                    &GPS.hdop, &GPS.msl_altitude, &GPS.msl_units) >= 1) {
+ 116:Src/gps.c     ****             GPS.dec_latitude = GPS_nmea_to_dec(GPS.nmea_latitude, GPS.ns);
+ 117:Src/gps.c     ****             GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+ 118:Src/gps.c     ****             return;
+ 119:Src/gps.c     ****         }
+ 120:Src/gps.c     ****     } else if (!strncmp(GPSstrParse, "$GNRMC", 6)) {
+ 121:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNRMC,%f,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
+ 122:Src/gps.c     ****                    &GPS.nmea_latitude, &GPS.ns, &GPS.nmea_longitude, &GPS.ew,
+ 123:Src/gps.c     ****                    &GPS.speed_k, &GPS.course_d, &GPS.date) >= 1)
+ 124:Src/gps.c     ****             return;
+ 125:Src/gps.c     **** 
+ 126:Src/gps.c     ****     } else if (!strncmp(GPSstrParse, "$GNGLL", 6)) {
+ 127:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGLL,%f,%c,%f,%c,%f,%c", &GPS.nmea_latitude,
+ 128:Src/gps.c     ****                    &GPS.ns, &GPS.nmea_longitude, &GPS.ew, &GPS.utc_time,
+ 129:Src/gps.c     ****                    &GPS.gll_status) >= 1)
+ 130:Src/gps.c     ****             return;
+ 131:Src/gps.c     ****     } else if (!strncmp(GPSstrParse, "$GNVTG", 6)) {
+ 132:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNVTG,%f,%c,%f,%c,%f,%c,%f,%c", &GPS.course_t,
+ 133:Src/gps.c     ****                    &GPS.course_t_unit, &GPS.course_m, &GPS.course_m_unit,
+ 134:Src/gps.c     ****                    &GPS.speed_k, &GPS.speed_k_unit, &GPS.speed_km,
+ 135:Src/gps.c     ****                    &GPS.speed_km_unit) >= 1)
+ 136:Src/gps.c     ****             return;
+ 137:Src/gps.c     ****     }
+ 138:Src/gps.c     **** }
+ 139:Src/gps.c     **** 
+ARM GAS  /tmp/ccxGzXRk.s 			page 8
+
+
+ 140:Src/gps.c     **** float GPS_nmea_to_dec(float deg_coord, char nsew) {
+ 229              		.loc 1 140 51 is_stmt 1 view -0
+ 230              		.cfi_startproc
+ 231              		@ args = 0, pretend = 0, frame = 0
+ 232              		@ frame_needed = 0, uses_anonymous_args = 0
+ 233              		@ link register save eliminated.
+ 141:Src/gps.c     ****     int degree = (int)(deg_coord / 100);
+ 234              		.loc 1 141 5 view .LVU56
+ 235              		.loc 1 141 34 is_stmt 0 view .LVU57
+ 236 0000 9FED0F7A 		vldr.32	s14, .L23
+ 237 0004 C0EE077A 		vdiv.f32	s15, s0, s14
+ 238              		.loc 1 141 9 view .LVU58
+ 239 0008 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 240              	.LVL15:
+ 142:Src/gps.c     ****     float minutes = deg_coord - degree * 100;
+ 241              		.loc 1 142 5 is_stmt 1 view .LVU59
+ 242              		.loc 1 142 40 is_stmt 0 view .LVU60
+ 243 000c 6423     		movs	r3, #100
+ 244 000e 17EE902A 		vmov	r2, s15	@ int
+ 245 0012 02FB03F3 		mul	r3, r2, r3
+ 246              		.loc 1 142 31 view .LVU61
+ 247 0016 07EE103A 		vmov	s14, r3	@ int
+ 248 001a B8EEC77A 		vcvt.f32.s32	s14, s14
+ 249              		.loc 1 142 11 view .LVU62
+ 250 001e 30EE470A 		vsub.f32	s0, s0, s14
+ 251              	.LVL16:
+ 143:Src/gps.c     ****     float dec_deg = minutes / 60;
+ 252              		.loc 1 143 5 is_stmt 1 view .LVU63
+ 253              		.loc 1 143 11 is_stmt 0 view .LVU64
+ 254 0022 DFED086A 		vldr.32	s13, .L23+4
+ 255 0026 80EE267A 		vdiv.f32	s14, s0, s13
+ 256              	.LVL17:
+ 144:Src/gps.c     ****     float decimal = degree + dec_deg;
+ 257              		.loc 1 144 5 is_stmt 1 view .LVU65
+ 258              		.loc 1 144 28 is_stmt 0 view .LVU66
+ 259 002a B8EEE70A 		vcvt.f32.s32	s0, s15
+ 260              	.LVL18:
+ 261              		.loc 1 144 11 view .LVU67
+ 262 002e 30EE070A 		vadd.f32	s0, s0, s14
+ 263              	.LVL19:
+ 145:Src/gps.c     ****     if (nsew == 'S' || nsew == 'W') {  // return negative
+ 264              		.loc 1 145 5 is_stmt 1 view .LVU68
+ 265              		.loc 1 145 8 is_stmt 0 view .LVU69
+ 266 0032 5328     		cmp	r0, #83
+ 267 0034 01D0     		beq	.L21
+ 268              		.loc 1 145 21 discriminator 1 view .LVU70
+ 269 0036 5728     		cmp	r0, #87
+ 270 0038 01D1     		bne	.L20
+ 271              	.L21:
+ 146:Src/gps.c     ****         decimal *= -1;
+ 272              		.loc 1 146 9 is_stmt 1 view .LVU71
+ 273              		.loc 1 146 17 is_stmt 0 view .LVU72
+ 274 003a B1EE400A 		vneg.f32	s0, s0
+ 275              	.LVL20:
+ 147:Src/gps.c     ****     }
+ 148:Src/gps.c     ****     return decimal;
+ 276              		.loc 1 148 5 is_stmt 1 view .LVU73
+ARM GAS  /tmp/ccxGzXRk.s 			page 9
+
+
+ 277              	.L20:
+ 149:Src/gps.c     **** }
+ 278              		.loc 1 149 1 is_stmt 0 view .LVU74
+ 279 003e 7047     		bx	lr
+ 280              	.L24:
+ 281              		.align	2
+ 282              	.L23:
+ 283 0040 0000C842 		.word	1120403456
+ 284 0044 00007042 		.word	1114636288
+ 285              		.cfi_endproc
+ 286              	.LFE141:
+ 288              		.section	.rodata.GPS_parse.str1.4,"aMS",%progbits,1
+ 289              		.align	2
+ 290              	.LC1:
+ 291 0000 24474E47 		.ascii	"$GNGGA\000"
+ 291      474100
+ 292 0007 00       		.align	2
+ 293              	.LC2:
+ 294 0008 24474E47 		.ascii	"$GNGGA,%f,%f,%c,%f,%c,%d,%d,%f,%f,%c\000"
+ 294      47412C25 
+ 294      662C2566 
+ 294      2C25632C 
+ 294      25662C25 
+ 295 002d 000000   		.align	2
+ 296              	.LC3:
+ 297 0030 24474E52 		.ascii	"$GNRMC\000"
+ 297      4D4300
+ 298 0037 00       		.align	2
+ 299              	.LC4:
+ 300 0038 24474E52 		.ascii	"$GNRMC,%f,%f,%c,%f,%c,%f,%f,%d\000"
+ 300      4D432C25 
+ 300      662C2566 
+ 300      2C25632C 
+ 300      25662C25 
+ 301 0057 00       		.align	2
+ 302              	.LC5:
+ 303 0058 24474E47 		.ascii	"$GNGLL\000"
+ 303      4C4C00
+ 304 005f 00       		.align	2
+ 305              	.LC6:
+ 306 0060 24474E47 		.ascii	"$GNGLL,%f,%c,%f,%c,%f,%c\000"
+ 306      4C4C2C25 
+ 306      662C2563 
+ 306      2C25662C 
+ 306      25632C25 
+ 307 0079 000000   		.align	2
+ 308              	.LC7:
+ 309 007c 24474E56 		.ascii	"$GNVTG\000"
+ 309      544700
+ 310 0083 00       		.align	2
+ 311              	.LC8:
+ 312 0084 24474E56 		.ascii	"$GNVTG,%f,%c,%f,%c,%f,%c,%f,%c\000"
+ 312      54472C25 
+ 312      662C2563 
+ 312      2C25662C 
+ 312      25632C25 
+ 313              		.section	.text.GPS_parse,"ax",%progbits
+ARM GAS  /tmp/ccxGzXRk.s 			page 10
+
+
+ 314              		.align	1
+ 315              		.global	GPS_parse
+ 316              		.syntax unified
+ 317              		.thumb
+ 318              		.thumb_func
+ 320              	GPS_parse:
+ 321              	.LVL21:
+ 322              	.LFB140:
+ 110:Src/gps.c     ****     if (!strncmp(GPSstrParse, "$GNGGA", 6)) {
+ 323              		.loc 1 110 35 is_stmt 1 view -0
+ 324              		.cfi_startproc
+ 325              		@ args = 0, pretend = 0, frame = 0
+ 326              		@ frame_needed = 0, uses_anonymous_args = 0
+ 110:Src/gps.c     ****     if (!strncmp(GPSstrParse, "$GNGGA", 6)) {
+ 327              		.loc 1 110 35 is_stmt 0 view .LVU76
+ 328 0000 10B5     		push	{r4, lr}
+ 329              	.LCFI6:
+ 330              		.cfi_def_cfa_offset 8
+ 331              		.cfi_offset 4, -8
+ 332              		.cfi_offset 14, -4
+ 333 0002 88B0     		sub	sp, sp, #32
+ 334              	.LCFI7:
+ 335              		.cfi_def_cfa_offset 40
+ 336 0004 0446     		mov	r4, r0
+ 111:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGGA,%f,%f,%c,%f,%c,%d,%d,%f,%f,%c",
+ 337              		.loc 1 111 5 is_stmt 1 view .LVU77
+ 111:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGGA,%f,%f,%c,%f,%c,%d,%d,%f,%f,%c",
+ 338              		.loc 1 111 10 is_stmt 0 view .LVU78
+ 339 0006 0622     		movs	r2, #6
+ 340 0008 4549     		ldr	r1, .L34
+ 341 000a FFF7FEFF 		bl	strncmp
+ 342              	.LVL22:
+ 111:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGGA,%f,%f,%c,%f,%c,%d,%d,%f,%f,%c",
+ 343              		.loc 1 111 8 discriminator 1 view .LVU79
+ 344 000e 0028     		cmp	r0, #0
+ 345 0010 2CD0     		beq	.L31
+ 120:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNRMC,%f,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
+ 346              		.loc 1 120 12 is_stmt 1 view .LVU80
+ 120:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNRMC,%f,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
+ 347              		.loc 1 120 17 is_stmt 0 view .LVU81
+ 348 0012 0622     		movs	r2, #6
+ 349 0014 4349     		ldr	r1, .L34+4
+ 350 0016 2046     		mov	r0, r4
+ 351 0018 FFF7FEFF 		bl	strncmp
+ 352              	.LVL23:
+ 120:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNRMC,%f,%f,%c,%f,%c,%f,%f,%d", &GPS.utc_time,
+ 353              		.loc 1 120 15 discriminator 1 view .LVU82
+ 354 001c 0028     		cmp	r0, #0
+ 355 001e 54D0     		beq	.L32
+ 126:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGLL,%f,%c,%f,%c,%f,%c", &GPS.nmea_latitude,
+ 356              		.loc 1 126 12 is_stmt 1 view .LVU83
+ 126:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGLL,%f,%c,%f,%c,%f,%c", &GPS.nmea_latitude,
+ 357              		.loc 1 126 17 is_stmt 0 view .LVU84
+ 358 0020 0622     		movs	r2, #6
+ 359 0022 4149     		ldr	r1, .L34+8
+ 360 0024 2046     		mov	r0, r4
+ 361 0026 FFF7FEFF 		bl	strncmp
+ARM GAS  /tmp/ccxGzXRk.s 			page 11
+
+
+ 362              	.LVL24:
+ 126:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNGLL,%f,%c,%f,%c,%f,%c", &GPS.nmea_latitude,
+ 363              		.loc 1 126 15 discriminator 1 view .LVU85
+ 364 002a 0028     		cmp	r0, #0
+ 365 002c 66D0     		beq	.L33
+ 131:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNVTG,%f,%c,%f,%c,%f,%c,%f,%c", &GPS.course_t,
+ 366              		.loc 1 131 12 is_stmt 1 view .LVU86
+ 131:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNVTG,%f,%c,%f,%c,%f,%c,%f,%c", &GPS.course_t,
+ 367              		.loc 1 131 17 is_stmt 0 view .LVU87
+ 368 002e 0622     		movs	r2, #6
+ 369 0030 3E49     		ldr	r1, .L34+12
+ 370 0032 2046     		mov	r0, r4
+ 371 0034 FFF7FEFF 		bl	strncmp
+ 372              	.LVL25:
+ 131:Src/gps.c     ****         if (sscanf(GPSstrParse, "$GNVTG,%f,%c,%f,%c,%f,%c,%f,%c", &GPS.course_t,
+ 373              		.loc 1 131 15 discriminator 1 view .LVU88
+ 374 0038 0028     		cmp	r0, #0
+ 375 003a 5DD1     		bne	.L25
+ 132:Src/gps.c     ****                    &GPS.course_t_unit, &GPS.course_m, &GPS.course_m_unit,
+ 376              		.loc 1 132 9 is_stmt 1 view .LVU89
+ 132:Src/gps.c     ****                    &GPS.course_t_unit, &GPS.course_m, &GPS.course_m_unit,
+ 377              		.loc 1 132 13 is_stmt 0 view .LVU90
+ 378 003c 3C4B     		ldr	r3, .L34+16
+ 379 003e 03F11002 		add	r2, r3, #16
+ 380 0042 0592     		str	r2, [sp, #20]
+ 381 0044 03F10C02 		add	r2, r3, #12
+ 382 0048 0492     		str	r2, [sp, #16]
+ 383 004a 03F10902 		add	r2, r3, #9
+ 384 004e 0392     		str	r2, [sp, #12]
+ 385 0050 A3F11402 		sub	r2, r3, #20
+ 386 0054 0292     		str	r2, [sp, #8]
+ 387 0056 03F10802 		add	r2, r3, #8
+ 388 005a 0192     		str	r2, [sp, #4]
+ 389 005c 1A1D     		adds	r2, r3, #4
+ 390 005e 0092     		str	r2, [sp]
+ 391 0060 1A1F     		subs	r2, r3, #4
+ 392 0062 3449     		ldr	r1, .L34+20
+ 393 0064 2046     		mov	r0, r4
+ 394 0066 FFF7FEFF 		bl	sscanf
+ 395              	.LVL26:
+ 136:Src/gps.c     ****     }
+ 396              		.loc 1 136 13 is_stmt 1 view .LVU91
+ 397 006a 45E0     		b	.L25
+ 398              	.L31:
+ 112:Src/gps.c     ****                    &GPS.utc_time, &GPS.nmea_latitude, &GPS.ns,
+ 399              		.loc 1 112 9 view .LVU92
+ 112:Src/gps.c     ****                    &GPS.utc_time, &GPS.nmea_latitude, &GPS.ns,
+ 400              		.loc 1 112 13 is_stmt 0 view .LVU93
+ 401 006c 324B     		ldr	r3, .L34+24
+ 402 006e 03F11C02 		add	r2, r3, #28
+ 403 0072 0792     		str	r2, [sp, #28]
+ 404 0074 03F11802 		add	r2, r3, #24
+ 405 0078 0692     		str	r2, [sp, #24]
+ 406 007a 03F11402 		add	r2, r3, #20
+ 407 007e 0592     		str	r2, [sp, #20]
+ 408 0080 03F11002 		add	r2, r3, #16
+ 409 0084 0492     		str	r2, [sp, #16]
+ARM GAS  /tmp/ccxGzXRk.s 			page 12
+
+
+ 410 0086 03F10C02 		add	r2, r3, #12
+ 411 008a 0392     		str	r2, [sp, #12]
+ 412 008c 03F10902 		add	r2, r3, #9
+ 413 0090 0292     		str	r2, [sp, #8]
+ 414 0092 1A1F     		subs	r2, r3, #4
+ 415 0094 0192     		str	r2, [sp, #4]
+ 416 0096 03F10802 		add	r2, r3, #8
+ 417 009a 0092     		str	r2, [sp]
+ 418 009c 1A1D     		adds	r2, r3, #4
+ 419 009e 2749     		ldr	r1, .L34+28
+ 420 00a0 2046     		mov	r0, r4
+ 421 00a2 FFF7FEFF 		bl	sscanf
+ 422              	.LVL27:
+ 112:Src/gps.c     ****                    &GPS.utc_time, &GPS.nmea_latitude, &GPS.ns,
+ 423              		.loc 1 112 12 discriminator 1 view .LVU94
+ 424 00a6 0028     		cmp	r0, #0
+ 425 00a8 26DD     		ble	.L25
+ 116:Src/gps.c     ****             GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+ 426              		.loc 1 116 13 is_stmt 1 view .LVU95
+ 116:Src/gps.c     ****             GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+ 427              		.loc 1 116 32 is_stmt 0 view .LVU96
+ 428 00aa 254C     		ldr	r4, .L34+32
+ 429              	.LVL28:
+ 116:Src/gps.c     ****             GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+ 430              		.loc 1 116 32 view .LVU97
+ 431 00ac 207E     		ldrb	r0, [r4, #24]	@ zero_extendqisi2
+ 432 00ae 94ED040A 		vldr.32	s0, [r4, #16]
+ 433 00b2 FFF7FEFF 		bl	GPS_nmea_to_dec
+ 434              	.LVL29:
+ 116:Src/gps.c     ****             GPS.dec_longitude = GPS_nmea_to_dec(GPS.nmea_longitude, GPS.ew);
+ 435              		.loc 1 116 30 discriminator 1 view .LVU98
+ 436 00b6 84ED010A 		vstr.32	s0, [r4, #4]
+ 117:Src/gps.c     ****             return;
+ 437              		.loc 1 117 13 is_stmt 1 view .LVU99
+ 117:Src/gps.c     ****             return;
+ 438              		.loc 1 117 33 is_stmt 0 view .LVU100
+ 439 00ba 607E     		ldrb	r0, [r4, #25]	@ zero_extendqisi2
+ 440 00bc 94ED030A 		vldr.32	s0, [r4, #12]
+ 441 00c0 FFF7FEFF 		bl	GPS_nmea_to_dec
+ 442              	.LVL30:
+ 117:Src/gps.c     ****             return;
+ 443              		.loc 1 117 31 discriminator 1 view .LVU101
+ 444 00c4 84ED000A 		vstr.32	s0, [r4]
+ 118:Src/gps.c     ****         }
+ 445              		.loc 1 118 13 is_stmt 1 view .LVU102
+ 446 00c8 16E0     		b	.L25
+ 447              	.LVL31:
+ 448              	.L32:
+ 121:Src/gps.c     ****                    &GPS.nmea_latitude, &GPS.ns, &GPS.nmea_longitude, &GPS.ew,
+ 449              		.loc 1 121 9 view .LVU103
+ 121:Src/gps.c     ****                    &GPS.nmea_latitude, &GPS.ns, &GPS.nmea_longitude, &GPS.ew,
+ 450              		.loc 1 121 13 is_stmt 0 view .LVU104
+ 451 00ca 1B4B     		ldr	r3, .L34+24
+ 452 00cc 03F12802 		add	r2, r3, #40
+ 453 00d0 0592     		str	r2, [sp, #20]
+ 454 00d2 03F12402 		add	r2, r3, #36
+ 455 00d6 0492     		str	r2, [sp, #16]
+ARM GAS  /tmp/ccxGzXRk.s 			page 13
+
+
+ 456 00d8 03F12002 		add	r2, r3, #32
+ 457 00dc 0392     		str	r2, [sp, #12]
+ 458 00de 03F10902 		add	r2, r3, #9
+ 459 00e2 0292     		str	r2, [sp, #8]
+ 460 00e4 1A1F     		subs	r2, r3, #4
+ 461 00e6 0192     		str	r2, [sp, #4]
+ 462 00e8 03F10802 		add	r2, r3, #8
+ 463 00ec 0092     		str	r2, [sp]
+ 464 00ee 1A1D     		adds	r2, r3, #4
+ 465 00f0 1449     		ldr	r1, .L34+36
+ 466 00f2 2046     		mov	r0, r4
+ 467 00f4 FFF7FEFF 		bl	sscanf
+ 468              	.LVL32:
+ 124:Src/gps.c     **** 
+ 469              		.loc 1 124 13 is_stmt 1 view .LVU105
+ 470              	.L25:
+ 138:Src/gps.c     **** 
+ 471              		.loc 1 138 1 is_stmt 0 view .LVU106
+ 472 00f8 08B0     		add	sp, sp, #32
+ 473              	.LCFI8:
+ 474              		.cfi_remember_state
+ 475              		.cfi_def_cfa_offset 8
+ 476              		@ sp needed
+ 477 00fa 10BD     		pop	{r4, pc}
+ 478              	.LVL33:
+ 479              	.L33:
+ 480              	.LCFI9:
+ 481              		.cfi_restore_state
+ 127:Src/gps.c     ****                    &GPS.ns, &GPS.nmea_longitude, &GPS.ew, &GPS.utc_time,
+ 482              		.loc 1 127 9 is_stmt 1 view .LVU107
+ 127:Src/gps.c     ****                    &GPS.ns, &GPS.nmea_longitude, &GPS.ew, &GPS.utc_time,
+ 483              		.loc 1 127 13 is_stmt 0 view .LVU108
+ 484 00fc 124B     		ldr	r3, .L34+40
+ 485 00fe 03F12402 		add	r2, r3, #36
+ 486 0102 0392     		str	r2, [sp, #12]
+ 487 0104 1A1F     		subs	r2, r3, #4
+ 488 0106 0292     		str	r2, [sp, #8]
+ 489 0108 5A1C     		adds	r2, r3, #1
+ 490 010a 0192     		str	r2, [sp, #4]
+ 491 010c A3F10C02 		sub	r2, r3, #12
+ 492 0110 0092     		str	r2, [sp]
+ 493 0112 A3F10802 		sub	r2, r3, #8
+ 494 0116 0D49     		ldr	r1, .L34+44
+ 495 0118 2046     		mov	r0, r4
+ 496 011a FFF7FEFF 		bl	sscanf
+ 497              	.LVL34:
+ 130:Src/gps.c     ****     } else if (!strncmp(GPSstrParse, "$GNVTG", 6)) {
+ 498              		.loc 1 130 13 is_stmt 1 view .LVU109
+ 499 011e EBE7     		b	.L25
+ 500              	.L35:
+ 501              		.align	2
+ 502              	.L34:
+ 503 0120 00000000 		.word	.LC1
+ 504 0124 30000000 		.word	.LC3
+ 505 0128 58000000 		.word	.LC5
+ 506 012c 7C000000 		.word	.LC7
+ 507 0130 44000000 		.word	GPS+68
+ARM GAS  /tmp/ccxGzXRk.s 			page 14
+
+
+ 508 0134 84000000 		.word	.LC8
+ 509 0138 10000000 		.word	GPS+16
+ 510 013c 08000000 		.word	.LC2
+ 511 0140 00000000 		.word	GPS
+ 512 0144 38000000 		.word	.LC4
+ 513 0148 18000000 		.word	GPS+24
+ 514 014c 60000000 		.word	.LC6
+ 515              		.cfi_endproc
+ 516              	.LFE140:
+ 518              		.section	.text.GPS_CallBack,"ax",%progbits
+ 519              		.align	1
+ 520              		.global	GPS_CallBack
+ 521              		.syntax unified
+ 522              		.thumb
+ 523              		.thumb_func
+ 525              	GPS_CallBack:
+ 526              	.LVL35:
+ 527              	.LFB138:
+  50:Src/gps.c     ****     if (rx_data != '\n' && rx_index < sizeof(rx_buffer)) {
+ 528              		.loc 1 50 32 view -0
+ 529              		.cfi_startproc
+ 530              		@ args = 0, pretend = 0, frame = 0
+ 531              		@ frame_needed = 0, uses_anonymous_args = 0
+  50:Src/gps.c     ****     if (rx_data != '\n' && rx_index < sizeof(rx_buffer)) {
+ 532              		.loc 1 50 32 is_stmt 0 view .LVU111
+ 533 0000 10B5     		push	{r4, lr}
+ 534              	.LCFI10:
+ 535              		.cfi_def_cfa_offset 8
+ 536              		.cfi_offset 4, -8
+ 537              		.cfi_offset 14, -4
+ 538 0002 0446     		mov	r4, r0
+  51:Src/gps.c     ****         rx_buffer[rx_index++] = rx_data;
+ 539              		.loc 1 51 5 is_stmt 1 view .LVU112
+  51:Src/gps.c     ****         rx_buffer[rx_index++] = rx_data;
+ 540              		.loc 1 51 25 is_stmt 0 view .LVU113
+ 541 0004 184B     		ldr	r3, .L42
+ 542 0006 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+  51:Src/gps.c     ****         rx_buffer[rx_index++] = rx_data;
+ 543              		.loc 1 51 8 view .LVU114
+ 544 0008 0A2B     		cmp	r3, #10
+ 545 000a 1BD0     		beq	.L37
+  52:Src/gps.c     ****     } else {
+ 546              		.loc 1 52 9 is_stmt 1 view .LVU115
+  52:Src/gps.c     ****     } else {
+ 547              		.loc 1 52 27 is_stmt 0 view .LVU116
+ 548 000c 1749     		ldr	r1, .L42+4
+ 549 000e 0A78     		ldrb	r2, [r1]	@ zero_extendqisi2
+ 550 0010 501C     		adds	r0, r2, #1
+ 551              	.LVL36:
+  52:Src/gps.c     ****     } else {
+ 552              		.loc 1 52 27 view .LVU117
+ 553 0012 0870     		strb	r0, [r1]
+  52:Src/gps.c     ****     } else {
+ 554              		.loc 1 52 31 view .LVU118
+ 555 0014 1649     		ldr	r1, .L42+8
+ 556 0016 8B54     		strb	r3, [r1, r2]
+ 557              	.L38:
+ARM GAS  /tmp/ccxGzXRk.s 			page 15
+
+
+  64:Src/gps.c     ****     data[1] = GPS.dec_longitude;
+ 558              		.loc 1 64 5 is_stmt 1 view .LVU119
+  64:Src/gps.c     ****     data[1] = GPS.dec_longitude;
+ 559              		.loc 1 64 18 is_stmt 0 view .LVU120
+ 560 0018 164B     		ldr	r3, .L42+12
+ 561 001a 5A68     		ldr	r2, [r3, #4]	@ float
+  64:Src/gps.c     ****     data[1] = GPS.dec_longitude;
+ 562              		.loc 1 64 13 view .LVU121
+ 563 001c 2260     		str	r2, [r4]	@ float
+  65:Src/gps.c     ****     data[2] = GPS.msl_altitude;
+ 564              		.loc 1 65 5 is_stmt 1 view .LVU122
+  65:Src/gps.c     ****     data[2] = GPS.msl_altitude;
+ 565              		.loc 1 65 18 is_stmt 0 view .LVU123
+ 566 001e 1A68     		ldr	r2, [r3]	@ float
+  65:Src/gps.c     ****     data[2] = GPS.msl_altitude;
+ 567              		.loc 1 65 13 view .LVU124
+ 568 0020 6260     		str	r2, [r4, #4]	@ float
+  66:Src/gps.c     ****     data[3] = (float)GPS.satelites;
+ 569              		.loc 1 66 5 is_stmt 1 view .LVU125
+  66:Src/gps.c     ****     data[3] = (float)GPS.satelites;
+ 570              		.loc 1 66 18 is_stmt 0 view .LVU126
+ 571 0022 9A6A     		ldr	r2, [r3, #40]	@ float
+  66:Src/gps.c     ****     data[3] = (float)GPS.satelites;
+ 572              		.loc 1 66 13 view .LVU127
+ 573 0024 A260     		str	r2, [r4, #8]	@ float
+  67:Src/gps.c     ****     data[4] = GPS.utc_time;
+ 574              		.loc 1 67 5 is_stmt 1 view .LVU128
+  67:Src/gps.c     ****     data[4] = GPS.utc_time;
+ 575              		.loc 1 67 15 is_stmt 0 view .LVU129
+ 576 0026 D3ED087A 		vldr.32	s15, [r3, #32]	@ int
+ 577 002a F8EEE77A 		vcvt.f32.s32	s15, s15
+  67:Src/gps.c     ****     data[4] = GPS.utc_time;
+ 578              		.loc 1 67 13 view .LVU130
+ 579 002e C4ED037A 		vstr.32	s15, [r4, #12]
+  68:Src/gps.c     **** 
+ 580              		.loc 1 68 5 is_stmt 1 view .LVU131
+  68:Src/gps.c     **** 
+ 581              		.loc 1 68 18 is_stmt 0 view .LVU132
+ 582 0032 5B69     		ldr	r3, [r3, #20]	@ float
+  68:Src/gps.c     **** 
+ 583              		.loc 1 68 13 view .LVU133
+ 584 0034 2361     		str	r3, [r4, #16]	@ float
+  70:Src/gps.c     **** }
+ 585              		.loc 1 70 5 is_stmt 1 view .LVU134
+ 586 0036 0122     		movs	r2, #1
+ 587 0038 0B49     		ldr	r1, .L42
+ 588 003a 0F4B     		ldr	r3, .L42+16
+ 589 003c 1868     		ldr	r0, [r3]
+ 590 003e FFF7FEFF 		bl	HAL_UART_Receive_IT
+ 591              	.LVL37:
+  71:Src/gps.c     **** 
+ 592              		.loc 1 71 1 is_stmt 0 view .LVU135
+ 593 0042 10BD     		pop	{r4, pc}
+ 594              	.LVL38:
+ 595              	.L37:
+  54:Src/gps.c     ****         rx_index = 0;
+ 596              		.loc 1 54 9 is_stmt 1 view .LVU136
+ARM GAS  /tmp/ccxGzXRk.s 			page 16
+
+
+  54:Src/gps.c     ****         rx_index = 0;
+ 597              		.loc 1 54 13 is_stmt 0 view .LVU137
+ 598 0044 0A48     		ldr	r0, .L42+8
+ 599              	.LVL39:
+  54:Src/gps.c     ****         rx_index = 0;
+ 600              		.loc 1 54 13 view .LVU138
+ 601 0046 FFF7FEFF 		bl	GPS_validate
+ 602              	.LVL40:
+  54:Src/gps.c     ****         rx_index = 0;
+ 603              		.loc 1 54 12 discriminator 1 view .LVU139
+ 604 004a 40B9     		cbnz	r0, .L41
+ 605              	.L39:
+  55:Src/gps.c     ****         memset(rx_buffer, 0, sizeof(rx_buffer));
+ 606              		.loc 1 55 9 is_stmt 1 view .LVU140
+  55:Src/gps.c     ****         memset(rx_buffer, 0, sizeof(rx_buffer));
+ 607              		.loc 1 55 18 is_stmt 0 view .LVU141
+ 608 004c 0021     		movs	r1, #0
+ 609 004e 074B     		ldr	r3, .L42+4
+ 610 0050 1970     		strb	r1, [r3]
+  56:Src/gps.c     ****     }
+ 611              		.loc 1 56 9 is_stmt 1 view .LVU142
+ 612 0052 4FF48072 		mov	r2, #256
+ 613 0056 0648     		ldr	r0, .L42+8
+ 614 0058 FFF7FEFF 		bl	memset
+ 615              	.LVL41:
+ 616 005c DCE7     		b	.L38
+ 617              	.L41:
+  54:Src/gps.c     ****         rx_index = 0;
+ 618              		.loc 1 54 46 discriminator 2 view .LVU143
+ 619 005e 0448     		ldr	r0, .L42+8
+ 620 0060 FFF7FEFF 		bl	GPS_parse
+ 621              	.LVL42:
+ 622 0064 F2E7     		b	.L39
+ 623              	.L43:
+ 624 0066 00BF     		.align	2
+ 625              	.L42:
+ 626 0068 00000000 		.word	rx_data
+ 627 006c 00000000 		.word	rx_index
+ 628 0070 00000000 		.word	rx_buffer
+ 629 0074 00000000 		.word	GPS
+ 630 0078 00000000 		.word	gps_uart
+ 631              		.cfi_endproc
+ 632              	.LFE138:
+ 634              		.section	.text.GPS_Process,"ax",%progbits
+ 635              		.align	1
+ 636              		.global	GPS_Process
+ 637              		.syntax unified
+ 638              		.thumb
+ 639              		.thumb_func
+ 641              	GPS_Process:
+ 642              	.LVL43:
+ 643              	.LFB142:
+ 150:Src/gps.c     **** 
+ 151:Src/gps.c     **** void GPS_Process(YRT_Gps_t *gps) {
+ 644              		.loc 1 151 34 view -0
+ 645              		.cfi_startproc
+ 646              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /tmp/ccxGzXRk.s 			page 17
+
+
+ 647              		@ frame_needed = 0, uses_anonymous_args = 0
+ 648              		@ link register save eliminated.
+ 152:Src/gps.c     ****     // GPS_CallBack();
+ 153:Src/gps.c     ****     gps->utc_time = GPS.utc_time;
+ 649              		.loc 1 153 5 view .LVU145
+ 650              		.loc 1 153 24 is_stmt 0 view .LVU146
+ 651 0000 054B     		ldr	r3, .L45
+ 652 0002 5A69     		ldr	r2, [r3, #20]	@ float
+ 653              		.loc 1 153 19 view .LVU147
+ 654 0004 0261     		str	r2, [r0, #16]	@ float
+ 154:Src/gps.c     ****     gps->latitude = GPS.dec_latitude;
+ 655              		.loc 1 154 5 is_stmt 1 view .LVU148
+ 656              		.loc 1 154 24 is_stmt 0 view .LVU149
+ 657 0006 5A68     		ldr	r2, [r3, #4]	@ float
+ 658              		.loc 1 154 19 view .LVU150
+ 659 0008 0260     		str	r2, [r0]	@ float
+ 155:Src/gps.c     ****     gps->longtitude = GPS.dec_longitude;
+ 660              		.loc 1 155 5 is_stmt 1 view .LVU151
+ 661              		.loc 1 155 26 is_stmt 0 view .LVU152
+ 662 000a 1A68     		ldr	r2, [r3]	@ float
+ 663              		.loc 1 155 21 view .LVU153
+ 664 000c 4260     		str	r2, [r0, #4]	@ float
+ 156:Src/gps.c     ****     gps->altitude = GPS.msl_altitude;
+ 665              		.loc 1 156 5 is_stmt 1 view .LVU154
+ 666              		.loc 1 156 24 is_stmt 0 view .LVU155
+ 667 000e 9A6A     		ldr	r2, [r3, #40]	@ float
+ 668              		.loc 1 156 19 view .LVU156
+ 669 0010 8260     		str	r2, [r0, #8]	@ float
+ 157:Src/gps.c     ****     gps->sat = GPS.satelites;
+ 670              		.loc 1 157 5 is_stmt 1 view .LVU157
+ 671              		.loc 1 157 19 is_stmt 0 view .LVU158
+ 672 0012 1B6A     		ldr	r3, [r3, #32]
+ 673              		.loc 1 157 14 view .LVU159
+ 674 0014 C360     		str	r3, [r0, #12]
+ 158:Src/gps.c     **** }
+ 675              		.loc 1 158 1 view .LVU160
+ 676 0016 7047     		bx	lr
+ 677              	.L46:
+ 678              		.align	2
+ 679              	.L45:
+ 680 0018 00000000 		.word	GPS
+ 681              		.cfi_endproc
+ 682              	.LFE142:
+ 684              		.global	GPS
+ 685              		.section	.bss.GPS,"aw",%nobits
+ 686              		.align	2
+ 689              	GPS:
+ 690 0000 00000000 		.space	88
+ 690      00000000 
+ 690      00000000 
+ 690      00000000 
+ 690      00000000 
+ 691              		.global	rx_index
+ 692              		.section	.bss.rx_index,"aw",%nobits
+ 695              	rx_index:
+ 696 0000 00       		.space	1
+ 697              		.global	rx_buffer
+ARM GAS  /tmp/ccxGzXRk.s 			page 18
+
+
+ 698              		.section	.bss.rx_buffer,"aw",%nobits
+ 699              		.align	2
+ 702              	rx_buffer:
+ 703 0000 00000000 		.space	256
+ 703      00000000 
+ 703      00000000 
+ 703      00000000 
+ 703      00000000 
+ 704              		.global	rx_data
+ 705              		.section	.bss.rx_data,"aw",%nobits
+ 708              	rx_data:
+ 709 0000 00       		.space	1
+ 710              		.global	gps_uart
+ 711              		.section	.bss.gps_uart,"aw",%nobits
+ 712              		.align	2
+ 715              	gps_uart:
+ 716 0000 00000000 		.space	4
+ 717              		.text
+ 718              	.Letext0:
+ 719              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 720              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 721              		.file 4 "Inc/yrt_def.h"
+ 722              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 723              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 724              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 725              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+ 726              		.file 9 "Inc/gps.h"
+ 727              		.file 10 "/usr/arm-none-eabi/include/stdio.h"
+ 728              		.file 11 "/usr/arm-none-eabi/include/string.h"
+ 729              		.file 12 "<built-in>"
+ARM GAS  /tmp/ccxGzXRk.s 			page 19
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 gps.c
+     /tmp/ccxGzXRk.s:21     .text.GPS_Init:00000000 $t
+     /tmp/ccxGzXRk.s:27     .text.GPS_Init:00000000 GPS_Init
+     /tmp/ccxGzXRk.s:54     .text.GPS_Init:00000010 $d
+     /tmp/ccxGzXRk.s:715    .bss.gps_uart:00000000 gps_uart
+     /tmp/ccxGzXRk.s:708    .bss.rx_data:00000000 rx_data
+     /tmp/ccxGzXRk.s:60     .rodata.GPS_validate.str1.4:00000000 $d
+     /tmp/ccxGzXRk.s:64     .text.GPS_validate:00000000 $t
+     /tmp/ccxGzXRk.s:70     .text.GPS_validate:00000000 GPS_validate
+     /tmp/ccxGzXRk.s:215    .text.GPS_validate:00000074 $d
+     /tmp/ccxGzXRk.s:220    .text.GPS_nmea_to_dec:00000000 $t
+     /tmp/ccxGzXRk.s:226    .text.GPS_nmea_to_dec:00000000 GPS_nmea_to_dec
+     /tmp/ccxGzXRk.s:283    .text.GPS_nmea_to_dec:00000040 $d
+     /tmp/ccxGzXRk.s:289    .rodata.GPS_parse.str1.4:00000000 $d
+     /tmp/ccxGzXRk.s:314    .text.GPS_parse:00000000 $t
+     /tmp/ccxGzXRk.s:320    .text.GPS_parse:00000000 GPS_parse
+     /tmp/ccxGzXRk.s:503    .text.GPS_parse:00000120 $d
+     /tmp/ccxGzXRk.s:689    .bss.GPS:00000000 GPS
+     /tmp/ccxGzXRk.s:519    .text.GPS_CallBack:00000000 $t
+     /tmp/ccxGzXRk.s:525    .text.GPS_CallBack:00000000 GPS_CallBack
+     /tmp/ccxGzXRk.s:626    .text.GPS_CallBack:00000068 $d
+     /tmp/ccxGzXRk.s:695    .bss.rx_index:00000000 rx_index
+     /tmp/ccxGzXRk.s:702    .bss.rx_buffer:00000000 rx_buffer
+     /tmp/ccxGzXRk.s:635    .text.GPS_Process:00000000 $t
+     /tmp/ccxGzXRk.s:641    .text.GPS_Process:00000000 GPS_Process
+     /tmp/ccxGzXRk.s:680    .text.GPS_Process:00000018 $d
+     /tmp/ccxGzXRk.s:686    .bss.GPS:00000000 $d
+     /tmp/ccxGzXRk.s:696    .bss.rx_index:00000000 $d
+     /tmp/ccxGzXRk.s:699    .bss.rx_buffer:00000000 $d
+     /tmp/ccxGzXRk.s:709    .bss.rx_data:00000000 $d
+     /tmp/ccxGzXRk.s:712    .bss.gps_uart:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_UART_Receive_IT
+sprintf
+strncmp
+sscanf
+memset

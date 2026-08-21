@@ -174,8 +174,7 @@ void StartTelemetryTask(void const * argument)
       rfm98_dev.spreading_factor = sysConfig.lora_spreading_factor;
       rfm98_dev.bandwidth = sysConfig.lora_bandwidth;
       rfm98_dev.power = sysConfig.lora_power;
-      rfm98_dev.mode = YRT_TM_MODE_RX; //dinleme modu
-  alıyoruz
+      rfm98_dev.mode = YRT_TM_MODE_RX; //dinleme modu alıyoruz
       
       // modülü başlat
       YRT_RFM98_Init(&rfm98_dev);

@@ -1,0 +1,2677 @@
+ARM GAS  /tmp/ccYSK4Hu.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"usbd_conf.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Src/usbd_conf.c"
+  20              		.section	.text.HAL_PCD_MspInit,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_PCD_MspInit
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_PCD_MspInit:
+  28              	.LVL0:
+  29              	.LFB138:
+   1:Src/usbd_conf.c **** /* USER CODE BEGIN Header */
+   2:Src/usbd_conf.c **** /**
+   3:Src/usbd_conf.c ****   ******************************************************************************
+   4:Src/usbd_conf.c ****   * @file           : usbd_conf.c
+   5:Src/usbd_conf.c ****   * @version        : v1.0_Cube
+   6:Src/usbd_conf.c ****   * @brief          : This file implements the board support package for the USB device library
+   7:Src/usbd_conf.c ****   ******************************************************************************
+   8:Src/usbd_conf.c ****   * @attention
+   9:Src/usbd_conf.c ****   *
+  10:Src/usbd_conf.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Src/usbd_conf.c ****   * All rights reserved.
+  12:Src/usbd_conf.c ****   *
+  13:Src/usbd_conf.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Src/usbd_conf.c ****   * in the root directory of this software component.
+  15:Src/usbd_conf.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Src/usbd_conf.c ****   *
+  17:Src/usbd_conf.c ****   ******************************************************************************
+  18:Src/usbd_conf.c ****   */
+  19:Src/usbd_conf.c **** /* USER CODE END Header */
+  20:Src/usbd_conf.c **** 
+  21:Src/usbd_conf.c **** /* Includes ------------------------------------------------------------------*/
+  22:Src/usbd_conf.c **** #include "stm32f4xx.h"
+  23:Src/usbd_conf.c **** #include "stm32f4xx_hal.h"
+  24:Src/usbd_conf.c **** #include "usbd_def.h"
+  25:Src/usbd_conf.c **** #include "usbd_core.h"
+  26:Src/usbd_conf.c **** 
+  27:Src/usbd_conf.c **** #include "usbd_cdc.h"
+  28:Src/usbd_conf.c **** 
+  29:Src/usbd_conf.c **** /* USER CODE BEGIN Includes */
+ARM GAS  /tmp/ccYSK4Hu.s 			page 2
+
+
+  30:Src/usbd_conf.c **** 
+  31:Src/usbd_conf.c **** /* USER CODE END Includes */
+  32:Src/usbd_conf.c **** 
+  33:Src/usbd_conf.c **** /* Private typedef -----------------------------------------------------------*/
+  34:Src/usbd_conf.c **** /* Private define ------------------------------------------------------------*/
+  35:Src/usbd_conf.c **** /* Private macro -------------------------------------------------------------*/
+  36:Src/usbd_conf.c **** 
+  37:Src/usbd_conf.c **** /* USER CODE BEGIN PV */
+  38:Src/usbd_conf.c **** /* Private variables ---------------------------------------------------------*/
+  39:Src/usbd_conf.c **** 
+  40:Src/usbd_conf.c **** /* USER CODE END PV */
+  41:Src/usbd_conf.c **** 
+  42:Src/usbd_conf.c **** PCD_HandleTypeDef hpcd_USB_OTG_FS;
+  43:Src/usbd_conf.c **** void Error_Handler(void);
+  44:Src/usbd_conf.c **** 
+  45:Src/usbd_conf.c **** /* External functions --------------------------------------------------------*/
+  46:Src/usbd_conf.c **** void SystemClock_Config(void);
+  47:Src/usbd_conf.c **** 
+  48:Src/usbd_conf.c **** /* USER CODE BEGIN 0 */
+  49:Src/usbd_conf.c **** 
+  50:Src/usbd_conf.c **** /* USER CODE END 0 */
+  51:Src/usbd_conf.c **** 
+  52:Src/usbd_conf.c **** /* USER CODE BEGIN PFP */
+  53:Src/usbd_conf.c **** /* Private function prototypes -----------------------------------------------*/
+  54:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_Get_USB_Status(HAL_StatusTypeDef hal_status);
+  55:Src/usbd_conf.c **** 
+  56:Src/usbd_conf.c **** /* USER CODE END PFP */
+  57:Src/usbd_conf.c **** 
+  58:Src/usbd_conf.c **** /* Private functions ---------------------------------------------------------*/
+  59:Src/usbd_conf.c **** 
+  60:Src/usbd_conf.c **** /* USER CODE BEGIN 1 */
+  61:Src/usbd_conf.c **** 
+  62:Src/usbd_conf.c **** /* USER CODE END 1 */
+  63:Src/usbd_conf.c **** 
+  64:Src/usbd_conf.c **** /*******************************************************************************
+  65:Src/usbd_conf.c ****                        LL Driver Callbacks (PCD -> USB Device Library)
+  66:Src/usbd_conf.c **** *******************************************************************************/
+  67:Src/usbd_conf.c **** /* MSP Init */
+  68:Src/usbd_conf.c **** 
+  69:Src/usbd_conf.c **** void HAL_PCD_MspInit(PCD_HandleTypeDef* pcdHandle)
+  70:Src/usbd_conf.c **** {
+  30              		.loc 1 70 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 120
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 70 1 is_stmt 0 view .LVU1
+  35 0000 30B5     		push	{r4, r5, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 12
+  38              		.cfi_offset 4, -12
+  39              		.cfi_offset 5, -8
+  40              		.cfi_offset 14, -4
+  41 0002 9FB0     		sub	sp, sp, #124
+  42              	.LCFI1:
+  43              		.cfi_def_cfa_offset 136
+  44 0004 0446     		mov	r4, r0
+  71:Src/usbd_conf.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ARM GAS  /tmp/ccYSK4Hu.s 			page 3
+
+
+  45              		.loc 1 71 3 is_stmt 1 view .LVU2
+  46              		.loc 1 71 20 is_stmt 0 view .LVU3
+  47 0006 0021     		movs	r1, #0
+  48 0008 1991     		str	r1, [sp, #100]
+  49 000a 1A91     		str	r1, [sp, #104]
+  50 000c 1B91     		str	r1, [sp, #108]
+  51 000e 1C91     		str	r1, [sp, #112]
+  52 0010 1D91     		str	r1, [sp, #116]
+  72:Src/usbd_conf.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+  53              		.loc 1 72 3 is_stmt 1 view .LVU4
+  54              		.loc 1 72 28 is_stmt 0 view .LVU5
+  55 0012 5C22     		movs	r2, #92
+  56 0014 02A8     		add	r0, sp, #8
+  57              	.LVL1:
+  58              		.loc 1 72 28 view .LVU6
+  59 0016 FFF7FEFF 		bl	memset
+  60              	.LVL2:
+  73:Src/usbd_conf.c ****   if(pcdHandle->Instance==USB_OTG_FS)
+  61              		.loc 1 73 3 is_stmt 1 view .LVU7
+  62              		.loc 1 73 15 is_stmt 0 view .LVU8
+  63 001a 2368     		ldr	r3, [r4]
+  64              		.loc 1 73 5 view .LVU9
+  65 001c B3F1A04F 		cmp	r3, #1342177280
+  66 0020 01D0     		beq	.L5
+  67              	.LVL3:
+  68              	.L1:
+  74:Src/usbd_conf.c ****   {
+  75:Src/usbd_conf.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 0 */
+  76:Src/usbd_conf.c **** 
+  77:Src/usbd_conf.c ****   /* USER CODE END USB_OTG_FS_MspInit 0 */
+  78:Src/usbd_conf.c **** 
+  79:Src/usbd_conf.c ****   /** Initializes the peripherals clock
+  80:Src/usbd_conf.c ****   */
+  81:Src/usbd_conf.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_CLK48;
+  82:Src/usbd_conf.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+  83:Src/usbd_conf.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+  84:Src/usbd_conf.c ****     {
+  85:Src/usbd_conf.c ****       Error_Handler();
+  86:Src/usbd_conf.c ****     }
+  87:Src/usbd_conf.c **** 
+  88:Src/usbd_conf.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
+  89:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+  90:Src/usbd_conf.c ****     PA11     ------> USB_OTG_FS_DM
+  91:Src/usbd_conf.c ****     PA12     ------> USB_OTG_FS_DP
+  92:Src/usbd_conf.c ****     */
+  93:Src/usbd_conf.c ****     GPIO_InitStruct.Pin = GPIO_PIN_11|GPIO_PIN_12;
+  94:Src/usbd_conf.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  95:Src/usbd_conf.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+  96:Src/usbd_conf.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  97:Src/usbd_conf.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+  98:Src/usbd_conf.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  99:Src/usbd_conf.c **** 
+ 100:Src/usbd_conf.c ****     /* Peripheral clock enable */
+ 101:Src/usbd_conf.c ****     __HAL_RCC_USB_OTG_FS_CLK_ENABLE();
+ 102:Src/usbd_conf.c **** 
+ 103:Src/usbd_conf.c ****     /* Peripheral interrupt init */
+ 104:Src/usbd_conf.c ****     HAL_NVIC_SetPriority(OTG_FS_IRQn, 5, 0);
+ARM GAS  /tmp/ccYSK4Hu.s 			page 4
+
+
+ 105:Src/usbd_conf.c ****     HAL_NVIC_EnableIRQ(OTG_FS_IRQn);
+ 106:Src/usbd_conf.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 107:Src/usbd_conf.c **** 
+ 108:Src/usbd_conf.c ****   /* USER CODE END USB_OTG_FS_MspInit 1 */
+ 109:Src/usbd_conf.c ****   }
+ 110:Src/usbd_conf.c **** }
+  69              		.loc 1 110 1 view .LVU10
+  70 0022 1FB0     		add	sp, sp, #124
+  71              	.LCFI2:
+  72              		.cfi_remember_state
+  73              		.cfi_def_cfa_offset 12
+  74              		@ sp needed
+  75 0024 30BD     		pop	{r4, r5, pc}
+  76              	.LVL4:
+  77              	.L5:
+  78              	.LCFI3:
+  79              		.cfi_restore_state
+  81:Src/usbd_conf.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+  80              		.loc 1 81 5 is_stmt 1 view .LVU11
+  81:Src/usbd_conf.c ****     PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
+  81              		.loc 1 81 46 is_stmt 0 view .LVU12
+  82 0026 4FF48073 		mov	r3, #256
+  83 002a 0293     		str	r3, [sp, #8]
+  82:Src/usbd_conf.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+  84              		.loc 1 82 5 is_stmt 1 view .LVU13
+  83:Src/usbd_conf.c ****     {
+  85              		.loc 1 83 5 view .LVU14
+  83:Src/usbd_conf.c ****     {
+  86              		.loc 1 83 9 is_stmt 0 view .LVU15
+  87 002c 02A8     		add	r0, sp, #8
+  88 002e FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+  89              	.LVL5:
+  83:Src/usbd_conf.c ****     {
+  90              		.loc 1 83 8 discriminator 1 view .LVU16
+  91 0032 0028     		cmp	r0, #0
+  92 0034 31D1     		bne	.L6
+  93              	.L3:
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+  94              		.loc 1 88 5 is_stmt 1 view .LVU17
+  95              	.LBB2:
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+  96              		.loc 1 88 5 view .LVU18
+  97 0036 0022     		movs	r2, #0
+  98 0038 0092     		str	r2, [sp]
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+  99              		.loc 1 88 5 view .LVU19
+ 100 003a 194C     		ldr	r4, .L7
+ 101              	.LVL6:
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+ 102              		.loc 1 88 5 is_stmt 0 view .LVU20
+ 103 003c 236B     		ldr	r3, [r4, #48]
+ 104 003e 43F00103 		orr	r3, r3, #1
+ 105 0042 2363     		str	r3, [r4, #48]
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+ 106              		.loc 1 88 5 is_stmt 1 view .LVU21
+ 107 0044 236B     		ldr	r3, [r4, #48]
+ 108 0046 03F00103 		and	r3, r3, #1
+ARM GAS  /tmp/ccYSK4Hu.s 			page 5
+
+
+ 109 004a 0093     		str	r3, [sp]
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+ 110              		.loc 1 88 5 view .LVU22
+ 111 004c 009B     		ldr	r3, [sp]
+ 112              	.LBE2:
+  88:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+ 113              		.loc 1 88 5 view .LVU23
+  93:Src/usbd_conf.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 114              		.loc 1 93 5 view .LVU24
+  93:Src/usbd_conf.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 115              		.loc 1 93 25 is_stmt 0 view .LVU25
+ 116 004e 4FF4C053 		mov	r3, #6144
+ 117 0052 1993     		str	r3, [sp, #100]
+  94:Src/usbd_conf.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 118              		.loc 1 94 5 is_stmt 1 view .LVU26
+  94:Src/usbd_conf.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 119              		.loc 1 94 26 is_stmt 0 view .LVU27
+ 120 0054 0223     		movs	r3, #2
+ 121 0056 1A93     		str	r3, [sp, #104]
+  95:Src/usbd_conf.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 122              		.loc 1 95 5 is_stmt 1 view .LVU28
+  95:Src/usbd_conf.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 123              		.loc 1 95 26 is_stmt 0 view .LVU29
+ 124 0058 1546     		mov	r5, r2
+ 125 005a 1B92     		str	r2, [sp, #108]
+  96:Src/usbd_conf.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+ 126              		.loc 1 96 5 is_stmt 1 view .LVU30
+  96:Src/usbd_conf.c ****     GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+ 127              		.loc 1 96 27 is_stmt 0 view .LVU31
+ 128 005c 0323     		movs	r3, #3
+ 129 005e 1C93     		str	r3, [sp, #112]
+  97:Src/usbd_conf.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 130              		.loc 1 97 5 is_stmt 1 view .LVU32
+  97:Src/usbd_conf.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 131              		.loc 1 97 31 is_stmt 0 view .LVU33
+ 132 0060 0A23     		movs	r3, #10
+ 133 0062 1D93     		str	r3, [sp, #116]
+  98:Src/usbd_conf.c **** 
+ 134              		.loc 1 98 5 is_stmt 1 view .LVU34
+ 135 0064 19A9     		add	r1, sp, #100
+ 136 0066 0F48     		ldr	r0, .L7+4
+ 137 0068 FFF7FEFF 		bl	HAL_GPIO_Init
+ 138              	.LVL7:
+ 101:Src/usbd_conf.c **** 
+ 139              		.loc 1 101 5 view .LVU35
+ 101:Src/usbd_conf.c **** 
+ 140              		.loc 1 101 5 view .LVU36
+ 141 006c 636B     		ldr	r3, [r4, #52]
+ 142 006e 43F08003 		orr	r3, r3, #128
+ 143 0072 6363     		str	r3, [r4, #52]
+ 101:Src/usbd_conf.c **** 
+ 144              		.loc 1 101 5 view .LVU37
+ 145              	.LBB3:
+ 101:Src/usbd_conf.c **** 
+ 146              		.loc 1 101 5 view .LVU38
+ 147 0074 0195     		str	r5, [sp, #4]
+ 101:Src/usbd_conf.c **** 
+ARM GAS  /tmp/ccYSK4Hu.s 			page 6
+
+
+ 148              		.loc 1 101 5 view .LVU39
+ 149 0076 636C     		ldr	r3, [r4, #68]
+ 150 0078 43F48043 		orr	r3, r3, #16384
+ 151 007c 6364     		str	r3, [r4, #68]
+ 101:Src/usbd_conf.c **** 
+ 152              		.loc 1 101 5 view .LVU40
+ 153 007e 636C     		ldr	r3, [r4, #68]
+ 154 0080 03F48043 		and	r3, r3, #16384
+ 155 0084 0193     		str	r3, [sp, #4]
+ 101:Src/usbd_conf.c **** 
+ 156              		.loc 1 101 5 view .LVU41
+ 157 0086 019B     		ldr	r3, [sp, #4]
+ 158              	.LBE3:
+ 101:Src/usbd_conf.c **** 
+ 159              		.loc 1 101 5 view .LVU42
+ 101:Src/usbd_conf.c **** 
+ 160              		.loc 1 101 5 view .LVU43
+ 104:Src/usbd_conf.c ****     HAL_NVIC_EnableIRQ(OTG_FS_IRQn);
+ 161              		.loc 1 104 5 view .LVU44
+ 162 0088 2A46     		mov	r2, r5
+ 163 008a 0521     		movs	r1, #5
+ 164 008c 4320     		movs	r0, #67
+ 165 008e FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 166              	.LVL8:
+ 105:Src/usbd_conf.c ****   /* USER CODE BEGIN USB_OTG_FS_MspInit 1 */
+ 167              		.loc 1 105 5 view .LVU45
+ 168 0092 4320     		movs	r0, #67
+ 169 0094 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 170              	.LVL9:
+ 171              		.loc 1 110 1 is_stmt 0 view .LVU46
+ 172 0098 C3E7     		b	.L1
+ 173              	.LVL10:
+ 174              	.L6:
+  85:Src/usbd_conf.c ****     }
+ 175              		.loc 1 85 7 is_stmt 1 view .LVU47
+ 176 009a FFF7FEFF 		bl	Error_Handler
+ 177              	.LVL11:
+ 178 009e CAE7     		b	.L3
+ 179              	.L8:
+ 180              		.align	2
+ 181              	.L7:
+ 182 00a0 00380240 		.word	1073887232
+ 183 00a4 00000240 		.word	1073872896
+ 184              		.cfi_endproc
+ 185              	.LFE138:
+ 187              		.section	.text.HAL_PCD_MspDeInit,"ax",%progbits
+ 188              		.align	1
+ 189              		.global	HAL_PCD_MspDeInit
+ 190              		.syntax unified
+ 191              		.thumb
+ 192              		.thumb_func
+ 194              	HAL_PCD_MspDeInit:
+ 195              	.LVL12:
+ 196              	.LFB139:
+ 111:Src/usbd_conf.c **** 
+ 112:Src/usbd_conf.c **** void HAL_PCD_MspDeInit(PCD_HandleTypeDef* pcdHandle)
+ 113:Src/usbd_conf.c **** {
+ARM GAS  /tmp/ccYSK4Hu.s 			page 7
+
+
+ 197              		.loc 1 113 1 view -0
+ 198              		.cfi_startproc
+ 199              		@ args = 0, pretend = 0, frame = 0
+ 200              		@ frame_needed = 0, uses_anonymous_args = 0
+ 201              		.loc 1 113 1 is_stmt 0 view .LVU49
+ 202 0000 08B5     		push	{r3, lr}
+ 203              	.LCFI4:
+ 204              		.cfi_def_cfa_offset 8
+ 205              		.cfi_offset 3, -8
+ 206              		.cfi_offset 14, -4
+ 114:Src/usbd_conf.c ****   if(pcdHandle->Instance==USB_OTG_FS)
+ 207              		.loc 1 114 3 is_stmt 1 view .LVU50
+ 208              		.loc 1 114 15 is_stmt 0 view .LVU51
+ 209 0002 0368     		ldr	r3, [r0]
+ 210              		.loc 1 114 5 view .LVU52
+ 211 0004 B3F1A04F 		cmp	r3, #1342177280
+ 212 0008 00D0     		beq	.L12
+ 213              	.LVL13:
+ 214              	.L9:
+ 115:Src/usbd_conf.c ****   {
+ 116:Src/usbd_conf.c ****   /* USER CODE BEGIN USB_OTG_FS_MspDeInit 0 */
+ 117:Src/usbd_conf.c **** 
+ 118:Src/usbd_conf.c ****   /* USER CODE END USB_OTG_FS_MspDeInit 0 */
+ 119:Src/usbd_conf.c ****     /* Peripheral clock disable */
+ 120:Src/usbd_conf.c ****     __HAL_RCC_USB_OTG_FS_CLK_DISABLE();
+ 121:Src/usbd_conf.c **** 
+ 122:Src/usbd_conf.c ****     /**USB_OTG_FS GPIO Configuration
+ 123:Src/usbd_conf.c ****     PA11     ------> USB_OTG_FS_DM
+ 124:Src/usbd_conf.c ****     PA12     ------> USB_OTG_FS_DP
+ 125:Src/usbd_conf.c ****     */
+ 126:Src/usbd_conf.c ****     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_11|GPIO_PIN_12);
+ 127:Src/usbd_conf.c **** 
+ 128:Src/usbd_conf.c ****     /* Peripheral interrupt Deinit*/
+ 129:Src/usbd_conf.c ****     HAL_NVIC_DisableIRQ(OTG_FS_IRQn);
+ 130:Src/usbd_conf.c **** 
+ 131:Src/usbd_conf.c ****   /* USER CODE BEGIN USB_OTG_FS_MspDeInit 1 */
+ 132:Src/usbd_conf.c **** 
+ 133:Src/usbd_conf.c ****   /* USER CODE END USB_OTG_FS_MspDeInit 1 */
+ 134:Src/usbd_conf.c ****   }
+ 135:Src/usbd_conf.c **** }
+ 215              		.loc 1 135 1 view .LVU53
+ 216 000a 08BD     		pop	{r3, pc}
+ 217              	.LVL14:
+ 218              	.L12:
+ 120:Src/usbd_conf.c **** 
+ 219              		.loc 1 120 5 is_stmt 1 view .LVU54
+ 220 000c 064A     		ldr	r2, .L13
+ 221 000e 536B     		ldr	r3, [r2, #52]
+ 222 0010 23F08003 		bic	r3, r3, #128
+ 223 0014 5363     		str	r3, [r2, #52]
+ 126:Src/usbd_conf.c **** 
+ 224              		.loc 1 126 5 view .LVU55
+ 225 0016 4FF4C051 		mov	r1, #6144
+ 226 001a 0448     		ldr	r0, .L13+4
+ 227              	.LVL15:
+ 126:Src/usbd_conf.c **** 
+ 228              		.loc 1 126 5 is_stmt 0 view .LVU56
+ARM GAS  /tmp/ccYSK4Hu.s 			page 8
+
+
+ 229 001c FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 230              	.LVL16:
+ 129:Src/usbd_conf.c **** 
+ 231              		.loc 1 129 5 is_stmt 1 view .LVU57
+ 232 0020 4320     		movs	r0, #67
+ 233 0022 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 234              	.LVL17:
+ 235              		.loc 1 135 1 is_stmt 0 view .LVU58
+ 236 0026 F0E7     		b	.L9
+ 237              	.L14:
+ 238              		.align	2
+ 239              	.L13:
+ 240 0028 00380240 		.word	1073887232
+ 241 002c 00000240 		.word	1073872896
+ 242              		.cfi_endproc
+ 243              	.LFE139:
+ 245              		.section	.text.HAL_PCD_SetupStageCallback,"ax",%progbits
+ 246              		.align	1
+ 247              		.global	HAL_PCD_SetupStageCallback
+ 248              		.syntax unified
+ 249              		.thumb
+ 250              		.thumb_func
+ 252              	HAL_PCD_SetupStageCallback:
+ 253              	.LVL18:
+ 254              	.LFB140:
+ 136:Src/usbd_conf.c **** 
+ 137:Src/usbd_conf.c **** /**
+ 138:Src/usbd_conf.c ****   * @brief  Setup stage callback
+ 139:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 140:Src/usbd_conf.c ****   * @retval None
+ 141:Src/usbd_conf.c ****   */
+ 142:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 143:Src/usbd_conf.c **** static void PCD_SetupStageCallback(PCD_HandleTypeDef *hpcd)
+ 144:Src/usbd_conf.c **** #else
+ 145:Src/usbd_conf.c **** void HAL_PCD_SetupStageCallback(PCD_HandleTypeDef *hpcd)
+ 146:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 147:Src/usbd_conf.c **** {
+ 255              		.loc 1 147 1 is_stmt 1 view -0
+ 256              		.cfi_startproc
+ 257              		@ args = 0, pretend = 0, frame = 0
+ 258              		@ frame_needed = 0, uses_anonymous_args = 0
+ 259              		.loc 1 147 1 is_stmt 0 view .LVU60
+ 260 0000 08B5     		push	{r3, lr}
+ 261              	.LCFI5:
+ 262              		.cfi_def_cfa_offset 8
+ 263              		.cfi_offset 3, -8
+ 264              		.cfi_offset 14, -4
+ 148:Src/usbd_conf.c ****   USBD_LL_SetupStage((USBD_HandleTypeDef*)hpcd->pData, (uint8_t *)hpcd->Setup);
+ 265              		.loc 1 148 3 is_stmt 1 view .LVU61
+ 266 0002 00F29C41 		addw	r1, r0, #1180
+ 267 0006 D0F8E004 		ldr	r0, [r0, #1248]
+ 268              	.LVL19:
+ 269              		.loc 1 148 3 is_stmt 0 view .LVU62
+ 270 000a FFF7FEFF 		bl	USBD_LL_SetupStage
+ 271              	.LVL20:
+ 149:Src/usbd_conf.c **** }
+ 272              		.loc 1 149 1 view .LVU63
+ARM GAS  /tmp/ccYSK4Hu.s 			page 9
+
+
+ 273 000e 08BD     		pop	{r3, pc}
+ 274              		.cfi_endproc
+ 275              	.LFE140:
+ 277              		.section	.text.HAL_PCD_DataOutStageCallback,"ax",%progbits
+ 278              		.align	1
+ 279              		.global	HAL_PCD_DataOutStageCallback
+ 280              		.syntax unified
+ 281              		.thumb
+ 282              		.thumb_func
+ 284              	HAL_PCD_DataOutStageCallback:
+ 285              	.LVL21:
+ 286              	.LFB141:
+ 150:Src/usbd_conf.c **** 
+ 151:Src/usbd_conf.c **** /**
+ 152:Src/usbd_conf.c ****   * @brief  Data Out stage callback.
+ 153:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 154:Src/usbd_conf.c ****   * @param  epnum: Endpoint number
+ 155:Src/usbd_conf.c ****   * @retval None
+ 156:Src/usbd_conf.c ****   */
+ 157:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 158:Src/usbd_conf.c **** static void PCD_DataOutStageCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 159:Src/usbd_conf.c **** #else
+ 160:Src/usbd_conf.c **** void HAL_PCD_DataOutStageCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 161:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 162:Src/usbd_conf.c **** {
+ 287              		.loc 1 162 1 is_stmt 1 view -0
+ 288              		.cfi_startproc
+ 289              		@ args = 0, pretend = 0, frame = 0
+ 290              		@ frame_needed = 0, uses_anonymous_args = 0
+ 291              		.loc 1 162 1 is_stmt 0 view .LVU65
+ 292 0000 08B5     		push	{r3, lr}
+ 293              	.LCFI6:
+ 294              		.cfi_def_cfa_offset 8
+ 295              		.cfi_offset 3, -8
+ 296              		.cfi_offset 14, -4
+ 163:Src/usbd_conf.c ****   USBD_LL_DataOutStage((USBD_HandleTypeDef*)hpcd->pData, epnum, hpcd->OUT_ep[epnum].xfer_buff);
+ 297              		.loc 1 163 3 is_stmt 1 view .LVU66
+ 298 0002 01EBC103 		add	r3, r1, r1, lsl #3
+ 299 0006 00EB8303 		add	r3, r0, r3, lsl #2
+ 300 000a D3F86022 		ldr	r2, [r3, #608]
+ 301 000e D0F8E004 		ldr	r0, [r0, #1248]
+ 302              	.LVL22:
+ 303              		.loc 1 163 3 is_stmt 0 view .LVU67
+ 304 0012 FFF7FEFF 		bl	USBD_LL_DataOutStage
+ 305              	.LVL23:
+ 164:Src/usbd_conf.c **** }
+ 306              		.loc 1 164 1 view .LVU68
+ 307 0016 08BD     		pop	{r3, pc}
+ 308              		.cfi_endproc
+ 309              	.LFE141:
+ 311              		.section	.text.HAL_PCD_DataInStageCallback,"ax",%progbits
+ 312              		.align	1
+ 313              		.global	HAL_PCD_DataInStageCallback
+ 314              		.syntax unified
+ 315              		.thumb
+ 316              		.thumb_func
+ 318              	HAL_PCD_DataInStageCallback:
+ARM GAS  /tmp/ccYSK4Hu.s 			page 10
+
+
+ 319              	.LVL24:
+ 320              	.LFB142:
+ 165:Src/usbd_conf.c **** 
+ 166:Src/usbd_conf.c **** /**
+ 167:Src/usbd_conf.c ****   * @brief  Data In stage callback.
+ 168:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 169:Src/usbd_conf.c ****   * @param  epnum: Endpoint number
+ 170:Src/usbd_conf.c ****   * @retval None
+ 171:Src/usbd_conf.c ****   */
+ 172:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 173:Src/usbd_conf.c **** static void PCD_DataInStageCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 174:Src/usbd_conf.c **** #else
+ 175:Src/usbd_conf.c **** void HAL_PCD_DataInStageCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 176:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 177:Src/usbd_conf.c **** {
+ 321              		.loc 1 177 1 is_stmt 1 view -0
+ 322              		.cfi_startproc
+ 323              		@ args = 0, pretend = 0, frame = 0
+ 324              		@ frame_needed = 0, uses_anonymous_args = 0
+ 325              		.loc 1 177 1 is_stmt 0 view .LVU70
+ 326 0000 08B5     		push	{r3, lr}
+ 327              	.LCFI7:
+ 328              		.cfi_def_cfa_offset 8
+ 329              		.cfi_offset 3, -8
+ 330              		.cfi_offset 14, -4
+ 178:Src/usbd_conf.c ****   USBD_LL_DataInStage((USBD_HandleTypeDef*)hpcd->pData, epnum, hpcd->IN_ep[epnum].xfer_buff);
+ 331              		.loc 1 178 3 is_stmt 1 view .LVU71
+ 332 0002 01EBC103 		add	r3, r1, r1, lsl #3
+ 333 0006 00EB8303 		add	r3, r0, r3, lsl #2
+ 334 000a 1A6A     		ldr	r2, [r3, #32]
+ 335 000c D0F8E004 		ldr	r0, [r0, #1248]
+ 336              	.LVL25:
+ 337              		.loc 1 178 3 is_stmt 0 view .LVU72
+ 338 0010 FFF7FEFF 		bl	USBD_LL_DataInStage
+ 339              	.LVL26:
+ 179:Src/usbd_conf.c **** }
+ 340              		.loc 1 179 1 view .LVU73
+ 341 0014 08BD     		pop	{r3, pc}
+ 342              		.cfi_endproc
+ 343              	.LFE142:
+ 345              		.section	.text.HAL_PCD_SOFCallback,"ax",%progbits
+ 346              		.align	1
+ 347              		.global	HAL_PCD_SOFCallback
+ 348              		.syntax unified
+ 349              		.thumb
+ 350              		.thumb_func
+ 352              	HAL_PCD_SOFCallback:
+ 353              	.LVL27:
+ 354              	.LFB143:
+ 180:Src/usbd_conf.c **** 
+ 181:Src/usbd_conf.c **** /**
+ 182:Src/usbd_conf.c ****   * @brief  SOF callback.
+ 183:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 184:Src/usbd_conf.c ****   * @retval None
+ 185:Src/usbd_conf.c ****   */
+ 186:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 187:Src/usbd_conf.c **** static void PCD_SOFCallback(PCD_HandleTypeDef *hpcd)
+ARM GAS  /tmp/ccYSK4Hu.s 			page 11
+
+
+ 188:Src/usbd_conf.c **** #else
+ 189:Src/usbd_conf.c **** void HAL_PCD_SOFCallback(PCD_HandleTypeDef *hpcd)
+ 190:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 191:Src/usbd_conf.c **** {
+ 355              		.loc 1 191 1 is_stmt 1 view -0
+ 356              		.cfi_startproc
+ 357              		@ args = 0, pretend = 0, frame = 0
+ 358              		@ frame_needed = 0, uses_anonymous_args = 0
+ 359              		.loc 1 191 1 is_stmt 0 view .LVU75
+ 360 0000 08B5     		push	{r3, lr}
+ 361              	.LCFI8:
+ 362              		.cfi_def_cfa_offset 8
+ 363              		.cfi_offset 3, -8
+ 364              		.cfi_offset 14, -4
+ 192:Src/usbd_conf.c ****   USBD_LL_SOF((USBD_HandleTypeDef*)hpcd->pData);
+ 365              		.loc 1 192 3 is_stmt 1 view .LVU76
+ 366 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 367              	.LVL28:
+ 368              		.loc 1 192 3 is_stmt 0 view .LVU77
+ 369 0006 FFF7FEFF 		bl	USBD_LL_SOF
+ 370              	.LVL29:
+ 193:Src/usbd_conf.c **** }
+ 371              		.loc 1 193 1 view .LVU78
+ 372 000a 08BD     		pop	{r3, pc}
+ 373              		.cfi_endproc
+ 374              	.LFE143:
+ 376              		.section	.text.HAL_PCD_ResetCallback,"ax",%progbits
+ 377              		.align	1
+ 378              		.global	HAL_PCD_ResetCallback
+ 379              		.syntax unified
+ 380              		.thumb
+ 381              		.thumb_func
+ 383              	HAL_PCD_ResetCallback:
+ 384              	.LVL30:
+ 385              	.LFB144:
+ 194:Src/usbd_conf.c **** 
+ 195:Src/usbd_conf.c **** /**
+ 196:Src/usbd_conf.c ****   * @brief  Reset callback.
+ 197:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 198:Src/usbd_conf.c ****   * @retval None
+ 199:Src/usbd_conf.c ****   */
+ 200:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 201:Src/usbd_conf.c **** static void PCD_ResetCallback(PCD_HandleTypeDef *hpcd)
+ 202:Src/usbd_conf.c **** #else
+ 203:Src/usbd_conf.c **** void HAL_PCD_ResetCallback(PCD_HandleTypeDef *hpcd)
+ 204:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 205:Src/usbd_conf.c **** {
+ 386              		.loc 1 205 1 is_stmt 1 view -0
+ 387              		.cfi_startproc
+ 388              		@ args = 0, pretend = 0, frame = 0
+ 389              		@ frame_needed = 0, uses_anonymous_args = 0
+ 390              		.loc 1 205 1 is_stmt 0 view .LVU80
+ 391 0000 10B5     		push	{r4, lr}
+ 392              	.LCFI9:
+ 393              		.cfi_def_cfa_offset 8
+ 394              		.cfi_offset 4, -8
+ 395              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccYSK4Hu.s 			page 12
+
+
+ 396 0002 0446     		mov	r4, r0
+ 206:Src/usbd_conf.c ****   USBD_SpeedTypeDef speed = USBD_SPEED_FULL;
+ 397              		.loc 1 206 3 is_stmt 1 view .LVU81
+ 398              	.LVL31:
+ 207:Src/usbd_conf.c **** 
+ 208:Src/usbd_conf.c ****   if ( hpcd->Init.speed == PCD_SPEED_HIGH)
+ 399              		.loc 1 208 3 view .LVU82
+ 400              		.loc 1 208 18 is_stmt 0 view .LVU83
+ 401 0004 C179     		ldrb	r1, [r0, #7]	@ zero_extendqisi2
+ 402              		.loc 1 208 6 view .LVU84
+ 403 0006 11B1     		cbz	r1, .L24
+ 209:Src/usbd_conf.c ****   {
+ 210:Src/usbd_conf.c ****     speed = USBD_SPEED_HIGH;
+ 211:Src/usbd_conf.c ****   }
+ 212:Src/usbd_conf.c ****   else if ( hpcd->Init.speed == PCD_SPEED_FULL)
+ 404              		.loc 1 212 8 is_stmt 1 view .LVU85
+ 405              		.loc 1 212 11 is_stmt 0 view .LVU86
+ 406 0008 0229     		cmp	r1, #2
+ 407 000a 09D1     		bne	.L25
+ 408              	.LVL32:
+ 409              	.L26:
+ 213:Src/usbd_conf.c ****   {
+ 214:Src/usbd_conf.c ****     speed = USBD_SPEED_FULL;
+ 410              		.loc 1 214 11 view .LVU87
+ 411 000c 0121     		movs	r1, #1
+ 412              	.L24:
+ 413              	.LVL33:
+ 215:Src/usbd_conf.c ****   }
+ 216:Src/usbd_conf.c ****   else
+ 217:Src/usbd_conf.c ****   {
+ 218:Src/usbd_conf.c ****     Error_Handler();
+ 219:Src/usbd_conf.c ****   }
+ 220:Src/usbd_conf.c ****     /* Set Speed. */
+ 221:Src/usbd_conf.c ****   USBD_LL_SetSpeed((USBD_HandleTypeDef*)hpcd->pData, speed);
+ 414              		.loc 1 221 3 is_stmt 1 view .LVU88
+ 415 000e D4F8E004 		ldr	r0, [r4, #1248]
+ 416 0012 FFF7FEFF 		bl	USBD_LL_SetSpeed
+ 417              	.LVL34:
+ 222:Src/usbd_conf.c **** 
+ 223:Src/usbd_conf.c ****   /* Reset Device. */
+ 224:Src/usbd_conf.c ****   USBD_LL_Reset((USBD_HandleTypeDef*)hpcd->pData);
+ 418              		.loc 1 224 3 view .LVU89
+ 419 0016 D4F8E004 		ldr	r0, [r4, #1248]
+ 420 001a FFF7FEFF 		bl	USBD_LL_Reset
+ 421              	.LVL35:
+ 225:Src/usbd_conf.c **** }
+ 422              		.loc 1 225 1 is_stmt 0 view .LVU90
+ 423 001e 10BD     		pop	{r4, pc}
+ 424              	.LVL36:
+ 425              	.L25:
+ 218:Src/usbd_conf.c ****   }
+ 426              		.loc 1 218 5 is_stmt 1 view .LVU91
+ 427 0020 FFF7FEFF 		bl	Error_Handler
+ 428              	.LVL37:
+ 218:Src/usbd_conf.c ****   }
+ 429              		.loc 1 218 5 is_stmt 0 view .LVU92
+ 430 0024 F2E7     		b	.L26
+ARM GAS  /tmp/ccYSK4Hu.s 			page 13
+
+
+ 431              		.cfi_endproc
+ 432              	.LFE144:
+ 434              		.section	.text.HAL_PCD_SuspendCallback,"ax",%progbits
+ 435              		.align	1
+ 436              		.global	HAL_PCD_SuspendCallback
+ 437              		.syntax unified
+ 438              		.thumb
+ 439              		.thumb_func
+ 441              	HAL_PCD_SuspendCallback:
+ 442              	.LVL38:
+ 443              	.LFB145:
+ 226:Src/usbd_conf.c **** 
+ 227:Src/usbd_conf.c **** /**
+ 228:Src/usbd_conf.c ****   * @brief  Suspend callback.
+ 229:Src/usbd_conf.c ****   * When Low power mode is enabled the debug cannot be used (IAR, Keil doesn't support it)
+ 230:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 231:Src/usbd_conf.c ****   * @retval None
+ 232:Src/usbd_conf.c ****   */
+ 233:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 234:Src/usbd_conf.c **** static void PCD_SuspendCallback(PCD_HandleTypeDef *hpcd)
+ 235:Src/usbd_conf.c **** #else
+ 236:Src/usbd_conf.c **** void HAL_PCD_SuspendCallback(PCD_HandleTypeDef *hpcd)
+ 237:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 238:Src/usbd_conf.c **** {
+ 444              		.loc 1 238 1 is_stmt 1 view -0
+ 445              		.cfi_startproc
+ 446              		@ args = 0, pretend = 0, frame = 0
+ 447              		@ frame_needed = 0, uses_anonymous_args = 0
+ 448              		.loc 1 238 1 is_stmt 0 view .LVU94
+ 449 0000 10B5     		push	{r4, lr}
+ 450              	.LCFI10:
+ 451              		.cfi_def_cfa_offset 8
+ 452              		.cfi_offset 4, -8
+ 453              		.cfi_offset 14, -4
+ 454 0002 0446     		mov	r4, r0
+ 239:Src/usbd_conf.c ****   /* Inform USB library that core enters in suspend Mode. */
+ 240:Src/usbd_conf.c ****   USBD_LL_Suspend((USBD_HandleTypeDef*)hpcd->pData);
+ 455              		.loc 1 240 3 is_stmt 1 view .LVU95
+ 456 0004 D0F8E004 		ldr	r0, [r0, #1248]
+ 457              	.LVL39:
+ 458              		.loc 1 240 3 is_stmt 0 view .LVU96
+ 459 0008 FFF7FEFF 		bl	USBD_LL_Suspend
+ 460              	.LVL40:
+ 241:Src/usbd_conf.c ****   __HAL_PCD_GATE_PHYCLOCK(hpcd);
+ 461              		.loc 1 241 3 is_stmt 1 view .LVU97
+ 462 000c 2268     		ldr	r2, [r4]
+ 463 000e D2F8003E 		ldr	r3, [r2, #3584]
+ 464 0012 43F00103 		orr	r3, r3, #1
+ 465 0016 C2F8003E 		str	r3, [r2, #3584]
+ 242:Src/usbd_conf.c ****   /* Enter in STOP mode. */
+ 243:Src/usbd_conf.c ****   /* USER CODE BEGIN 2 */
+ 244:Src/usbd_conf.c ****   if (hpcd->Init.low_power_enable)
+ 466              		.loc 1 244 3 view .LVU98
+ 467              		.loc 1 244 17 is_stmt 0 view .LVU99
+ 468 001a E37A     		ldrb	r3, [r4, #11]	@ zero_extendqisi2
+ 469              		.loc 1 244 6 view .LVU100
+ 470 001c 23B1     		cbz	r3, .L28
+ARM GAS  /tmp/ccYSK4Hu.s 			page 14
+
+
+ 245:Src/usbd_conf.c ****   {
+ 246:Src/usbd_conf.c ****     /* Set SLEEPDEEP bit and SleepOnExit of Cortex System Control Register. */
+ 247:Src/usbd_conf.c ****     SCB->SCR |= (uint32_t)((uint32_t)(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk));
+ 471              		.loc 1 247 5 is_stmt 1 view .LVU101
+ 472              		.loc 1 247 8 is_stmt 0 view .LVU102
+ 473 001e 034A     		ldr	r2, .L31
+ 474 0020 1369     		ldr	r3, [r2, #16]
+ 475              		.loc 1 247 14 view .LVU103
+ 476 0022 43F00603 		orr	r3, r3, #6
+ 477 0026 1361     		str	r3, [r2, #16]
+ 478              	.L28:
+ 248:Src/usbd_conf.c ****   }
+ 249:Src/usbd_conf.c ****   /* USER CODE END 2 */
+ 250:Src/usbd_conf.c **** }
+ 479              		.loc 1 250 1 view .LVU104
+ 480 0028 10BD     		pop	{r4, pc}
+ 481              	.LVL41:
+ 482              	.L32:
+ 483              		.loc 1 250 1 view .LVU105
+ 484 002a 00BF     		.align	2
+ 485              	.L31:
+ 486 002c 00ED00E0 		.word	-536810240
+ 487              		.cfi_endproc
+ 488              	.LFE145:
+ 490              		.section	.text.HAL_PCD_ResumeCallback,"ax",%progbits
+ 491              		.align	1
+ 492              		.global	HAL_PCD_ResumeCallback
+ 493              		.syntax unified
+ 494              		.thumb
+ 495              		.thumb_func
+ 497              	HAL_PCD_ResumeCallback:
+ 498              	.LVL42:
+ 499              	.LFB146:
+ 251:Src/usbd_conf.c **** 
+ 252:Src/usbd_conf.c **** /**
+ 253:Src/usbd_conf.c ****   * @brief  Resume callback.
+ 254:Src/usbd_conf.c ****   * When Low power mode is enabled the debug cannot be used (IAR, Keil doesn't support it)
+ 255:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 256:Src/usbd_conf.c ****   * @retval None
+ 257:Src/usbd_conf.c ****   */
+ 258:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 259:Src/usbd_conf.c **** static void PCD_ResumeCallback(PCD_HandleTypeDef *hpcd)
+ 260:Src/usbd_conf.c **** #else
+ 261:Src/usbd_conf.c **** void HAL_PCD_ResumeCallback(PCD_HandleTypeDef *hpcd)
+ 262:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 263:Src/usbd_conf.c **** {
+ 500              		.loc 1 263 1 is_stmt 1 view -0
+ 501              		.cfi_startproc
+ 502              		@ args = 0, pretend = 0, frame = 0
+ 503              		@ frame_needed = 0, uses_anonymous_args = 0
+ 504              		.loc 1 263 1 is_stmt 0 view .LVU107
+ 505 0000 08B5     		push	{r3, lr}
+ 506              	.LCFI11:
+ 507              		.cfi_def_cfa_offset 8
+ 508              		.cfi_offset 3, -8
+ 509              		.cfi_offset 14, -4
+ 264:Src/usbd_conf.c ****   /* USER CODE BEGIN 3 */
+ARM GAS  /tmp/ccYSK4Hu.s 			page 15
+
+
+ 265:Src/usbd_conf.c **** 
+ 266:Src/usbd_conf.c ****   /* USER CODE END 3 */
+ 267:Src/usbd_conf.c ****   USBD_LL_Resume((USBD_HandleTypeDef*)hpcd->pData);
+ 510              		.loc 1 267 3 is_stmt 1 view .LVU108
+ 511 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 512              	.LVL43:
+ 513              		.loc 1 267 3 is_stmt 0 view .LVU109
+ 514 0006 FFF7FEFF 		bl	USBD_LL_Resume
+ 515              	.LVL44:
+ 268:Src/usbd_conf.c **** }
+ 516              		.loc 1 268 1 view .LVU110
+ 517 000a 08BD     		pop	{r3, pc}
+ 518              		.cfi_endproc
+ 519              	.LFE146:
+ 521              		.section	.text.HAL_PCD_ISOOUTIncompleteCallback,"ax",%progbits
+ 522              		.align	1
+ 523              		.global	HAL_PCD_ISOOUTIncompleteCallback
+ 524              		.syntax unified
+ 525              		.thumb
+ 526              		.thumb_func
+ 528              	HAL_PCD_ISOOUTIncompleteCallback:
+ 529              	.LVL45:
+ 530              	.LFB147:
+ 269:Src/usbd_conf.c **** 
+ 270:Src/usbd_conf.c **** /**
+ 271:Src/usbd_conf.c ****   * @brief  ISOOUTIncomplete callback.
+ 272:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 273:Src/usbd_conf.c ****   * @param  epnum: Endpoint number
+ 274:Src/usbd_conf.c ****   * @retval None
+ 275:Src/usbd_conf.c ****   */
+ 276:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 277:Src/usbd_conf.c **** static void PCD_ISOOUTIncompleteCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 278:Src/usbd_conf.c **** #else
+ 279:Src/usbd_conf.c **** void HAL_PCD_ISOOUTIncompleteCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 280:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 281:Src/usbd_conf.c **** {
+ 531              		.loc 1 281 1 is_stmt 1 view -0
+ 532              		.cfi_startproc
+ 533              		@ args = 0, pretend = 0, frame = 0
+ 534              		@ frame_needed = 0, uses_anonymous_args = 0
+ 535              		.loc 1 281 1 is_stmt 0 view .LVU112
+ 536 0000 08B5     		push	{r3, lr}
+ 537              	.LCFI12:
+ 538              		.cfi_def_cfa_offset 8
+ 539              		.cfi_offset 3, -8
+ 540              		.cfi_offset 14, -4
+ 282:Src/usbd_conf.c ****   USBD_LL_IsoOUTIncomplete((USBD_HandleTypeDef*)hpcd->pData, epnum);
+ 541              		.loc 1 282 3 is_stmt 1 view .LVU113
+ 542 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 543              	.LVL46:
+ 544              		.loc 1 282 3 is_stmt 0 view .LVU114
+ 545 0006 FFF7FEFF 		bl	USBD_LL_IsoOUTIncomplete
+ 546              	.LVL47:
+ 283:Src/usbd_conf.c **** }
+ 547              		.loc 1 283 1 view .LVU115
+ 548 000a 08BD     		pop	{r3, pc}
+ 549              		.cfi_endproc
+ARM GAS  /tmp/ccYSK4Hu.s 			page 16
+
+
+ 550              	.LFE147:
+ 552              		.section	.text.HAL_PCD_ISOINIncompleteCallback,"ax",%progbits
+ 553              		.align	1
+ 554              		.global	HAL_PCD_ISOINIncompleteCallback
+ 555              		.syntax unified
+ 556              		.thumb
+ 557              		.thumb_func
+ 559              	HAL_PCD_ISOINIncompleteCallback:
+ 560              	.LVL48:
+ 561              	.LFB148:
+ 284:Src/usbd_conf.c **** 
+ 285:Src/usbd_conf.c **** /**
+ 286:Src/usbd_conf.c ****   * @brief  ISOINIncomplete callback.
+ 287:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 288:Src/usbd_conf.c ****   * @param  epnum: Endpoint number
+ 289:Src/usbd_conf.c ****   * @retval None
+ 290:Src/usbd_conf.c ****   */
+ 291:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 292:Src/usbd_conf.c **** static void PCD_ISOINIncompleteCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 293:Src/usbd_conf.c **** #else
+ 294:Src/usbd_conf.c **** void HAL_PCD_ISOINIncompleteCallback(PCD_HandleTypeDef *hpcd, uint8_t epnum)
+ 295:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 296:Src/usbd_conf.c **** {
+ 562              		.loc 1 296 1 is_stmt 1 view -0
+ 563              		.cfi_startproc
+ 564              		@ args = 0, pretend = 0, frame = 0
+ 565              		@ frame_needed = 0, uses_anonymous_args = 0
+ 566              		.loc 1 296 1 is_stmt 0 view .LVU117
+ 567 0000 08B5     		push	{r3, lr}
+ 568              	.LCFI13:
+ 569              		.cfi_def_cfa_offset 8
+ 570              		.cfi_offset 3, -8
+ 571              		.cfi_offset 14, -4
+ 297:Src/usbd_conf.c ****   USBD_LL_IsoINIncomplete((USBD_HandleTypeDef*)hpcd->pData, epnum);
+ 572              		.loc 1 297 3 is_stmt 1 view .LVU118
+ 573 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 574              	.LVL49:
+ 575              		.loc 1 297 3 is_stmt 0 view .LVU119
+ 576 0006 FFF7FEFF 		bl	USBD_LL_IsoINIncomplete
+ 577              	.LVL50:
+ 298:Src/usbd_conf.c **** }
+ 578              		.loc 1 298 1 view .LVU120
+ 579 000a 08BD     		pop	{r3, pc}
+ 580              		.cfi_endproc
+ 581              	.LFE148:
+ 583              		.section	.text.HAL_PCD_ConnectCallback,"ax",%progbits
+ 584              		.align	1
+ 585              		.global	HAL_PCD_ConnectCallback
+ 586              		.syntax unified
+ 587              		.thumb
+ 588              		.thumb_func
+ 590              	HAL_PCD_ConnectCallback:
+ 591              	.LVL51:
+ 592              	.LFB149:
+ 299:Src/usbd_conf.c **** 
+ 300:Src/usbd_conf.c **** /**
+ 301:Src/usbd_conf.c ****   * @brief  Connect callback.
+ARM GAS  /tmp/ccYSK4Hu.s 			page 17
+
+
+ 302:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 303:Src/usbd_conf.c ****   * @retval None
+ 304:Src/usbd_conf.c ****   */
+ 305:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 306:Src/usbd_conf.c **** static void PCD_ConnectCallback(PCD_HandleTypeDef *hpcd)
+ 307:Src/usbd_conf.c **** #else
+ 308:Src/usbd_conf.c **** void HAL_PCD_ConnectCallback(PCD_HandleTypeDef *hpcd)
+ 309:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 310:Src/usbd_conf.c **** {
+ 593              		.loc 1 310 1 is_stmt 1 view -0
+ 594              		.cfi_startproc
+ 595              		@ args = 0, pretend = 0, frame = 0
+ 596              		@ frame_needed = 0, uses_anonymous_args = 0
+ 597              		.loc 1 310 1 is_stmt 0 view .LVU122
+ 598 0000 08B5     		push	{r3, lr}
+ 599              	.LCFI14:
+ 600              		.cfi_def_cfa_offset 8
+ 601              		.cfi_offset 3, -8
+ 602              		.cfi_offset 14, -4
+ 311:Src/usbd_conf.c ****   USBD_LL_DevConnected((USBD_HandleTypeDef*)hpcd->pData);
+ 603              		.loc 1 311 3 is_stmt 1 view .LVU123
+ 604 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 605              	.LVL52:
+ 606              		.loc 1 311 3 is_stmt 0 view .LVU124
+ 607 0006 FFF7FEFF 		bl	USBD_LL_DevConnected
+ 608              	.LVL53:
+ 312:Src/usbd_conf.c **** }
+ 609              		.loc 1 312 1 view .LVU125
+ 610 000a 08BD     		pop	{r3, pc}
+ 611              		.cfi_endproc
+ 612              	.LFE149:
+ 614              		.section	.text.HAL_PCD_DisconnectCallback,"ax",%progbits
+ 615              		.align	1
+ 616              		.global	HAL_PCD_DisconnectCallback
+ 617              		.syntax unified
+ 618              		.thumb
+ 619              		.thumb_func
+ 621              	HAL_PCD_DisconnectCallback:
+ 622              	.LVL54:
+ 623              	.LFB150:
+ 313:Src/usbd_conf.c **** 
+ 314:Src/usbd_conf.c **** /**
+ 315:Src/usbd_conf.c ****   * @brief  Disconnect callback.
+ 316:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 317:Src/usbd_conf.c ****   * @retval None
+ 318:Src/usbd_conf.c ****   */
+ 319:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 320:Src/usbd_conf.c **** static void PCD_DisconnectCallback(PCD_HandleTypeDef *hpcd)
+ 321:Src/usbd_conf.c **** #else
+ 322:Src/usbd_conf.c **** void HAL_PCD_DisconnectCallback(PCD_HandleTypeDef *hpcd)
+ 323:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 324:Src/usbd_conf.c **** {
+ 624              		.loc 1 324 1 is_stmt 1 view -0
+ 625              		.cfi_startproc
+ 626              		@ args = 0, pretend = 0, frame = 0
+ 627              		@ frame_needed = 0, uses_anonymous_args = 0
+ 628              		.loc 1 324 1 is_stmt 0 view .LVU127
+ARM GAS  /tmp/ccYSK4Hu.s 			page 18
+
+
+ 629 0000 08B5     		push	{r3, lr}
+ 630              	.LCFI15:
+ 631              		.cfi_def_cfa_offset 8
+ 632              		.cfi_offset 3, -8
+ 633              		.cfi_offset 14, -4
+ 325:Src/usbd_conf.c ****   USBD_LL_DevDisconnected((USBD_HandleTypeDef*)hpcd->pData);
+ 634              		.loc 1 325 3 is_stmt 1 view .LVU128
+ 635 0002 D0F8E004 		ldr	r0, [r0, #1248]
+ 636              	.LVL55:
+ 637              		.loc 1 325 3 is_stmt 0 view .LVU129
+ 638 0006 FFF7FEFF 		bl	USBD_LL_DevDisconnected
+ 639              	.LVL56:
+ 326:Src/usbd_conf.c **** }
+ 640              		.loc 1 326 1 view .LVU130
+ 641 000a 08BD     		pop	{r3, pc}
+ 642              		.cfi_endproc
+ 643              	.LFE150:
+ 645              		.section	.text.USBD_LL_Init,"ax",%progbits
+ 646              		.align	1
+ 647              		.global	USBD_LL_Init
+ 648              		.syntax unified
+ 649              		.thumb
+ 650              		.thumb_func
+ 652              	USBD_LL_Init:
+ 653              	.LVL57:
+ 654              	.LFB151:
+ 327:Src/usbd_conf.c **** 
+ 328:Src/usbd_conf.c **** /*******************************************************************************
+ 329:Src/usbd_conf.c ****                        LL Driver Interface (USB Device Library --> PCD)
+ 330:Src/usbd_conf.c **** *******************************************************************************/
+ 331:Src/usbd_conf.c **** 
+ 332:Src/usbd_conf.c **** /**
+ 333:Src/usbd_conf.c ****   * @brief  Initializes the low level portion of the device driver.
+ 334:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 335:Src/usbd_conf.c ****   * @retval USBD status
+ 336:Src/usbd_conf.c ****   */
+ 337:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_Init(USBD_HandleTypeDef *pdev)
+ 338:Src/usbd_conf.c **** {
+ 655              		.loc 1 338 1 is_stmt 1 view -0
+ 656              		.cfi_startproc
+ 657              		@ args = 0, pretend = 0, frame = 0
+ 658              		@ frame_needed = 0, uses_anonymous_args = 0
+ 339:Src/usbd_conf.c ****   /* Init USB Ip. */
+ 340:Src/usbd_conf.c ****   if (pdev->id == DEVICE_FS) {
+ 659              		.loc 1 340 3 view .LVU132
+ 660              		.loc 1 340 11 is_stmt 0 view .LVU133
+ 661 0000 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 662              		.loc 1 340 6 view .LVU134
+ 663 0002 0AB1     		cbz	r2, .L50
+ 341:Src/usbd_conf.c ****   /* Link the driver to the stack. */
+ 342:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.pData = pdev;
+ 343:Src/usbd_conf.c ****   pdev->pData = &hpcd_USB_OTG_FS;
+ 344:Src/usbd_conf.c **** 
+ 345:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Instance = USB_OTG_FS;
+ 346:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
+ 347:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
+ 348:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
+ARM GAS  /tmp/ccYSK4Hu.s 			page 19
+
+
+ 349:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
+ 350:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.Sof_enable = DISABLE;
+ 351:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.low_power_enable = DISABLE;
+ 352:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.lpm_enable = DISABLE;
+ 353:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.vbus_sensing_enable = DISABLE;
+ 354:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
+ 355:Src/usbd_conf.c ****   if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
+ 356:Src/usbd_conf.c ****   {
+ 357:Src/usbd_conf.c ****     Error_Handler( );
+ 358:Src/usbd_conf.c ****   }
+ 359:Src/usbd_conf.c **** 
+ 360:Src/usbd_conf.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 361:Src/usbd_conf.c ****   /* Register USB PCD CallBacks */
+ 362:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_SOF_CB_ID, PCD_SOFCallback);
+ 363:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_SETUPSTAGE_CB_ID, PCD_SetupStageCallback);
+ 364:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_RESET_CB_ID, PCD_ResetCallback);
+ 365:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_SUSPEND_CB_ID, PCD_SuspendCallback);
+ 366:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_RESUME_CB_ID, PCD_ResumeCallback);
+ 367:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_CONNECT_CB_ID, PCD_ConnectCallback);
+ 368:Src/usbd_conf.c ****   HAL_PCD_RegisterCallback(&hpcd_USB_OTG_FS, HAL_PCD_DISCONNECT_CB_ID, PCD_DisconnectCallback);
+ 369:Src/usbd_conf.c **** 
+ 370:Src/usbd_conf.c ****   HAL_PCD_RegisterDataOutStageCallback(&hpcd_USB_OTG_FS, PCD_DataOutStageCallback);
+ 371:Src/usbd_conf.c ****   HAL_PCD_RegisterDataInStageCallback(&hpcd_USB_OTG_FS, PCD_DataInStageCallback);
+ 372:Src/usbd_conf.c ****   HAL_PCD_RegisterIsoOutIncpltCallback(&hpcd_USB_OTG_FS, PCD_ISOOUTIncompleteCallback);
+ 373:Src/usbd_conf.c ****   HAL_PCD_RegisterIsoInIncpltCallback(&hpcd_USB_OTG_FS, PCD_ISOINIncompleteCallback);
+ 374:Src/usbd_conf.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 375:Src/usbd_conf.c ****   HAL_PCDEx_SetRxFiFo(&hpcd_USB_OTG_FS, 0x80);
+ 376:Src/usbd_conf.c ****   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 0, 0x40);
+ 377:Src/usbd_conf.c ****   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 1, 0x80);
+ 378:Src/usbd_conf.c ****   }
+ 379:Src/usbd_conf.c ****   return USBD_OK;
+ 664              		.loc 1 379 3 is_stmt 1 view .LVU135
+ 380:Src/usbd_conf.c **** }
+ 665              		.loc 1 380 1 is_stmt 0 view .LVU136
+ 666 0004 0020     		movs	r0, #0
+ 667              	.LVL58:
+ 668              		.loc 1 380 1 view .LVU137
+ 669 0006 7047     		bx	lr
+ 670              	.LVL59:
+ 671              	.L50:
+ 338:Src/usbd_conf.c ****   /* Init USB Ip. */
+ 672              		.loc 1 338 1 view .LVU138
+ 673 0008 08B5     		push	{r3, lr}
+ 674              	.LCFI16:
+ 675              		.cfi_def_cfa_offset 8
+ 676              		.cfi_offset 3, -8
+ 677              		.cfi_offset 14, -4
+ 678 000a 0346     		mov	r3, r0
+ 342:Src/usbd_conf.c ****   pdev->pData = &hpcd_USB_OTG_FS;
+ 679              		.loc 1 342 3 is_stmt 1 view .LVU139
+ 342:Src/usbd_conf.c ****   pdev->pData = &hpcd_USB_OTG_FS;
+ 680              		.loc 1 342 25 is_stmt 0 view .LVU140
+ 681 000c 1448     		ldr	r0, .L52
+ 682              	.LVL60:
+ 342:Src/usbd_conf.c ****   pdev->pData = &hpcd_USB_OTG_FS;
+ 683              		.loc 1 342 25 view .LVU141
+ 684 000e C0F8E034 		str	r3, [r0, #1248]
+ARM GAS  /tmp/ccYSK4Hu.s 			page 20
+
+
+ 343:Src/usbd_conf.c **** 
+ 685              		.loc 1 343 3 is_stmt 1 view .LVU142
+ 343:Src/usbd_conf.c **** 
+ 686              		.loc 1 343 15 is_stmt 0 view .LVU143
+ 687 0012 C3F8C802 		str	r0, [r3, #712]
+ 345:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
+ 688              		.loc 1 345 3 is_stmt 1 view .LVU144
+ 345:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
+ 689              		.loc 1 345 28 is_stmt 0 view .LVU145
+ 690 0016 4FF0A043 		mov	r3, #1342177280
+ 691              	.LVL61:
+ 345:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
+ 692              		.loc 1 345 28 view .LVU146
+ 693 001a 0360     		str	r3, [r0]
+ 346:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
+ 694              		.loc 1 346 3 is_stmt 1 view .LVU147
+ 346:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
+ 695              		.loc 1 346 38 is_stmt 0 view .LVU148
+ 696 001c 0623     		movs	r3, #6
+ 697 001e 0371     		strb	r3, [r0, #4]
+ 347:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
+ 698              		.loc 1 347 3 is_stmt 1 view .LVU149
+ 347:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
+ 699              		.loc 1 347 30 is_stmt 0 view .LVU150
+ 700 0020 0222     		movs	r2, #2
+ 701 0022 C271     		strb	r2, [r0, #7]
+ 348:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
+ 702              		.loc 1 348 3 is_stmt 1 view .LVU151
+ 348:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
+ 703              		.loc 1 348 35 is_stmt 0 view .LVU152
+ 704 0024 0023     		movs	r3, #0
+ 705 0026 8371     		strb	r3, [r0, #6]
+ 349:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.Sof_enable = DISABLE;
+ 706              		.loc 1 349 3 is_stmt 1 view .LVU153
+ 349:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.Sof_enable = DISABLE;
+ 707              		.loc 1 349 35 is_stmt 0 view .LVU154
+ 708 0028 4272     		strb	r2, [r0, #9]
+ 350:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.low_power_enable = DISABLE;
+ 709              		.loc 1 350 3 is_stmt 1 view .LVU155
+ 350:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.low_power_enable = DISABLE;
+ 710              		.loc 1 350 35 is_stmt 0 view .LVU156
+ 711 002a 8372     		strb	r3, [r0, #10]
+ 351:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.lpm_enable = DISABLE;
+ 712              		.loc 1 351 3 is_stmt 1 view .LVU157
+ 351:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.lpm_enable = DISABLE;
+ 713              		.loc 1 351 41 is_stmt 0 view .LVU158
+ 714 002c C372     		strb	r3, [r0, #11]
+ 352:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.vbus_sensing_enable = DISABLE;
+ 715              		.loc 1 352 3 is_stmt 1 view .LVU159
+ 352:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.vbus_sensing_enable = DISABLE;
+ 716              		.loc 1 352 35 is_stmt 0 view .LVU160
+ 717 002e 0373     		strb	r3, [r0, #12]
+ 353:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
+ 718              		.loc 1 353 3 is_stmt 1 view .LVU161
+ 353:Src/usbd_conf.c ****   hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
+ 719              		.loc 1 353 44 is_stmt 0 view .LVU162
+ 720 0030 8373     		strb	r3, [r0, #14]
+ARM GAS  /tmp/ccYSK4Hu.s 			page 21
+
+
+ 354:Src/usbd_conf.c ****   if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
+ 721              		.loc 1 354 3 is_stmt 1 view .LVU163
+ 354:Src/usbd_conf.c ****   if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
+ 722              		.loc 1 354 42 is_stmt 0 view .LVU164
+ 723 0032 C373     		strb	r3, [r0, #15]
+ 355:Src/usbd_conf.c ****   {
+ 724              		.loc 1 355 3 is_stmt 1 view .LVU165
+ 355:Src/usbd_conf.c ****   {
+ 725              		.loc 1 355 7 is_stmt 0 view .LVU166
+ 726 0034 FFF7FEFF 		bl	HAL_PCD_Init
+ 727              	.LVL62:
+ 355:Src/usbd_conf.c ****   {
+ 728              		.loc 1 355 6 discriminator 1 view .LVU167
+ 729 0038 78B9     		cbnz	r0, .L51
+ 730              	.L45:
+ 375:Src/usbd_conf.c ****   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 0, 0x40);
+ 731              		.loc 1 375 3 is_stmt 1 view .LVU168
+ 732 003a 8021     		movs	r1, #128
+ 733 003c 0848     		ldr	r0, .L52
+ 734 003e FFF7FEFF 		bl	HAL_PCDEx_SetRxFiFo
+ 735              	.LVL63:
+ 376:Src/usbd_conf.c ****   HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 1, 0x80);
+ 736              		.loc 1 376 3 view .LVU169
+ 737 0042 4022     		movs	r2, #64
+ 738 0044 0021     		movs	r1, #0
+ 739 0046 0648     		ldr	r0, .L52
+ 740 0048 FFF7FEFF 		bl	HAL_PCDEx_SetTxFiFo
+ 741              	.LVL64:
+ 377:Src/usbd_conf.c ****   }
+ 742              		.loc 1 377 3 view .LVU170
+ 743 004c 8022     		movs	r2, #128
+ 744 004e 0121     		movs	r1, #1
+ 745 0050 0348     		ldr	r0, .L52
+ 746 0052 FFF7FEFF 		bl	HAL_PCDEx_SetTxFiFo
+ 747              	.LVL65:
+ 379:Src/usbd_conf.c **** }
+ 748              		.loc 1 379 3 view .LVU171
+ 749              		.loc 1 380 1 is_stmt 0 view .LVU172
+ 750 0056 0020     		movs	r0, #0
+ 751 0058 08BD     		pop	{r3, pc}
+ 752              	.L51:
+ 357:Src/usbd_conf.c ****   }
+ 753              		.loc 1 357 5 is_stmt 1 view .LVU173
+ 754 005a FFF7FEFF 		bl	Error_Handler
+ 755              	.LVL66:
+ 756 005e ECE7     		b	.L45
+ 757              	.L53:
+ 758              		.align	2
+ 759              	.L52:
+ 760 0060 00000000 		.word	hpcd_USB_OTG_FS
+ 761              		.cfi_endproc
+ 762              	.LFE151:
+ 764              		.section	.text.USBD_LL_IsStallEP,"ax",%progbits
+ 765              		.align	1
+ 766              		.global	USBD_LL_IsStallEP
+ 767              		.syntax unified
+ 768              		.thumb
+ARM GAS  /tmp/ccYSK4Hu.s 			page 22
+
+
+ 769              		.thumb_func
+ 771              	USBD_LL_IsStallEP:
+ 772              	.LVL67:
+ 773              	.LFB160:
+ 381:Src/usbd_conf.c **** 
+ 382:Src/usbd_conf.c **** /**
+ 383:Src/usbd_conf.c ****   * @brief  De-Initializes the low level portion of the device driver.
+ 384:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 385:Src/usbd_conf.c ****   * @retval USBD status
+ 386:Src/usbd_conf.c ****   */
+ 387:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_DeInit(USBD_HandleTypeDef *pdev)
+ 388:Src/usbd_conf.c **** {
+ 389:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 390:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 391:Src/usbd_conf.c **** 
+ 392:Src/usbd_conf.c ****   hal_status = HAL_PCD_DeInit(pdev->pData);
+ 393:Src/usbd_conf.c **** 
+ 394:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 395:Src/usbd_conf.c **** 
+ 396:Src/usbd_conf.c ****   return usb_status;
+ 397:Src/usbd_conf.c **** }
+ 398:Src/usbd_conf.c **** 
+ 399:Src/usbd_conf.c **** /**
+ 400:Src/usbd_conf.c ****   * @brief  Starts the low level portion of the device driver.
+ 401:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 402:Src/usbd_conf.c ****   * @retval USBD status
+ 403:Src/usbd_conf.c ****   */
+ 404:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_Start(USBD_HandleTypeDef *pdev)
+ 405:Src/usbd_conf.c **** {
+ 406:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 407:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 408:Src/usbd_conf.c **** 
+ 409:Src/usbd_conf.c ****   hal_status = HAL_PCD_Start(pdev->pData);
+ 410:Src/usbd_conf.c **** 
+ 411:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 412:Src/usbd_conf.c **** 
+ 413:Src/usbd_conf.c ****   return usb_status;
+ 414:Src/usbd_conf.c **** }
+ 415:Src/usbd_conf.c **** 
+ 416:Src/usbd_conf.c **** /**
+ 417:Src/usbd_conf.c ****   * @brief  Stops the low level portion of the device driver.
+ 418:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 419:Src/usbd_conf.c ****   * @retval USBD status
+ 420:Src/usbd_conf.c ****   */
+ 421:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_Stop(USBD_HandleTypeDef *pdev)
+ 422:Src/usbd_conf.c **** {
+ 423:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 424:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 425:Src/usbd_conf.c **** 
+ 426:Src/usbd_conf.c ****   hal_status = HAL_PCD_Stop(pdev->pData);
+ 427:Src/usbd_conf.c **** 
+ 428:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 429:Src/usbd_conf.c **** 
+ 430:Src/usbd_conf.c ****   return usb_status;
+ 431:Src/usbd_conf.c **** }
+ 432:Src/usbd_conf.c **** 
+ 433:Src/usbd_conf.c **** /**
+ARM GAS  /tmp/ccYSK4Hu.s 			page 23
+
+
+ 434:Src/usbd_conf.c ****   * @brief  Opens an endpoint of the low level driver.
+ 435:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 436:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 437:Src/usbd_conf.c ****   * @param  ep_type: Endpoint type
+ 438:Src/usbd_conf.c ****   * @param  ep_mps: Endpoint max packet size
+ 439:Src/usbd_conf.c ****   * @retval USBD status
+ 440:Src/usbd_conf.c ****   */
+ 441:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_OpenEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr, uint8_t ep_type, uint1
+ 442:Src/usbd_conf.c **** {
+ 443:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 444:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 445:Src/usbd_conf.c **** 
+ 446:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_Open(pdev->pData, ep_addr, ep_mps, ep_type);
+ 447:Src/usbd_conf.c **** 
+ 448:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 449:Src/usbd_conf.c **** 
+ 450:Src/usbd_conf.c ****   return usb_status;
+ 451:Src/usbd_conf.c **** }
+ 452:Src/usbd_conf.c **** 
+ 453:Src/usbd_conf.c **** /**
+ 454:Src/usbd_conf.c ****   * @brief  Closes an endpoint of the low level driver.
+ 455:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 456:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 457:Src/usbd_conf.c ****   * @retval USBD status
+ 458:Src/usbd_conf.c ****   */
+ 459:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_CloseEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 460:Src/usbd_conf.c **** {
+ 461:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 462:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 463:Src/usbd_conf.c **** 
+ 464:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_Close(pdev->pData, ep_addr);
+ 465:Src/usbd_conf.c **** 
+ 466:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 467:Src/usbd_conf.c **** 
+ 468:Src/usbd_conf.c ****   return usb_status;
+ 469:Src/usbd_conf.c **** }
+ 470:Src/usbd_conf.c **** 
+ 471:Src/usbd_conf.c **** /**
+ 472:Src/usbd_conf.c ****   * @brief  Flushes an endpoint of the Low Level Driver.
+ 473:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 474:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 475:Src/usbd_conf.c ****   * @retval USBD status
+ 476:Src/usbd_conf.c ****   */
+ 477:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_FlushEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 478:Src/usbd_conf.c **** {
+ 479:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 480:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 481:Src/usbd_conf.c **** 
+ 482:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_Flush(pdev->pData, ep_addr);
+ 483:Src/usbd_conf.c **** 
+ 484:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 485:Src/usbd_conf.c **** 
+ 486:Src/usbd_conf.c ****   return usb_status;
+ 487:Src/usbd_conf.c **** }
+ 488:Src/usbd_conf.c **** 
+ 489:Src/usbd_conf.c **** /**
+ 490:Src/usbd_conf.c ****   * @brief  Sets a Stall condition on an endpoint of the Low Level Driver.
+ARM GAS  /tmp/ccYSK4Hu.s 			page 24
+
+
+ 491:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 492:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 493:Src/usbd_conf.c ****   * @retval USBD status
+ 494:Src/usbd_conf.c ****   */
+ 495:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_StallEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 496:Src/usbd_conf.c **** {
+ 497:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 498:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 499:Src/usbd_conf.c **** 
+ 500:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_SetStall(pdev->pData, ep_addr);
+ 501:Src/usbd_conf.c **** 
+ 502:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 503:Src/usbd_conf.c **** 
+ 504:Src/usbd_conf.c ****   return usb_status;
+ 505:Src/usbd_conf.c **** }
+ 506:Src/usbd_conf.c **** 
+ 507:Src/usbd_conf.c **** /**
+ 508:Src/usbd_conf.c ****   * @brief  Clears a Stall condition on an endpoint of the Low Level Driver.
+ 509:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 510:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 511:Src/usbd_conf.c ****   * @retval USBD status
+ 512:Src/usbd_conf.c ****   */
+ 513:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_ClearStallEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 514:Src/usbd_conf.c **** {
+ 515:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 516:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 517:Src/usbd_conf.c **** 
+ 518:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_ClrStall(pdev->pData, ep_addr);
+ 519:Src/usbd_conf.c **** 
+ 520:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 521:Src/usbd_conf.c **** 
+ 522:Src/usbd_conf.c ****   return usb_status;
+ 523:Src/usbd_conf.c **** }
+ 524:Src/usbd_conf.c **** 
+ 525:Src/usbd_conf.c **** /**
+ 526:Src/usbd_conf.c ****   * @brief  Returns Stall condition.
+ 527:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 528:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 529:Src/usbd_conf.c ****   * @retval Stall (1: Yes, 0: No)
+ 530:Src/usbd_conf.c ****   */
+ 531:Src/usbd_conf.c **** uint8_t USBD_LL_IsStallEP(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 532:Src/usbd_conf.c **** {
+ 774              		.loc 1 532 1 view -0
+ 775              		.cfi_startproc
+ 776              		@ args = 0, pretend = 0, frame = 0
+ 777              		@ frame_needed = 0, uses_anonymous_args = 0
+ 778              		@ link register save eliminated.
+ 533:Src/usbd_conf.c ****   PCD_HandleTypeDef *hpcd = (PCD_HandleTypeDef*) pdev->pData;
+ 779              		.loc 1 533 3 view .LVU175
+ 780              		.loc 1 533 22 is_stmt 0 view .LVU176
+ 781 0000 D0F8C832 		ldr	r3, [r0, #712]
+ 782              	.LVL68:
+ 534:Src/usbd_conf.c **** 
+ 535:Src/usbd_conf.c ****   if((ep_addr & 0x80) == 0x80)
+ 783              		.loc 1 535 3 is_stmt 1 view .LVU177
+ 784              		.loc 1 535 5 is_stmt 0 view .LVU178
+ 785 0004 11F0800F 		tst	r1, #128
+ARM GAS  /tmp/ccYSK4Hu.s 			page 25
+
+
+ 786 0008 08D1     		bne	.L57
+ 536:Src/usbd_conf.c ****   {
+ 537:Src/usbd_conf.c ****     return hpcd->IN_ep[ep_addr & 0x7F].is_stall;
+ 538:Src/usbd_conf.c ****   }
+ 539:Src/usbd_conf.c ****   else
+ 540:Src/usbd_conf.c ****   {
+ 541:Src/usbd_conf.c ****     return hpcd->OUT_ep[ep_addr & 0x7F].is_stall;
+ 787              		.loc 1 541 5 is_stmt 1 view .LVU179
+ 788              		.loc 1 541 33 is_stmt 0 view .LVU180
+ 789 000a 01F07F01 		and	r1, r1, #127
+ 790              	.LVL69:
+ 791              		.loc 1 541 40 view .LVU181
+ 792 000e 01EBC101 		add	r1, r1, r1, lsl #3
+ 793 0012 03EB8103 		add	r3, r3, r1, lsl #2
+ 794              	.LVL70:
+ 795              		.loc 1 541 40 view .LVU182
+ 796 0016 93F85602 		ldrb	r0, [r3, #598]	@ zero_extendqisi2
+ 797              	.LVL71:
+ 542:Src/usbd_conf.c ****   }
+ 543:Src/usbd_conf.c **** }
+ 798              		.loc 1 543 1 view .LVU183
+ 799 001a 7047     		bx	lr
+ 800              	.LVL72:
+ 801              	.L57:
+ 537:Src/usbd_conf.c ****   }
+ 802              		.loc 1 537 5 is_stmt 1 view .LVU184
+ 537:Src/usbd_conf.c ****   }
+ 803              		.loc 1 537 32 is_stmt 0 view .LVU185
+ 804 001c 01F07F01 		and	r1, r1, #127
+ 805              	.LVL73:
+ 537:Src/usbd_conf.c ****   }
+ 806              		.loc 1 537 39 view .LVU186
+ 807 0020 01EBC101 		add	r1, r1, r1, lsl #3
+ 808 0024 03EB8103 		add	r3, r3, r1, lsl #2
+ 809              	.LVL74:
+ 537:Src/usbd_conf.c ****   }
+ 810              		.loc 1 537 39 view .LVU187
+ 811 0028 987D     		ldrb	r0, [r3, #22]	@ zero_extendqisi2
+ 812              	.LVL75:
+ 537:Src/usbd_conf.c ****   }
+ 813              		.loc 1 537 39 view .LVU188
+ 814 002a 7047     		bx	lr
+ 815              		.cfi_endproc
+ 816              	.LFE160:
+ 818              		.section	.text.USBD_LL_GetRxDataSize,"ax",%progbits
+ 819              		.align	1
+ 820              		.global	USBD_LL_GetRxDataSize
+ 821              		.syntax unified
+ 822              		.thumb
+ 823              		.thumb_func
+ 825              	USBD_LL_GetRxDataSize:
+ 826              	.LVL76:
+ 827              	.LFB164:
+ 544:Src/usbd_conf.c **** 
+ 545:Src/usbd_conf.c **** /**
+ 546:Src/usbd_conf.c ****   * @brief  Assigns a USB address to the device.
+ 547:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ARM GAS  /tmp/ccYSK4Hu.s 			page 26
+
+
+ 548:Src/usbd_conf.c ****   * @param  dev_addr: Device address
+ 549:Src/usbd_conf.c ****   * @retval USBD status
+ 550:Src/usbd_conf.c ****   */
+ 551:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_SetUSBAddress(USBD_HandleTypeDef *pdev, uint8_t dev_addr)
+ 552:Src/usbd_conf.c **** {
+ 553:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 554:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 555:Src/usbd_conf.c **** 
+ 556:Src/usbd_conf.c ****   hal_status = HAL_PCD_SetAddress(pdev->pData, dev_addr);
+ 557:Src/usbd_conf.c **** 
+ 558:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 559:Src/usbd_conf.c **** 
+ 560:Src/usbd_conf.c ****   return usb_status;
+ 561:Src/usbd_conf.c **** }
+ 562:Src/usbd_conf.c **** 
+ 563:Src/usbd_conf.c **** /**
+ 564:Src/usbd_conf.c ****   * @brief  Transmits data over an endpoint.
+ 565:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 566:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 567:Src/usbd_conf.c ****   * @param  pbuf: Pointer to data to be sent
+ 568:Src/usbd_conf.c ****   * @param  size: Data size
+ 569:Src/usbd_conf.c ****   * @retval USBD status
+ 570:Src/usbd_conf.c ****   */
+ 571:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_Transmit(USBD_HandleTypeDef *pdev, uint8_t ep_addr, uint8_t *pbuf, uint3
+ 572:Src/usbd_conf.c **** {
+ 573:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 574:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 575:Src/usbd_conf.c **** 
+ 576:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_Transmit(pdev->pData, ep_addr, pbuf, size);
+ 577:Src/usbd_conf.c **** 
+ 578:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 579:Src/usbd_conf.c **** 
+ 580:Src/usbd_conf.c ****   return usb_status;
+ 581:Src/usbd_conf.c **** }
+ 582:Src/usbd_conf.c **** 
+ 583:Src/usbd_conf.c **** /**
+ 584:Src/usbd_conf.c ****   * @brief  Prepares an endpoint for reception.
+ 585:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 586:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 587:Src/usbd_conf.c ****   * @param  pbuf: Pointer to data to be received
+ 588:Src/usbd_conf.c ****   * @param  size: Data size
+ 589:Src/usbd_conf.c ****   * @retval USBD status
+ 590:Src/usbd_conf.c ****   */
+ 591:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_PrepareReceive(USBD_HandleTypeDef *pdev, uint8_t ep_addr, uint8_t *pbuf,
+ 592:Src/usbd_conf.c **** {
+ 593:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 594:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 595:Src/usbd_conf.c **** 
+ 596:Src/usbd_conf.c ****   hal_status = HAL_PCD_EP_Receive(pdev->pData, ep_addr, pbuf, size);
+ 597:Src/usbd_conf.c **** 
+ 598:Src/usbd_conf.c ****   usb_status =  USBD_Get_USB_Status(hal_status);
+ 599:Src/usbd_conf.c **** 
+ 600:Src/usbd_conf.c ****   return usb_status;
+ 601:Src/usbd_conf.c **** }
+ 602:Src/usbd_conf.c **** 
+ 603:Src/usbd_conf.c **** /**
+ 604:Src/usbd_conf.c ****   * @brief  Returns the last transferred packet size.
+ARM GAS  /tmp/ccYSK4Hu.s 			page 27
+
+
+ 605:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 606:Src/usbd_conf.c ****   * @param  ep_addr: Endpoint number
+ 607:Src/usbd_conf.c ****   * @retval Received Data Size
+ 608:Src/usbd_conf.c ****   */
+ 609:Src/usbd_conf.c **** uint32_t USBD_LL_GetRxDataSize(USBD_HandleTypeDef *pdev, uint8_t ep_addr)
+ 610:Src/usbd_conf.c **** {
+ 828              		.loc 1 610 1 is_stmt 1 view -0
+ 829              		.cfi_startproc
+ 830              		@ args = 0, pretend = 0, frame = 0
+ 831              		@ frame_needed = 0, uses_anonymous_args = 0
+ 832              		.loc 1 610 1 is_stmt 0 view .LVU190
+ 833 0000 08B5     		push	{r3, lr}
+ 834              	.LCFI17:
+ 835              		.cfi_def_cfa_offset 8
+ 836              		.cfi_offset 3, -8
+ 837              		.cfi_offset 14, -4
+ 611:Src/usbd_conf.c ****   return HAL_PCD_EP_GetRxCount((PCD_HandleTypeDef*) pdev->pData, ep_addr);
+ 838              		.loc 1 611 3 is_stmt 1 view .LVU191
+ 839              		.loc 1 611 10 is_stmt 0 view .LVU192
+ 840 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 841              	.LVL77:
+ 842              		.loc 1 611 10 view .LVU193
+ 843 0006 FFF7FEFF 		bl	HAL_PCD_EP_GetRxCount
+ 844              	.LVL78:
+ 612:Src/usbd_conf.c **** }
+ 845              		.loc 1 612 1 view .LVU194
+ 846 000a 08BD     		pop	{r3, pc}
+ 847              		.cfi_endproc
+ 848              	.LFE164:
+ 850              		.section	.text.HAL_PCDEx_LPM_Callback,"ax",%progbits
+ 851              		.align	1
+ 852              		.global	HAL_PCDEx_LPM_Callback
+ 853              		.syntax unified
+ 854              		.thumb
+ 855              		.thumb_func
+ 857              	HAL_PCDEx_LPM_Callback:
+ 858              	.LVL79:
+ 859              	.LFB165:
+ 613:Src/usbd_conf.c **** 
+ 614:Src/usbd_conf.c **** /**
+ 615:Src/usbd_conf.c ****   * @brief  Send LPM message to user layer
+ 616:Src/usbd_conf.c ****   * @param  hpcd: PCD handle
+ 617:Src/usbd_conf.c ****   * @param  msg: LPM message
+ 618:Src/usbd_conf.c ****   * @retval None
+ 619:Src/usbd_conf.c ****   */
+ 620:Src/usbd_conf.c **** void HAL_PCDEx_LPM_Callback(PCD_HandleTypeDef *hpcd, PCD_LPM_MsgTypeDef msg)
+ 621:Src/usbd_conf.c **** {
+ 860              		.loc 1 621 1 is_stmt 1 view -0
+ 861              		.cfi_startproc
+ 862              		@ args = 0, pretend = 0, frame = 0
+ 863              		@ frame_needed = 0, uses_anonymous_args = 0
+ 864              		.loc 1 621 1 is_stmt 0 view .LVU196
+ 865 0000 10B5     		push	{r4, lr}
+ 866              	.LCFI18:
+ 867              		.cfi_def_cfa_offset 8
+ 868              		.cfi_offset 4, -8
+ 869              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccYSK4Hu.s 			page 28
+
+
+ 870 0002 0446     		mov	r4, r0
+ 622:Src/usbd_conf.c ****   switch (msg)
+ 871              		.loc 1 622 3 is_stmt 1 view .LVU197
+ 872 0004 A1B1     		cbz	r1, .L61
+ 873 0006 0129     		cmp	r1, #1
+ 874 0008 1FD1     		bne	.L60
+ 623:Src/usbd_conf.c ****   {
+ 624:Src/usbd_conf.c ****   case PCD_LPM_L0_ACTIVE:
+ 625:Src/usbd_conf.c ****     if (hpcd->Init.low_power_enable)
+ 626:Src/usbd_conf.c ****     {
+ 627:Src/usbd_conf.c ****       SystemClock_Config();
+ 628:Src/usbd_conf.c **** 
+ 629:Src/usbd_conf.c ****       /* Reset SLEEPDEEP bit of Cortex System Control Register. */
+ 630:Src/usbd_conf.c ****       SCB->SCR &= (uint32_t)~((uint32_t)(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk));
+ 631:Src/usbd_conf.c ****     }
+ 632:Src/usbd_conf.c ****     __HAL_PCD_UNGATE_PHYCLOCK(hpcd);
+ 633:Src/usbd_conf.c ****     USBD_LL_Resume(hpcd->pData);
+ 634:Src/usbd_conf.c ****     break;
+ 635:Src/usbd_conf.c **** 
+ 636:Src/usbd_conf.c ****   case PCD_LPM_L1_ACTIVE:
+ 637:Src/usbd_conf.c ****     __HAL_PCD_GATE_PHYCLOCK(hpcd);
+ 875              		.loc 1 637 5 view .LVU198
+ 876 000a 0268     		ldr	r2, [r0]
+ 877 000c D2F8003E 		ldr	r3, [r2, #3584]
+ 878 0010 43F00103 		orr	r3, r3, #1
+ 879 0014 C2F8003E 		str	r3, [r2, #3584]
+ 638:Src/usbd_conf.c ****     USBD_LL_Suspend(hpcd->pData);
+ 880              		.loc 1 638 5 view .LVU199
+ 881 0018 D0F8E004 		ldr	r0, [r0, #1248]
+ 882              	.LVL80:
+ 883              		.loc 1 638 5 is_stmt 0 view .LVU200
+ 884 001c FFF7FEFF 		bl	USBD_LL_Suspend
+ 885              	.LVL81:
+ 639:Src/usbd_conf.c **** 
+ 640:Src/usbd_conf.c ****     /* Enter in STOP mode. */
+ 641:Src/usbd_conf.c ****     if (hpcd->Init.low_power_enable)
+ 886              		.loc 1 641 5 is_stmt 1 view .LVU201
+ 887              		.loc 1 641 19 is_stmt 0 view .LVU202
+ 888 0020 E37A     		ldrb	r3, [r4, #11]	@ zero_extendqisi2
+ 889              		.loc 1 641 8 view .LVU203
+ 890 0022 93B1     		cbz	r3, .L60
+ 642:Src/usbd_conf.c ****     {
+ 643:Src/usbd_conf.c ****       /* Set SLEEPDEEP bit and SleepOnExit of Cortex System Control Register. */
+ 644:Src/usbd_conf.c ****       SCB->SCR |= (uint32_t)((uint32_t)(SCB_SCR_SLEEPDEEP_Msk | SCB_SCR_SLEEPONEXIT_Msk));
+ 891              		.loc 1 644 7 is_stmt 1 view .LVU204
+ 892              		.loc 1 644 10 is_stmt 0 view .LVU205
+ 893 0024 0D4A     		ldr	r2, .L67
+ 894 0026 1369     		ldr	r3, [r2, #16]
+ 895              		.loc 1 644 16 view .LVU206
+ 896 0028 43F00603 		orr	r3, r3, #6
+ 897 002c 1361     		str	r3, [r2, #16]
+ 645:Src/usbd_conf.c ****     }
+ 646:Src/usbd_conf.c ****     break;
+ 647:Src/usbd_conf.c ****   }
+ 648:Src/usbd_conf.c **** }
+ 898              		.loc 1 648 1 view .LVU207
+ 899 002e 0CE0     		b	.L60
+ARM GAS  /tmp/ccYSK4Hu.s 			page 29
+
+
+ 900              	.LVL82:
+ 901              	.L61:
+ 625:Src/usbd_conf.c ****     {
+ 902              		.loc 1 625 5 is_stmt 1 view .LVU208
+ 625:Src/usbd_conf.c ****     {
+ 903              		.loc 1 625 19 is_stmt 0 view .LVU209
+ 904 0030 C37A     		ldrb	r3, [r0, #11]	@ zero_extendqisi2
+ 625:Src/usbd_conf.c ****     {
+ 905              		.loc 1 625 8 view .LVU210
+ 906 0032 5BB9     		cbnz	r3, .L66
+ 907              	.LVL83:
+ 908              	.L64:
+ 632:Src/usbd_conf.c ****     USBD_LL_Resume(hpcd->pData);
+ 909              		.loc 1 632 5 is_stmt 1 view .LVU211
+ 910 0034 2268     		ldr	r2, [r4]
+ 911 0036 D2F8003E 		ldr	r3, [r2, #3584]
+ 912 003a 23F00103 		bic	r3, r3, #1
+ 913 003e C2F8003E 		str	r3, [r2, #3584]
+ 633:Src/usbd_conf.c ****     break;
+ 914              		.loc 1 633 5 view .LVU212
+ 915 0042 D4F8E004 		ldr	r0, [r4, #1248]
+ 916 0046 FFF7FEFF 		bl	USBD_LL_Resume
+ 917              	.LVL84:
+ 634:Src/usbd_conf.c **** 
+ 918              		.loc 1 634 5 view .LVU213
+ 919              	.L60:
+ 920              		.loc 1 648 1 is_stmt 0 view .LVU214
+ 921 004a 10BD     		pop	{r4, pc}
+ 922              	.LVL85:
+ 923              	.L66:
+ 627:Src/usbd_conf.c **** 
+ 924              		.loc 1 627 7 is_stmt 1 view .LVU215
+ 925 004c FFF7FEFF 		bl	SystemClock_Config
+ 926              	.LVL86:
+ 630:Src/usbd_conf.c ****     }
+ 927              		.loc 1 630 7 view .LVU216
+ 630:Src/usbd_conf.c ****     }
+ 928              		.loc 1 630 10 is_stmt 0 view .LVU217
+ 929 0050 024A     		ldr	r2, .L67
+ 930 0052 1369     		ldr	r3, [r2, #16]
+ 630:Src/usbd_conf.c ****     }
+ 931              		.loc 1 630 16 view .LVU218
+ 932 0054 23F00603 		bic	r3, r3, #6
+ 933 0058 1361     		str	r3, [r2, #16]
+ 934 005a EBE7     		b	.L64
+ 935              	.L68:
+ 936              		.align	2
+ 937              	.L67:
+ 938 005c 00ED00E0 		.word	-536810240
+ 939              		.cfi_endproc
+ 940              	.LFE165:
+ 942              		.section	.text.USBD_static_malloc,"ax",%progbits
+ 943              		.align	1
+ 944              		.global	USBD_static_malloc
+ 945              		.syntax unified
+ 946              		.thumb
+ 947              		.thumb_func
+ARM GAS  /tmp/ccYSK4Hu.s 			page 30
+
+
+ 949              	USBD_static_malloc:
+ 950              	.LVL87:
+ 951              	.LFB166:
+ 649:Src/usbd_conf.c **** 
+ 650:Src/usbd_conf.c **** #ifdef USBD_HS_TESTMODE_ENABLE
+ 651:Src/usbd_conf.c **** /**
+ 652:Src/usbd_conf.c ****   * @brief  Set High speed Test mode.
+ 653:Src/usbd_conf.c ****   * @param  pdev: Device handle
+ 654:Src/usbd_conf.c ****   * @param  testmode: test mode
+ 655:Src/usbd_conf.c ****   * @retval USBD Status
+ 656:Src/usbd_conf.c ****   */
+ 657:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_LL_SetTestMode(USBD_HandleTypeDef *pdev, uint8_t testmode)
+ 658:Src/usbd_conf.c **** {
+ 659:Src/usbd_conf.c ****   UNUSED(pdev);
+ 660:Src/usbd_conf.c ****   UNUSED(testmode);
+ 661:Src/usbd_conf.c **** 
+ 662:Src/usbd_conf.c ****   return USBD_OK;
+ 663:Src/usbd_conf.c **** }
+ 664:Src/usbd_conf.c **** #endif /* USBD_HS_TESTMODE_ENABLE */
+ 665:Src/usbd_conf.c **** 
+ 666:Src/usbd_conf.c **** /**
+ 667:Src/usbd_conf.c ****   * @brief  Static single allocation.
+ 668:Src/usbd_conf.c ****   * @param  size: Size of allocated memory
+ 669:Src/usbd_conf.c ****   * @retval None
+ 670:Src/usbd_conf.c ****   */
+ 671:Src/usbd_conf.c **** void *USBD_static_malloc(uint32_t size)
+ 672:Src/usbd_conf.c **** {
+ 952              		.loc 1 672 1 is_stmt 1 view -0
+ 953              		.cfi_startproc
+ 954              		@ args = 0, pretend = 0, frame = 0
+ 955              		@ frame_needed = 0, uses_anonymous_args = 0
+ 956              		@ link register save eliminated.
+ 673:Src/usbd_conf.c ****   static uint32_t mem[(sizeof(USBD_CDC_HandleTypeDef)/4)+1];/* On 32-bit boundary */
+ 957              		.loc 1 673 3 view .LVU220
+ 674:Src/usbd_conf.c ****   return mem;
+ 958              		.loc 1 674 3 view .LVU221
+ 675:Src/usbd_conf.c **** }
+ 959              		.loc 1 675 1 is_stmt 0 view .LVU222
+ 960 0000 0048     		ldr	r0, .L70
+ 961              	.LVL88:
+ 962              		.loc 1 675 1 view .LVU223
+ 963 0002 7047     		bx	lr
+ 964              	.L71:
+ 965              		.align	2
+ 966              	.L70:
+ 967 0004 00000000 		.word	mem.0
+ 968              		.cfi_endproc
+ 969              	.LFE166:
+ 971              		.section	.text.USBD_static_free,"ax",%progbits
+ 972              		.align	1
+ 973              		.global	USBD_static_free
+ 974              		.syntax unified
+ 975              		.thumb
+ 976              		.thumb_func
+ 978              	USBD_static_free:
+ 979              	.LVL89:
+ 980              	.LFB167:
+ARM GAS  /tmp/ccYSK4Hu.s 			page 31
+
+
+ 676:Src/usbd_conf.c **** 
+ 677:Src/usbd_conf.c **** /**
+ 678:Src/usbd_conf.c ****   * @brief  Dummy memory free
+ 679:Src/usbd_conf.c ****   * @param  p: Pointer to allocated  memory address
+ 680:Src/usbd_conf.c ****   * @retval None
+ 681:Src/usbd_conf.c ****   */
+ 682:Src/usbd_conf.c **** void USBD_static_free(void *p)
+ 683:Src/usbd_conf.c **** {
+ 981              		.loc 1 683 1 is_stmt 1 view -0
+ 982              		.cfi_startproc
+ 983              		@ args = 0, pretend = 0, frame = 0
+ 984              		@ frame_needed = 0, uses_anonymous_args = 0
+ 985              		@ link register save eliminated.
+ 684:Src/usbd_conf.c **** 
+ 685:Src/usbd_conf.c **** }
+ 986              		.loc 1 685 1 view .LVU225
+ 987 0000 7047     		bx	lr
+ 988              		.cfi_endproc
+ 989              	.LFE167:
+ 991              		.section	.text.USBD_LL_Delay,"ax",%progbits
+ 992              		.align	1
+ 993              		.global	USBD_LL_Delay
+ 994              		.syntax unified
+ 995              		.thumb
+ 996              		.thumb_func
+ 998              	USBD_LL_Delay:
+ 999              	.LVL90:
+ 1000              	.LFB168:
+ 686:Src/usbd_conf.c **** 
+ 687:Src/usbd_conf.c **** /**
+ 688:Src/usbd_conf.c ****   * @brief  Delays routine for the USB Device Library.
+ 689:Src/usbd_conf.c ****   * @param  Delay: Delay in ms
+ 690:Src/usbd_conf.c ****   * @retval None
+ 691:Src/usbd_conf.c ****   */
+ 692:Src/usbd_conf.c **** void USBD_LL_Delay(uint32_t Delay)
+ 693:Src/usbd_conf.c **** {
+ 1001              		.loc 1 693 1 view -0
+ 1002              		.cfi_startproc
+ 1003              		@ args = 0, pretend = 0, frame = 0
+ 1004              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1005              		.loc 1 693 1 is_stmt 0 view .LVU227
+ 1006 0000 08B5     		push	{r3, lr}
+ 1007              	.LCFI19:
+ 1008              		.cfi_def_cfa_offset 8
+ 1009              		.cfi_offset 3, -8
+ 1010              		.cfi_offset 14, -4
+ 694:Src/usbd_conf.c ****   HAL_Delay(Delay);
+ 1011              		.loc 1 694 3 is_stmt 1 view .LVU228
+ 1012 0002 FFF7FEFF 		bl	HAL_Delay
+ 1013              	.LVL91:
+ 695:Src/usbd_conf.c **** }
+ 1014              		.loc 1 695 1 is_stmt 0 view .LVU229
+ 1015 0006 08BD     		pop	{r3, pc}
+ 1016              		.cfi_endproc
+ 1017              	.LFE168:
+ 1019              		.section	.text.USBD_Get_USB_Status,"ax",%progbits
+ 1020              		.align	1
+ARM GAS  /tmp/ccYSK4Hu.s 			page 32
+
+
+ 1021              		.global	USBD_Get_USB_Status
+ 1022              		.syntax unified
+ 1023              		.thumb
+ 1024              		.thumb_func
+ 1026              	USBD_Get_USB_Status:
+ 1027              	.LVL92:
+ 1028              	.LFB169:
+ 696:Src/usbd_conf.c **** 
+ 697:Src/usbd_conf.c **** /**
+ 698:Src/usbd_conf.c ****   * @brief  Returns the USB status depending on the HAL status:
+ 699:Src/usbd_conf.c ****   * @param  hal_status: HAL status
+ 700:Src/usbd_conf.c ****   * @retval USB status
+ 701:Src/usbd_conf.c ****   */
+ 702:Src/usbd_conf.c **** USBD_StatusTypeDef USBD_Get_USB_Status(HAL_StatusTypeDef hal_status)
+ 703:Src/usbd_conf.c **** {
+ 1029              		.loc 1 703 1 is_stmt 1 view -0
+ 1030              		.cfi_startproc
+ 1031              		@ args = 0, pretend = 0, frame = 0
+ 1032              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1033              		@ link register save eliminated.
+ 704:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1034              		.loc 1 704 3 view .LVU231
+ 705:Src/usbd_conf.c **** 
+ 706:Src/usbd_conf.c ****   switch (hal_status)
+ 1035              		.loc 1 706 3 view .LVU232
+ 1036 0000 0328     		cmp	r0, #3
+ 1037 0002 05D8     		bhi	.L82
+ 1038 0004 DFE800F0 		tbb	[pc, r0]
+ 1039              	.L78:
+ 1040 0008 05       		.byte	(.L76-.L78)/2
+ 1041 0009 04       		.byte	(.L82-.L78)/2
+ 1042 000a 02       		.byte	(.L79-.L78)/2
+ 1043 000b 05       		.byte	(.L76-.L78)/2
+ 1044              		.p2align 1
+ 1045              	.L79:
+ 707:Src/usbd_conf.c ****   {
+ 708:Src/usbd_conf.c ****     case HAL_OK :
+ 709:Src/usbd_conf.c ****       usb_status = USBD_OK;
+ 710:Src/usbd_conf.c ****     break;
+ 711:Src/usbd_conf.c ****     case HAL_ERROR :
+ 712:Src/usbd_conf.c ****       usb_status = USBD_FAIL;
+ 713:Src/usbd_conf.c ****     break;
+ 714:Src/usbd_conf.c ****     case HAL_BUSY :
+ 715:Src/usbd_conf.c ****       usb_status = USBD_BUSY;
+ 1046              		.loc 1 715 7 view .LVU233
+ 1047              	.LVL93:
+ 716:Src/usbd_conf.c ****     break;
+ 1048              		.loc 1 716 5 view .LVU234
+ 715:Src/usbd_conf.c ****     break;
+ 1049              		.loc 1 715 18 is_stmt 0 view .LVU235
+ 1050 000c 0120     		movs	r0, #1
+ 1051              	.LVL94:
+ 1052              		.loc 1 716 5 view .LVU236
+ 1053 000e 7047     		bx	lr
+ 1054              	.LVL95:
+ 1055              	.L82:
+ 712:Src/usbd_conf.c ****     break;
+ARM GAS  /tmp/ccYSK4Hu.s 			page 33
+
+
+ 1056              		.loc 1 712 18 view .LVU237
+ 1057 0010 0320     		movs	r0, #3
+ 1058              	.LVL96:
+ 1059              	.L76:
+ 717:Src/usbd_conf.c ****     case HAL_TIMEOUT :
+ 718:Src/usbd_conf.c ****       usb_status = USBD_FAIL;
+ 719:Src/usbd_conf.c ****     break;
+ 720:Src/usbd_conf.c ****     default :
+ 721:Src/usbd_conf.c ****       usb_status = USBD_FAIL;
+ 722:Src/usbd_conf.c ****     break;
+ 723:Src/usbd_conf.c ****   }
+ 724:Src/usbd_conf.c ****   return usb_status;
+ 1060              		.loc 1 724 3 is_stmt 1 view .LVU238
+ 725:Src/usbd_conf.c **** }
+ 1061              		.loc 1 725 1 is_stmt 0 view .LVU239
+ 1062 0012 7047     		bx	lr
+ 1063              		.cfi_endproc
+ 1064              	.LFE169:
+ 1066              		.section	.text.USBD_LL_DeInit,"ax",%progbits
+ 1067              		.align	1
+ 1068              		.global	USBD_LL_DeInit
+ 1069              		.syntax unified
+ 1070              		.thumb
+ 1071              		.thumb_func
+ 1073              	USBD_LL_DeInit:
+ 1074              	.LVL97:
+ 1075              	.LFB152:
+ 388:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1076              		.loc 1 388 1 is_stmt 1 view -0
+ 1077              		.cfi_startproc
+ 1078              		@ args = 0, pretend = 0, frame = 0
+ 1079              		@ frame_needed = 0, uses_anonymous_args = 0
+ 388:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1080              		.loc 1 388 1 is_stmt 0 view .LVU241
+ 1081 0000 08B5     		push	{r3, lr}
+ 1082              	.LCFI20:
+ 1083              		.cfi_def_cfa_offset 8
+ 1084              		.cfi_offset 3, -8
+ 1085              		.cfi_offset 14, -4
+ 389:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1086              		.loc 1 389 3 is_stmt 1 view .LVU242
+ 1087              	.LVL98:
+ 390:Src/usbd_conf.c **** 
+ 1088              		.loc 1 390 3 view .LVU243
+ 392:Src/usbd_conf.c **** 
+ 1089              		.loc 1 392 3 view .LVU244
+ 392:Src/usbd_conf.c **** 
+ 1090              		.loc 1 392 16 is_stmt 0 view .LVU245
+ 1091 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1092              	.LVL99:
+ 392:Src/usbd_conf.c **** 
+ 1093              		.loc 1 392 16 view .LVU246
+ 1094 0006 FFF7FEFF 		bl	HAL_PCD_DeInit
+ 1095              	.LVL100:
+ 394:Src/usbd_conf.c **** 
+ 1096              		.loc 1 394 3 is_stmt 1 view .LVU247
+ 394:Src/usbd_conf.c **** 
+ARM GAS  /tmp/ccYSK4Hu.s 			page 34
+
+
+ 1097              		.loc 1 394 17 is_stmt 0 view .LVU248
+ 1098 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1099              	.LVL101:
+ 396:Src/usbd_conf.c **** }
+ 1100              		.loc 1 396 3 is_stmt 1 view .LVU249
+ 397:Src/usbd_conf.c **** 
+ 1101              		.loc 1 397 1 is_stmt 0 view .LVU250
+ 1102 000e 08BD     		pop	{r3, pc}
+ 1103              		.cfi_endproc
+ 1104              	.LFE152:
+ 1106              		.section	.text.USBD_LL_Start,"ax",%progbits
+ 1107              		.align	1
+ 1108              		.global	USBD_LL_Start
+ 1109              		.syntax unified
+ 1110              		.thumb
+ 1111              		.thumb_func
+ 1113              	USBD_LL_Start:
+ 1114              	.LVL102:
+ 1115              	.LFB153:
+ 405:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1116              		.loc 1 405 1 is_stmt 1 view -0
+ 1117              		.cfi_startproc
+ 1118              		@ args = 0, pretend = 0, frame = 0
+ 1119              		@ frame_needed = 0, uses_anonymous_args = 0
+ 405:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1120              		.loc 1 405 1 is_stmt 0 view .LVU252
+ 1121 0000 08B5     		push	{r3, lr}
+ 1122              	.LCFI21:
+ 1123              		.cfi_def_cfa_offset 8
+ 1124              		.cfi_offset 3, -8
+ 1125              		.cfi_offset 14, -4
+ 406:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1126              		.loc 1 406 3 is_stmt 1 view .LVU253
+ 1127              	.LVL103:
+ 407:Src/usbd_conf.c **** 
+ 1128              		.loc 1 407 3 view .LVU254
+ 409:Src/usbd_conf.c **** 
+ 1129              		.loc 1 409 3 view .LVU255
+ 409:Src/usbd_conf.c **** 
+ 1130              		.loc 1 409 16 is_stmt 0 view .LVU256
+ 1131 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1132              	.LVL104:
+ 409:Src/usbd_conf.c **** 
+ 1133              		.loc 1 409 16 view .LVU257
+ 1134 0006 FFF7FEFF 		bl	HAL_PCD_Start
+ 1135              	.LVL105:
+ 411:Src/usbd_conf.c **** 
+ 1136              		.loc 1 411 3 is_stmt 1 view .LVU258
+ 411:Src/usbd_conf.c **** 
+ 1137              		.loc 1 411 17 is_stmt 0 view .LVU259
+ 1138 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1139              	.LVL106:
+ 413:Src/usbd_conf.c **** }
+ 1140              		.loc 1 413 3 is_stmt 1 view .LVU260
+ 414:Src/usbd_conf.c **** 
+ 1141              		.loc 1 414 1 is_stmt 0 view .LVU261
+ 1142 000e 08BD     		pop	{r3, pc}
+ARM GAS  /tmp/ccYSK4Hu.s 			page 35
+
+
+ 1143              		.cfi_endproc
+ 1144              	.LFE153:
+ 1146              		.section	.text.USBD_LL_Stop,"ax",%progbits
+ 1147              		.align	1
+ 1148              		.global	USBD_LL_Stop
+ 1149              		.syntax unified
+ 1150              		.thumb
+ 1151              		.thumb_func
+ 1153              	USBD_LL_Stop:
+ 1154              	.LVL107:
+ 1155              	.LFB154:
+ 422:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1156              		.loc 1 422 1 is_stmt 1 view -0
+ 1157              		.cfi_startproc
+ 1158              		@ args = 0, pretend = 0, frame = 0
+ 1159              		@ frame_needed = 0, uses_anonymous_args = 0
+ 422:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1160              		.loc 1 422 1 is_stmt 0 view .LVU263
+ 1161 0000 08B5     		push	{r3, lr}
+ 1162              	.LCFI22:
+ 1163              		.cfi_def_cfa_offset 8
+ 1164              		.cfi_offset 3, -8
+ 1165              		.cfi_offset 14, -4
+ 423:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1166              		.loc 1 423 3 is_stmt 1 view .LVU264
+ 1167              	.LVL108:
+ 424:Src/usbd_conf.c **** 
+ 1168              		.loc 1 424 3 view .LVU265
+ 426:Src/usbd_conf.c **** 
+ 1169              		.loc 1 426 3 view .LVU266
+ 426:Src/usbd_conf.c **** 
+ 1170              		.loc 1 426 16 is_stmt 0 view .LVU267
+ 1171 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1172              	.LVL109:
+ 426:Src/usbd_conf.c **** 
+ 1173              		.loc 1 426 16 view .LVU268
+ 1174 0006 FFF7FEFF 		bl	HAL_PCD_Stop
+ 1175              	.LVL110:
+ 428:Src/usbd_conf.c **** 
+ 1176              		.loc 1 428 3 is_stmt 1 view .LVU269
+ 428:Src/usbd_conf.c **** 
+ 1177              		.loc 1 428 17 is_stmt 0 view .LVU270
+ 1178 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1179              	.LVL111:
+ 430:Src/usbd_conf.c **** }
+ 1180              		.loc 1 430 3 is_stmt 1 view .LVU271
+ 431:Src/usbd_conf.c **** 
+ 1181              		.loc 1 431 1 is_stmt 0 view .LVU272
+ 1182 000e 08BD     		pop	{r3, pc}
+ 1183              		.cfi_endproc
+ 1184              	.LFE154:
+ 1186              		.section	.text.USBD_LL_OpenEP,"ax",%progbits
+ 1187              		.align	1
+ 1188              		.global	USBD_LL_OpenEP
+ 1189              		.syntax unified
+ 1190              		.thumb
+ 1191              		.thumb_func
+ARM GAS  /tmp/ccYSK4Hu.s 			page 36
+
+
+ 1193              	USBD_LL_OpenEP:
+ 1194              	.LVL112:
+ 1195              	.LFB155:
+ 442:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1196              		.loc 1 442 1 is_stmt 1 view -0
+ 1197              		.cfi_startproc
+ 1198              		@ args = 0, pretend = 0, frame = 0
+ 1199              		@ frame_needed = 0, uses_anonymous_args = 0
+ 442:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1200              		.loc 1 442 1 is_stmt 0 view .LVU274
+ 1201 0000 08B5     		push	{r3, lr}
+ 1202              	.LCFI23:
+ 1203              		.cfi_def_cfa_offset 8
+ 1204              		.cfi_offset 3, -8
+ 1205              		.cfi_offset 14, -4
+ 1206 0002 9446     		mov	ip, r2
+ 1207 0004 1A46     		mov	r2, r3
+ 1208              	.LVL113:
+ 443:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1209              		.loc 1 443 3 is_stmt 1 view .LVU275
+ 444:Src/usbd_conf.c **** 
+ 1210              		.loc 1 444 3 view .LVU276
+ 446:Src/usbd_conf.c **** 
+ 1211              		.loc 1 446 3 view .LVU277
+ 446:Src/usbd_conf.c **** 
+ 1212              		.loc 1 446 16 is_stmt 0 view .LVU278
+ 1213 0006 6346     		mov	r3, ip
+ 1214              	.LVL114:
+ 446:Src/usbd_conf.c **** 
+ 1215              		.loc 1 446 16 view .LVU279
+ 1216 0008 D0F8C802 		ldr	r0, [r0, #712]
+ 1217              	.LVL115:
+ 446:Src/usbd_conf.c **** 
+ 1218              		.loc 1 446 16 view .LVU280
+ 1219 000c FFF7FEFF 		bl	HAL_PCD_EP_Open
+ 1220              	.LVL116:
+ 448:Src/usbd_conf.c **** 
+ 1221              		.loc 1 448 3 is_stmt 1 view .LVU281
+ 448:Src/usbd_conf.c **** 
+ 1222              		.loc 1 448 17 is_stmt 0 view .LVU282
+ 1223 0010 FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1224              	.LVL117:
+ 450:Src/usbd_conf.c **** }
+ 1225              		.loc 1 450 3 is_stmt 1 view .LVU283
+ 451:Src/usbd_conf.c **** 
+ 1226              		.loc 1 451 1 is_stmt 0 view .LVU284
+ 1227 0014 08BD     		pop	{r3, pc}
+ 1228              		.cfi_endproc
+ 1229              	.LFE155:
+ 1231              		.section	.text.USBD_LL_CloseEP,"ax",%progbits
+ 1232              		.align	1
+ 1233              		.global	USBD_LL_CloseEP
+ 1234              		.syntax unified
+ 1235              		.thumb
+ 1236              		.thumb_func
+ 1238              	USBD_LL_CloseEP:
+ 1239              	.LVL118:
+ARM GAS  /tmp/ccYSK4Hu.s 			page 37
+
+
+ 1240              	.LFB156:
+ 460:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1241              		.loc 1 460 1 is_stmt 1 view -0
+ 1242              		.cfi_startproc
+ 1243              		@ args = 0, pretend = 0, frame = 0
+ 1244              		@ frame_needed = 0, uses_anonymous_args = 0
+ 460:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1245              		.loc 1 460 1 is_stmt 0 view .LVU286
+ 1246 0000 08B5     		push	{r3, lr}
+ 1247              	.LCFI24:
+ 1248              		.cfi_def_cfa_offset 8
+ 1249              		.cfi_offset 3, -8
+ 1250              		.cfi_offset 14, -4
+ 461:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1251              		.loc 1 461 3 is_stmt 1 view .LVU287
+ 1252              	.LVL119:
+ 462:Src/usbd_conf.c **** 
+ 1253              		.loc 1 462 3 view .LVU288
+ 464:Src/usbd_conf.c **** 
+ 1254              		.loc 1 464 3 view .LVU289
+ 464:Src/usbd_conf.c **** 
+ 1255              		.loc 1 464 16 is_stmt 0 view .LVU290
+ 1256 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1257              	.LVL120:
+ 464:Src/usbd_conf.c **** 
+ 1258              		.loc 1 464 16 view .LVU291
+ 1259 0006 FFF7FEFF 		bl	HAL_PCD_EP_Close
+ 1260              	.LVL121:
+ 466:Src/usbd_conf.c **** 
+ 1261              		.loc 1 466 3 is_stmt 1 view .LVU292
+ 466:Src/usbd_conf.c **** 
+ 1262              		.loc 1 466 17 is_stmt 0 view .LVU293
+ 1263 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1264              	.LVL122:
+ 468:Src/usbd_conf.c **** }
+ 1265              		.loc 1 468 3 is_stmt 1 view .LVU294
+ 469:Src/usbd_conf.c **** 
+ 1266              		.loc 1 469 1 is_stmt 0 view .LVU295
+ 1267 000e 08BD     		pop	{r3, pc}
+ 1268              		.cfi_endproc
+ 1269              	.LFE156:
+ 1271              		.section	.text.USBD_LL_FlushEP,"ax",%progbits
+ 1272              		.align	1
+ 1273              		.global	USBD_LL_FlushEP
+ 1274              		.syntax unified
+ 1275              		.thumb
+ 1276              		.thumb_func
+ 1278              	USBD_LL_FlushEP:
+ 1279              	.LVL123:
+ 1280              	.LFB157:
+ 478:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1281              		.loc 1 478 1 is_stmt 1 view -0
+ 1282              		.cfi_startproc
+ 1283              		@ args = 0, pretend = 0, frame = 0
+ 1284              		@ frame_needed = 0, uses_anonymous_args = 0
+ 478:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1285              		.loc 1 478 1 is_stmt 0 view .LVU297
+ARM GAS  /tmp/ccYSK4Hu.s 			page 38
+
+
+ 1286 0000 08B5     		push	{r3, lr}
+ 1287              	.LCFI25:
+ 1288              		.cfi_def_cfa_offset 8
+ 1289              		.cfi_offset 3, -8
+ 1290              		.cfi_offset 14, -4
+ 479:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1291              		.loc 1 479 3 is_stmt 1 view .LVU298
+ 1292              	.LVL124:
+ 480:Src/usbd_conf.c **** 
+ 1293              		.loc 1 480 3 view .LVU299
+ 482:Src/usbd_conf.c **** 
+ 1294              		.loc 1 482 3 view .LVU300
+ 482:Src/usbd_conf.c **** 
+ 1295              		.loc 1 482 16 is_stmt 0 view .LVU301
+ 1296 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1297              	.LVL125:
+ 482:Src/usbd_conf.c **** 
+ 1298              		.loc 1 482 16 view .LVU302
+ 1299 0006 FFF7FEFF 		bl	HAL_PCD_EP_Flush
+ 1300              	.LVL126:
+ 484:Src/usbd_conf.c **** 
+ 1301              		.loc 1 484 3 is_stmt 1 view .LVU303
+ 484:Src/usbd_conf.c **** 
+ 1302              		.loc 1 484 17 is_stmt 0 view .LVU304
+ 1303 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1304              	.LVL127:
+ 486:Src/usbd_conf.c **** }
+ 1305              		.loc 1 486 3 is_stmt 1 view .LVU305
+ 487:Src/usbd_conf.c **** 
+ 1306              		.loc 1 487 1 is_stmt 0 view .LVU306
+ 1307 000e 08BD     		pop	{r3, pc}
+ 1308              		.cfi_endproc
+ 1309              	.LFE157:
+ 1311              		.section	.text.USBD_LL_StallEP,"ax",%progbits
+ 1312              		.align	1
+ 1313              		.global	USBD_LL_StallEP
+ 1314              		.syntax unified
+ 1315              		.thumb
+ 1316              		.thumb_func
+ 1318              	USBD_LL_StallEP:
+ 1319              	.LVL128:
+ 1320              	.LFB158:
+ 496:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1321              		.loc 1 496 1 is_stmt 1 view -0
+ 1322              		.cfi_startproc
+ 1323              		@ args = 0, pretend = 0, frame = 0
+ 1324              		@ frame_needed = 0, uses_anonymous_args = 0
+ 496:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1325              		.loc 1 496 1 is_stmt 0 view .LVU308
+ 1326 0000 08B5     		push	{r3, lr}
+ 1327              	.LCFI26:
+ 1328              		.cfi_def_cfa_offset 8
+ 1329              		.cfi_offset 3, -8
+ 1330              		.cfi_offset 14, -4
+ 497:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1331              		.loc 1 497 3 is_stmt 1 view .LVU309
+ 1332              	.LVL129:
+ARM GAS  /tmp/ccYSK4Hu.s 			page 39
+
+
+ 498:Src/usbd_conf.c **** 
+ 1333              		.loc 1 498 3 view .LVU310
+ 500:Src/usbd_conf.c **** 
+ 1334              		.loc 1 500 3 view .LVU311
+ 500:Src/usbd_conf.c **** 
+ 1335              		.loc 1 500 16 is_stmt 0 view .LVU312
+ 1336 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1337              	.LVL130:
+ 500:Src/usbd_conf.c **** 
+ 1338              		.loc 1 500 16 view .LVU313
+ 1339 0006 FFF7FEFF 		bl	HAL_PCD_EP_SetStall
+ 1340              	.LVL131:
+ 502:Src/usbd_conf.c **** 
+ 1341              		.loc 1 502 3 is_stmt 1 view .LVU314
+ 502:Src/usbd_conf.c **** 
+ 1342              		.loc 1 502 17 is_stmt 0 view .LVU315
+ 1343 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1344              	.LVL132:
+ 504:Src/usbd_conf.c **** }
+ 1345              		.loc 1 504 3 is_stmt 1 view .LVU316
+ 505:Src/usbd_conf.c **** 
+ 1346              		.loc 1 505 1 is_stmt 0 view .LVU317
+ 1347 000e 08BD     		pop	{r3, pc}
+ 1348              		.cfi_endproc
+ 1349              	.LFE158:
+ 1351              		.section	.text.USBD_LL_ClearStallEP,"ax",%progbits
+ 1352              		.align	1
+ 1353              		.global	USBD_LL_ClearStallEP
+ 1354              		.syntax unified
+ 1355              		.thumb
+ 1356              		.thumb_func
+ 1358              	USBD_LL_ClearStallEP:
+ 1359              	.LVL133:
+ 1360              	.LFB159:
+ 514:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1361              		.loc 1 514 1 is_stmt 1 view -0
+ 1362              		.cfi_startproc
+ 1363              		@ args = 0, pretend = 0, frame = 0
+ 1364              		@ frame_needed = 0, uses_anonymous_args = 0
+ 514:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1365              		.loc 1 514 1 is_stmt 0 view .LVU319
+ 1366 0000 08B5     		push	{r3, lr}
+ 1367              	.LCFI27:
+ 1368              		.cfi_def_cfa_offset 8
+ 1369              		.cfi_offset 3, -8
+ 1370              		.cfi_offset 14, -4
+ 515:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1371              		.loc 1 515 3 is_stmt 1 view .LVU320
+ 1372              	.LVL134:
+ 516:Src/usbd_conf.c **** 
+ 1373              		.loc 1 516 3 view .LVU321
+ 518:Src/usbd_conf.c **** 
+ 1374              		.loc 1 518 3 view .LVU322
+ 518:Src/usbd_conf.c **** 
+ 1375              		.loc 1 518 16 is_stmt 0 view .LVU323
+ 1376 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1377              	.LVL135:
+ARM GAS  /tmp/ccYSK4Hu.s 			page 40
+
+
+ 518:Src/usbd_conf.c **** 
+ 1378              		.loc 1 518 16 view .LVU324
+ 1379 0006 FFF7FEFF 		bl	HAL_PCD_EP_ClrStall
+ 1380              	.LVL136:
+ 520:Src/usbd_conf.c **** 
+ 1381              		.loc 1 520 3 is_stmt 1 view .LVU325
+ 520:Src/usbd_conf.c **** 
+ 1382              		.loc 1 520 17 is_stmt 0 view .LVU326
+ 1383 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1384              	.LVL137:
+ 522:Src/usbd_conf.c **** }
+ 1385              		.loc 1 522 3 is_stmt 1 view .LVU327
+ 523:Src/usbd_conf.c **** 
+ 1386              		.loc 1 523 1 is_stmt 0 view .LVU328
+ 1387 000e 08BD     		pop	{r3, pc}
+ 1388              		.cfi_endproc
+ 1389              	.LFE159:
+ 1391              		.section	.text.USBD_LL_SetUSBAddress,"ax",%progbits
+ 1392              		.align	1
+ 1393              		.global	USBD_LL_SetUSBAddress
+ 1394              		.syntax unified
+ 1395              		.thumb
+ 1396              		.thumb_func
+ 1398              	USBD_LL_SetUSBAddress:
+ 1399              	.LVL138:
+ 1400              	.LFB161:
+ 552:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1401              		.loc 1 552 1 is_stmt 1 view -0
+ 1402              		.cfi_startproc
+ 1403              		@ args = 0, pretend = 0, frame = 0
+ 1404              		@ frame_needed = 0, uses_anonymous_args = 0
+ 552:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1405              		.loc 1 552 1 is_stmt 0 view .LVU330
+ 1406 0000 08B5     		push	{r3, lr}
+ 1407              	.LCFI28:
+ 1408              		.cfi_def_cfa_offset 8
+ 1409              		.cfi_offset 3, -8
+ 1410              		.cfi_offset 14, -4
+ 553:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1411              		.loc 1 553 3 is_stmt 1 view .LVU331
+ 1412              	.LVL139:
+ 554:Src/usbd_conf.c **** 
+ 1413              		.loc 1 554 3 view .LVU332
+ 556:Src/usbd_conf.c **** 
+ 1414              		.loc 1 556 3 view .LVU333
+ 556:Src/usbd_conf.c **** 
+ 1415              		.loc 1 556 16 is_stmt 0 view .LVU334
+ 1416 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1417              	.LVL140:
+ 556:Src/usbd_conf.c **** 
+ 1418              		.loc 1 556 16 view .LVU335
+ 1419 0006 FFF7FEFF 		bl	HAL_PCD_SetAddress
+ 1420              	.LVL141:
+ 558:Src/usbd_conf.c **** 
+ 1421              		.loc 1 558 3 is_stmt 1 view .LVU336
+ 558:Src/usbd_conf.c **** 
+ 1422              		.loc 1 558 17 is_stmt 0 view .LVU337
+ARM GAS  /tmp/ccYSK4Hu.s 			page 41
+
+
+ 1423 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1424              	.LVL142:
+ 560:Src/usbd_conf.c **** }
+ 1425              		.loc 1 560 3 is_stmt 1 view .LVU338
+ 561:Src/usbd_conf.c **** 
+ 1426              		.loc 1 561 1 is_stmt 0 view .LVU339
+ 1427 000e 08BD     		pop	{r3, pc}
+ 1428              		.cfi_endproc
+ 1429              	.LFE161:
+ 1431              		.section	.text.USBD_LL_Transmit,"ax",%progbits
+ 1432              		.align	1
+ 1433              		.global	USBD_LL_Transmit
+ 1434              		.syntax unified
+ 1435              		.thumb
+ 1436              		.thumb_func
+ 1438              	USBD_LL_Transmit:
+ 1439              	.LVL143:
+ 1440              	.LFB162:
+ 572:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1441              		.loc 1 572 1 is_stmt 1 view -0
+ 1442              		.cfi_startproc
+ 1443              		@ args = 0, pretend = 0, frame = 0
+ 1444              		@ frame_needed = 0, uses_anonymous_args = 0
+ 572:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1445              		.loc 1 572 1 is_stmt 0 view .LVU341
+ 1446 0000 08B5     		push	{r3, lr}
+ 1447              	.LCFI29:
+ 1448              		.cfi_def_cfa_offset 8
+ 1449              		.cfi_offset 3, -8
+ 1450              		.cfi_offset 14, -4
+ 573:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1451              		.loc 1 573 3 is_stmt 1 view .LVU342
+ 1452              	.LVL144:
+ 574:Src/usbd_conf.c **** 
+ 1453              		.loc 1 574 3 view .LVU343
+ 576:Src/usbd_conf.c **** 
+ 1454              		.loc 1 576 3 view .LVU344
+ 576:Src/usbd_conf.c **** 
+ 1455              		.loc 1 576 16 is_stmt 0 view .LVU345
+ 1456 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1457              	.LVL145:
+ 576:Src/usbd_conf.c **** 
+ 1458              		.loc 1 576 16 view .LVU346
+ 1459 0006 FFF7FEFF 		bl	HAL_PCD_EP_Transmit
+ 1460              	.LVL146:
+ 578:Src/usbd_conf.c **** 
+ 1461              		.loc 1 578 3 is_stmt 1 view .LVU347
+ 578:Src/usbd_conf.c **** 
+ 1462              		.loc 1 578 17 is_stmt 0 view .LVU348
+ 1463 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1464              	.LVL147:
+ 580:Src/usbd_conf.c **** }
+ 1465              		.loc 1 580 3 is_stmt 1 view .LVU349
+ 581:Src/usbd_conf.c **** 
+ 1466              		.loc 1 581 1 is_stmt 0 view .LVU350
+ 1467 000e 08BD     		pop	{r3, pc}
+ 1468              		.cfi_endproc
+ARM GAS  /tmp/ccYSK4Hu.s 			page 42
+
+
+ 1469              	.LFE162:
+ 1471              		.section	.text.USBD_LL_PrepareReceive,"ax",%progbits
+ 1472              		.align	1
+ 1473              		.global	USBD_LL_PrepareReceive
+ 1474              		.syntax unified
+ 1475              		.thumb
+ 1476              		.thumb_func
+ 1478              	USBD_LL_PrepareReceive:
+ 1479              	.LVL148:
+ 1480              	.LFB163:
+ 592:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1481              		.loc 1 592 1 is_stmt 1 view -0
+ 1482              		.cfi_startproc
+ 1483              		@ args = 0, pretend = 0, frame = 0
+ 1484              		@ frame_needed = 0, uses_anonymous_args = 0
+ 592:Src/usbd_conf.c ****   HAL_StatusTypeDef hal_status = HAL_OK;
+ 1485              		.loc 1 592 1 is_stmt 0 view .LVU352
+ 1486 0000 08B5     		push	{r3, lr}
+ 1487              	.LCFI30:
+ 1488              		.cfi_def_cfa_offset 8
+ 1489              		.cfi_offset 3, -8
+ 1490              		.cfi_offset 14, -4
+ 593:Src/usbd_conf.c ****   USBD_StatusTypeDef usb_status = USBD_OK;
+ 1491              		.loc 1 593 3 is_stmt 1 view .LVU353
+ 1492              	.LVL149:
+ 594:Src/usbd_conf.c **** 
+ 1493              		.loc 1 594 3 view .LVU354
+ 596:Src/usbd_conf.c **** 
+ 1494              		.loc 1 596 3 view .LVU355
+ 596:Src/usbd_conf.c **** 
+ 1495              		.loc 1 596 16 is_stmt 0 view .LVU356
+ 1496 0002 D0F8C802 		ldr	r0, [r0, #712]
+ 1497              	.LVL150:
+ 596:Src/usbd_conf.c **** 
+ 1498              		.loc 1 596 16 view .LVU357
+ 1499 0006 FFF7FEFF 		bl	HAL_PCD_EP_Receive
+ 1500              	.LVL151:
+ 598:Src/usbd_conf.c **** 
+ 1501              		.loc 1 598 3 is_stmt 1 view .LVU358
+ 598:Src/usbd_conf.c **** 
+ 1502              		.loc 1 598 17 is_stmt 0 view .LVU359
+ 1503 000a FFF7FEFF 		bl	USBD_Get_USB_Status
+ 1504              	.LVL152:
+ 600:Src/usbd_conf.c **** }
+ 1505              		.loc 1 600 3 is_stmt 1 view .LVU360
+ 601:Src/usbd_conf.c **** 
+ 1506              		.loc 1 601 1 is_stmt 0 view .LVU361
+ 1507 000e 08BD     		pop	{r3, pc}
+ 1508              		.cfi_endproc
+ 1509              	.LFE163:
+ 1511              		.section	.bss.mem.0,"aw",%nobits
+ 1512              		.align	2
+ 1515              	mem.0:
+ 1516 0000 00000000 		.space	544
+ 1516      00000000 
+ 1516      00000000 
+ 1516      00000000 
+ARM GAS  /tmp/ccYSK4Hu.s 			page 43
+
+
+ 1516      00000000 
+ 1517              		.global	hpcd_USB_OTG_FS
+ 1518              		.section	.bss.hpcd_USB_OTG_FS,"aw",%nobits
+ 1519              		.align	2
+ 1522              	hpcd_USB_OTG_FS:
+ 1523 0000 00000000 		.space	1252
+ 1523      00000000 
+ 1523      00000000 
+ 1523      00000000 
+ 1523      00000000 
+ 1524              		.text
+ 1525              	.Letext0:
+ 1526              		.file 2 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 1527              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 1528              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 1529              		.file 5 "Drivers/CMSIS/Include/core_cm4.h"
+ 1530              		.file 6 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h"
+ 1531              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 1532              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h"
+ 1533              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 1534              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h"
+ 1535              		.file 11 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h"
+ 1536              		.file 12 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h"
+ 1537              		.file 13 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h"
+ 1538              		.file 14 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h"
+ 1539              		.file 15 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
+ 1540              		.file 16 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h"
+ 1541              		.file 17 "<built-in>"
+ARM GAS  /tmp/ccYSK4Hu.s 			page 44
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usbd_conf.c
+     /tmp/ccYSK4Hu.s:21     .text.HAL_PCD_MspInit:00000000 $t
+     /tmp/ccYSK4Hu.s:27     .text.HAL_PCD_MspInit:00000000 HAL_PCD_MspInit
+     /tmp/ccYSK4Hu.s:182    .text.HAL_PCD_MspInit:000000a0 $d
+     /tmp/ccYSK4Hu.s:188    .text.HAL_PCD_MspDeInit:00000000 $t
+     /tmp/ccYSK4Hu.s:194    .text.HAL_PCD_MspDeInit:00000000 HAL_PCD_MspDeInit
+     /tmp/ccYSK4Hu.s:240    .text.HAL_PCD_MspDeInit:00000028 $d
+     /tmp/ccYSK4Hu.s:246    .text.HAL_PCD_SetupStageCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:252    .text.HAL_PCD_SetupStageCallback:00000000 HAL_PCD_SetupStageCallback
+     /tmp/ccYSK4Hu.s:278    .text.HAL_PCD_DataOutStageCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:284    .text.HAL_PCD_DataOutStageCallback:00000000 HAL_PCD_DataOutStageCallback
+     /tmp/ccYSK4Hu.s:312    .text.HAL_PCD_DataInStageCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:318    .text.HAL_PCD_DataInStageCallback:00000000 HAL_PCD_DataInStageCallback
+     /tmp/ccYSK4Hu.s:346    .text.HAL_PCD_SOFCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:352    .text.HAL_PCD_SOFCallback:00000000 HAL_PCD_SOFCallback
+     /tmp/ccYSK4Hu.s:377    .text.HAL_PCD_ResetCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:383    .text.HAL_PCD_ResetCallback:00000000 HAL_PCD_ResetCallback
+     /tmp/ccYSK4Hu.s:435    .text.HAL_PCD_SuspendCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:441    .text.HAL_PCD_SuspendCallback:00000000 HAL_PCD_SuspendCallback
+     /tmp/ccYSK4Hu.s:486    .text.HAL_PCD_SuspendCallback:0000002c $d
+     /tmp/ccYSK4Hu.s:491    .text.HAL_PCD_ResumeCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:497    .text.HAL_PCD_ResumeCallback:00000000 HAL_PCD_ResumeCallback
+     /tmp/ccYSK4Hu.s:522    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:528    .text.HAL_PCD_ISOOUTIncompleteCallback:00000000 HAL_PCD_ISOOUTIncompleteCallback
+     /tmp/ccYSK4Hu.s:553    .text.HAL_PCD_ISOINIncompleteCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:559    .text.HAL_PCD_ISOINIncompleteCallback:00000000 HAL_PCD_ISOINIncompleteCallback
+     /tmp/ccYSK4Hu.s:584    .text.HAL_PCD_ConnectCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:590    .text.HAL_PCD_ConnectCallback:00000000 HAL_PCD_ConnectCallback
+     /tmp/ccYSK4Hu.s:615    .text.HAL_PCD_DisconnectCallback:00000000 $t
+     /tmp/ccYSK4Hu.s:621    .text.HAL_PCD_DisconnectCallback:00000000 HAL_PCD_DisconnectCallback
+     /tmp/ccYSK4Hu.s:646    .text.USBD_LL_Init:00000000 $t
+     /tmp/ccYSK4Hu.s:652    .text.USBD_LL_Init:00000000 USBD_LL_Init
+     /tmp/ccYSK4Hu.s:760    .text.USBD_LL_Init:00000060 $d
+     /tmp/ccYSK4Hu.s:1522   .bss.hpcd_USB_OTG_FS:00000000 hpcd_USB_OTG_FS
+     /tmp/ccYSK4Hu.s:765    .text.USBD_LL_IsStallEP:00000000 $t
+     /tmp/ccYSK4Hu.s:771    .text.USBD_LL_IsStallEP:00000000 USBD_LL_IsStallEP
+     /tmp/ccYSK4Hu.s:819    .text.USBD_LL_GetRxDataSize:00000000 $t
+     /tmp/ccYSK4Hu.s:825    .text.USBD_LL_GetRxDataSize:00000000 USBD_LL_GetRxDataSize
+     /tmp/ccYSK4Hu.s:851    .text.HAL_PCDEx_LPM_Callback:00000000 $t
+     /tmp/ccYSK4Hu.s:857    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
+     /tmp/ccYSK4Hu.s:938    .text.HAL_PCDEx_LPM_Callback:0000005c $d
+     /tmp/ccYSK4Hu.s:943    .text.USBD_static_malloc:00000000 $t
+     /tmp/ccYSK4Hu.s:949    .text.USBD_static_malloc:00000000 USBD_static_malloc
+     /tmp/ccYSK4Hu.s:967    .text.USBD_static_malloc:00000004 $d
+     /tmp/ccYSK4Hu.s:1515   .bss.mem.0:00000000 mem.0
+     /tmp/ccYSK4Hu.s:972    .text.USBD_static_free:00000000 $t
+     /tmp/ccYSK4Hu.s:978    .text.USBD_static_free:00000000 USBD_static_free
+     /tmp/ccYSK4Hu.s:992    .text.USBD_LL_Delay:00000000 $t
+     /tmp/ccYSK4Hu.s:998    .text.USBD_LL_Delay:00000000 USBD_LL_Delay
+     /tmp/ccYSK4Hu.s:1020   .text.USBD_Get_USB_Status:00000000 $t
+     /tmp/ccYSK4Hu.s:1026   .text.USBD_Get_USB_Status:00000000 USBD_Get_USB_Status
+     /tmp/ccYSK4Hu.s:1040   .text.USBD_Get_USB_Status:00000008 $d
+     /tmp/ccYSK4Hu.s:1044   .text.USBD_Get_USB_Status:0000000c $t
+     /tmp/ccYSK4Hu.s:1067   .text.USBD_LL_DeInit:00000000 $t
+     /tmp/ccYSK4Hu.s:1073   .text.USBD_LL_DeInit:00000000 USBD_LL_DeInit
+     /tmp/ccYSK4Hu.s:1107   .text.USBD_LL_Start:00000000 $t
+ARM GAS  /tmp/ccYSK4Hu.s 			page 45
+
+
+     /tmp/ccYSK4Hu.s:1113   .text.USBD_LL_Start:00000000 USBD_LL_Start
+     /tmp/ccYSK4Hu.s:1147   .text.USBD_LL_Stop:00000000 $t
+     /tmp/ccYSK4Hu.s:1153   .text.USBD_LL_Stop:00000000 USBD_LL_Stop
+     /tmp/ccYSK4Hu.s:1187   .text.USBD_LL_OpenEP:00000000 $t
+     /tmp/ccYSK4Hu.s:1193   .text.USBD_LL_OpenEP:00000000 USBD_LL_OpenEP
+     /tmp/ccYSK4Hu.s:1232   .text.USBD_LL_CloseEP:00000000 $t
+     /tmp/ccYSK4Hu.s:1238   .text.USBD_LL_CloseEP:00000000 USBD_LL_CloseEP
+     /tmp/ccYSK4Hu.s:1272   .text.USBD_LL_FlushEP:00000000 $t
+     /tmp/ccYSK4Hu.s:1278   .text.USBD_LL_FlushEP:00000000 USBD_LL_FlushEP
+     /tmp/ccYSK4Hu.s:1312   .text.USBD_LL_StallEP:00000000 $t
+     /tmp/ccYSK4Hu.s:1318   .text.USBD_LL_StallEP:00000000 USBD_LL_StallEP
+     /tmp/ccYSK4Hu.s:1352   .text.USBD_LL_ClearStallEP:00000000 $t
+     /tmp/ccYSK4Hu.s:1358   .text.USBD_LL_ClearStallEP:00000000 USBD_LL_ClearStallEP
+     /tmp/ccYSK4Hu.s:1392   .text.USBD_LL_SetUSBAddress:00000000 $t
+     /tmp/ccYSK4Hu.s:1398   .text.USBD_LL_SetUSBAddress:00000000 USBD_LL_SetUSBAddress
+     /tmp/ccYSK4Hu.s:1432   .text.USBD_LL_Transmit:00000000 $t
+     /tmp/ccYSK4Hu.s:1438   .text.USBD_LL_Transmit:00000000 USBD_LL_Transmit
+     /tmp/ccYSK4Hu.s:1472   .text.USBD_LL_PrepareReceive:00000000 $t
+     /tmp/ccYSK4Hu.s:1478   .text.USBD_LL_PrepareReceive:00000000 USBD_LL_PrepareReceive
+     /tmp/ccYSK4Hu.s:1512   .bss.mem.0:00000000 $d
+     /tmp/ccYSK4Hu.s:1519   .bss.hpcd_USB_OTG_FS:00000000 $d
+
+UNDEFINED SYMBOLS
+memset
+HAL_RCCEx_PeriphCLKConfig
+HAL_GPIO_Init
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+Error_Handler
+HAL_GPIO_DeInit
+HAL_NVIC_DisableIRQ
+USBD_LL_SetupStage
+USBD_LL_DataOutStage
+USBD_LL_DataInStage
+USBD_LL_SOF
+USBD_LL_SetSpeed
+USBD_LL_Reset
+USBD_LL_Suspend
+USBD_LL_Resume
+USBD_LL_IsoOUTIncomplete
+USBD_LL_IsoINIncomplete
+USBD_LL_DevConnected
+USBD_LL_DevDisconnected
+HAL_PCD_Init
+HAL_PCDEx_SetRxFiFo
+HAL_PCDEx_SetTxFiFo
+HAL_PCD_EP_GetRxCount
+SystemClock_Config
+HAL_Delay
+HAL_PCD_DeInit
+HAL_PCD_Start
+HAL_PCD_Stop
+HAL_PCD_EP_Open
+HAL_PCD_EP_Close
+HAL_PCD_EP_Flush
+HAL_PCD_EP_SetStall
+HAL_PCD_EP_ClrStall
+ARM GAS  /tmp/ccYSK4Hu.s 			page 46
+
+
+HAL_PCD_SetAddress
+HAL_PCD_EP_Transmit
+HAL_PCD_EP_Receive
