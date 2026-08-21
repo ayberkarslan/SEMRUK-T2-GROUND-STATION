@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccPArJ3U.s 			page 1
+ARM GAS  /tmp/ccBr8N9d.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
   28:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       (+) Prefetch on I-Code
   29:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       (+) 64 cache lines of 128 bits on I-Code
   30:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       (+) 8 cache lines of 128 bits on D-Code
-ARM GAS  /tmp/ccPArJ3U.s 			page 2
+ARM GAS  /tmp/ccBr8N9d.s 			page 2
 
 
   31:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
   85:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   */
   86:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
   87:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** #ifdef HAL_FLASH_MODULE_ENABLED
-ARM GAS  /tmp/ccPArJ3U.s 			page 3
+ARM GAS  /tmp/ccBr8N9d.s 			page 3
 
 
   88:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  142:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****                   ##### Programming operation functions #####
  143:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****  ===============================================================================
  144:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     [..]
-ARM GAS  /tmp/ccPArJ3U.s 			page 4
+ARM GAS  /tmp/ccBr8N9d.s 			page 4
 
 
  145:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     This subsection provides a set of functions allowing to manage the FLASH
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  199:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  200:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     /* If the program operation is completed, disable the PG Bit */
  201:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     FLASH->CR &= (~FLASH_CR_PG);
-ARM GAS  /tmp/ccPArJ3U.s 			page 5
+ARM GAS  /tmp/ccBr8N9d.s 			page 5
 
 
  202:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   }
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  256:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   return status;
  257:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** }
  258:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
-ARM GAS  /tmp/ccPArJ3U.s 			page 6
+ARM GAS  /tmp/ccBr8N9d.s 			page 6
 
 
  259:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** /**
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  313:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  314:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       /* Check if there are still sectors to erase*/
  315:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       if (pFlash.NbSectorsToErase != 0U)
-ARM GAS  /tmp/ccPArJ3U.s 			page 7
+ARM GAS  /tmp/ccBr8N9d.s 			page 7
 
 
  316:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       {
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  370:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     __HAL_FLASH_DISABLE_IT(FLASH_IT_ERR);
  371:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   }
  372:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** }
-ARM GAS  /tmp/ccPArJ3U.s 			page 8
+ARM GAS  /tmp/ccBr8N9d.s 			page 8
 
 
  373:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  427:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  428:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** /**
  429:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @brief  Unlock the FLASH control register access
-ARM GAS  /tmp/ccPArJ3U.s 			page 9
+ARM GAS  /tmp/ccBr8N9d.s 			page 9
 
 
  430:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @retval HAL Status
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  484:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** /**
  485:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @brief  Lock the FLASH Option Control Registers access.
  486:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @retval HAL Status
-ARM GAS  /tmp/ccPArJ3U.s 			page 10
+ARM GAS  /tmp/ccBr8N9d.s 			page 10
 
 
  487:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   */
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  541:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  542:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** /**
  543:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @}
-ARM GAS  /tmp/ccPArJ3U.s 			page 11
+ARM GAS  /tmp/ccBr8N9d.s 			page 11
 
 
  544:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   */
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  598:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  599:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** /**
  600:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @brief  Program a double word (64-bit) at a specified address.
-ARM GAS  /tmp/ccPArJ3U.s 			page 12
+ARM GAS  /tmp/ccBr8N9d.s 			page 12
 
 
  601:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   * @note   This function must be used when the device voltage range is from
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
   57              	.LBI4:
   58              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
    1:Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
-ARM GAS  /tmp/ccPArJ3U.s 			page 13
+ARM GAS  /tmp/ccBr8N9d.s 			page 13
 
 
    2:Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
   56:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __USED                                 __attribute__((used))
   57:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   58:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __WEAK
-ARM GAS  /tmp/ccPArJ3U.s 			page 14
+ARM GAS  /tmp/ccBr8N9d.s 			page 14
 
 
   59:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __WEAK                                 __attribute__((weak))
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  113:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __RESTRICT
  114:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __RESTRICT                             __restrict
  115:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccPArJ3U.s 			page 15
+ARM GAS  /tmp/ccBr8N9d.s 			page 15
 
 
  116:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __COMPILER_BARRIER
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  170:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __INITIAL_SP              __StackTop
  171:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  172:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccPArJ3U.s 			page 16
+ARM GAS  /tmp/ccBr8N9d.s 			page 16
 
 
  173:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __STACK_LIMIT
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  227:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  228:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __NOP()                             __ASM volatile ("nop")
  229:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccPArJ3U.s 			page 17
+ARM GAS  /tmp/ccBr8N9d.s 			page 17
 
 
  230:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
   78 0030 003C0240 		.word	1073888256
   79              		.cfi_endproc
   80              	.LFE146:
-ARM GAS  /tmp/ccPArJ3U.s 			page 18
+ARM GAS  /tmp/ccBr8N9d.s 			page 18
 
 
   82              		.section	.text.FLASH_Program_Word,"ax",%progbits
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  654:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  655:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   *(__IO uint32_t *)Address = Data;
  114              		.loc 1 655 3 is_stmt 1 view .LVU26
-ARM GAS  /tmp/ccPArJ3U.s 			page 19
+ARM GAS  /tmp/ccBr8N9d.s 			page 19
 
 
  115              		.loc 1 655 29 is_stmt 0 view .LVU27
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  149              		.loc 1 677 13 view .LVU34
  150 000c 42F48072 		orr	r2, r2, #256
  151 0010 1A61     		str	r2, [r3, #16]
-ARM GAS  /tmp/ccPArJ3U.s 			page 20
+ARM GAS  /tmp/ccBr8N9d.s 			page 20
 
 
  678:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   FLASH->CR |= FLASH_CR_PG;
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  701:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   CLEAR_BIT(FLASH->CR, FLASH_CR_PSIZE);
  185              		.loc 1 701 3 view .LVU43
  186 0000 064B     		ldr	r3, .L11
-ARM GAS  /tmp/ccPArJ3U.s 			page 21
+ARM GAS  /tmp/ccBr8N9d.s 			page 21
 
 
  187 0002 1A69     		ldr	r2, [r3, #16]
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  230              		.loc 1 714 6 view .LVU56
  231 0004 13F0100F 		tst	r3, #16
  232 0008 07D0     		beq	.L14
-ARM GAS  /tmp/ccPArJ3U.s 			page 22
+ARM GAS  /tmp/ccBr8N9d.s 			page 22
 
 
  715:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   {
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  731:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   {
  732:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     pFlash.ErrorCode |= HAL_FLASH_ERROR_PGP;
  271              		.loc 1 732 5 is_stmt 1 view .LVU71
-ARM GAS  /tmp/ccPArJ3U.s 			page 23
+ARM GAS  /tmp/ccBr8N9d.s 			page 23
 
 
  272              		.loc 1 732 11 is_stmt 0 view .LVU72
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  310              		.loc 1 748 11 is_stmt 0 view .LVU86
  311 0072 0C4A     		ldr	r2, .L20+4
  312 0074 D369     		ldr	r3, [r2, #28]
-ARM GAS  /tmp/ccPArJ3U.s 			page 24
+ARM GAS  /tmp/ccBr8N9d.s 			page 24
 
 
  313              		.loc 1 748 22 view .LVU87
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  355              		.thumb_func
  357              	HAL_FLASH_Program_IT:
  358              	.LVL4:
-ARM GAS  /tmp/ccPArJ3U.s 			page 25
+ARM GAS  /tmp/ccBr8N9d.s 			page 25
 
 
  359              	.LFB135:
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  399              		.loc 1 240 8 is_stmt 1 view .LVU110
  240:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   {
  400              		.loc 1 240 11 is_stmt 0 view .LVU111
-ARM GAS  /tmp/ccPArJ3U.s 			page 26
+ARM GAS  /tmp/ccBr8N9d.s 			page 26
 
 
  401 0034 0129     		cmp	r1, #1
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  442 005a F1E7     		b	.L24
  443              	.L32:
  444              		.align	2
-ARM GAS  /tmp/ccPArJ3U.s 			page 27
+ARM GAS  /tmp/ccBr8N9d.s 			page 27
 
 
  445              	.L31:
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  498              		.thumb_func
  500              	HAL_FLASH_IRQHandler:
  501              	.LFB136:
-ARM GAS  /tmp/ccPArJ3U.s 			page 28
+ARM GAS  /tmp/ccBr8N9d.s 			page 28
 
 
  264:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****   uint32_t addresstmp = 0U;
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  542 0022 FFF7FEFF 		bl	FLASH_SetErrorCode
  543              	.LVL20:
  297:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
-ARM GAS  /tmp/ccPArJ3U.s 			page 29
+ARM GAS  /tmp/ccBr8N9d.s 			page 29
 
 
  544              		.loc 1 297 5 view .LVU145
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  585              	.L44:
  357:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     }
  586              		.loc 1 357 7 view .LVU159
-ARM GAS  /tmp/ccPArJ3U.s 			page 30
+ARM GAS  /tmp/ccBr8N9d.s 			page 30
 
 
  357:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     }
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  628 008e C8E7     		b	.L38
  629              	.LVL27:
  630              	.L48:
-ARM GAS  /tmp/ccPArJ3U.s 			page 31
+ARM GAS  /tmp/ccBr8N9d.s 			page 31
 
 
  285:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     }
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  669              	.LVL31:
  324:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       }
  670              		.loc 1 324 9 is_stmt 1 view .LVU189
-ARM GAS  /tmp/ccPArJ3U.s 			page 32
+ARM GAS  /tmp/ccBr8N9d.s 			page 32
 
 
  671 00b6 217A     		ldrb	r1, [r4, #8]	@ zero_extendqisi2
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  717              		.syntax unified
  718              		.thumb
  719              		.thumb_func
-ARM GAS  /tmp/ccPArJ3U.s 			page 33
+ARM GAS  /tmp/ccBr8N9d.s 			page 33
 
 
  721              	HAL_FLASH_Unlock:
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  761              		.loc 1 449 3 is_stmt 1 view .LVU212
  450:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  762              		.loc 1 450 1 is_stmt 0 view .LVU213
-ARM GAS  /tmp/ccPArJ3U.s 			page 34
+ARM GAS  /tmp/ccBr8N9d.s 			page 34
 
 
  763 0024 7047     		bx	lr
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  814              		.cfi_startproc
  815              		@ args = 0, pretend = 0, frame = 0
  816              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccPArJ3U.s 			page 35
+ARM GAS  /tmp/ccBr8N9d.s 			page 35
 
 
  817              		@ link register save eliminated.
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  861              		.cfi_startproc
  862              		@ args = 0, pretend = 0, frame = 0
  863              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccPArJ3U.s 			page 36
+ARM GAS  /tmp/ccBr8N9d.s 			page 36
 
 
  864              		@ link register save eliminated.
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  913              		.thumb
  914              		.thumb_func
  916              	FLASH_WaitForLastOperation:
-ARM GAS  /tmp/ccPArJ3U.s 			page 37
+ARM GAS  /tmp/ccBr8N9d.s 			page 37
 
 
  917              	.LVL41:
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  957 001a B4F1FF3F 		cmp	r4, #-1
  958 001e F7D0     		beq	.L76
  568:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****       {
-ARM GAS  /tmp/ccPArJ3U.s 			page 38
+ARM GAS  /tmp/ccBr8N9d.s 			page 38
 
 
  959              		.loc 1 568 7 is_stmt 1 view .LVU255
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  999              	.LVL46:
  1000              	.L84:
  590:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     return HAL_ERROR;
-ARM GAS  /tmp/ccPArJ3U.s 			page 39
+ARM GAS  /tmp/ccBr8N9d.s 			page 39
 
 
  1001              		.loc 1 590 5 is_stmt 1 view .LVU270
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  1049 000a 30D0     		beq	.L94
  1050 000c 0446     		mov	r4, r0
  1051 000e 0D46     		mov	r5, r1
-ARM GAS  /tmp/ccPArJ3U.s 			page 40
+ARM GAS  /tmp/ccBr8N9d.s 			page 40
 
 
  1052 0010 1F46     		mov	r7, r3
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  1089              		.loc 1 198 5 is_stmt 1 view .LVU295
  198:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c **** 
  1090              		.loc 1 198 14 is_stmt 0 view .LVU296
-ARM GAS  /tmp/ccPArJ3U.s 			page 41
+ARM GAS  /tmp/ccBr8N9d.s 			page 41
 
 
  1091 0036 4CF25030 		movw	r0, #50000
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  1133              	.LVL62:
  1134              	.L98:
  189:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_flash.c ****     }
-ARM GAS  /tmp/ccPArJ3U.s 			page 42
+ARM GAS  /tmp/ccBr8N9d.s 			page 42
 
 
  1135              		.loc 1 189 7 is_stmt 1 view .LVU309
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  1183              		.loc 1 506 11 is_stmt 0 view .LVU317
  1184 000c 4CF25030 		movw	r0, #50000
  1185 0010 FFF7FEFF 		bl	FLASH_WaitForLastOperation
-ARM GAS  /tmp/ccPArJ3U.s 			page 43
+ARM GAS  /tmp/ccBr8N9d.s 			page 43
 
 
  1186              	.LVL67:
@@ -2556,67 +2556,67 @@ ARM GAS  /tmp/ccPArJ3U.s 			page 1
  1220              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h"
  1221              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
  1222              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h"
-ARM GAS  /tmp/ccPArJ3U.s 			page 44
+ARM GAS  /tmp/ccBr8N9d.s 			page 44
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32f4xx_hal_flash.c
-     /tmp/ccPArJ3U.s:21     .text.FLASH_Program_DoubleWord:00000000 $t
-     /tmp/ccPArJ3U.s:26     .text.FLASH_Program_DoubleWord:00000000 FLASH_Program_DoubleWord
-     /tmp/ccPArJ3U.s:78     .text.FLASH_Program_DoubleWord:00000030 $d
-     /tmp/ccPArJ3U.s:83     .text.FLASH_Program_Word:00000000 $t
-     /tmp/ccPArJ3U.s:88     .text.FLASH_Program_Word:00000000 FLASH_Program_Word
-     /tmp/ccPArJ3U.s:122    .text.FLASH_Program_Word:00000020 $d
-     /tmp/ccPArJ3U.s:127    .text.FLASH_Program_HalfWord:00000000 $t
-     /tmp/ccPArJ3U.s:132    .text.FLASH_Program_HalfWord:00000000 FLASH_Program_HalfWord
-     /tmp/ccPArJ3U.s:166    .text.FLASH_Program_HalfWord:00000020 $d
-     /tmp/ccPArJ3U.s:171    .text.FLASH_Program_Byte:00000000 $t
-     /tmp/ccPArJ3U.s:176    .text.FLASH_Program_Byte:00000000 FLASH_Program_Byte
-     /tmp/ccPArJ3U.s:209    .text.FLASH_Program_Byte:0000001c $d
-     /tmp/ccPArJ3U.s:214    .text.FLASH_SetErrorCode:00000000 $t
-     /tmp/ccPArJ3U.s:219    .text.FLASH_SetErrorCode:00000000 FLASH_SetErrorCode
-     /tmp/ccPArJ3U.s:345    .text.FLASH_SetErrorCode:000000a0 $d
-     /tmp/ccPArJ3U.s:1201   .data.pFlash:00000000 pFlash
-     /tmp/ccPArJ3U.s:351    .text.HAL_FLASH_Program_IT:00000000 $t
-     /tmp/ccPArJ3U.s:357    .text.HAL_FLASH_Program_IT:00000000 HAL_FLASH_Program_IT
-     /tmp/ccPArJ3U.s:446    .text.HAL_FLASH_Program_IT:0000005c $d
-     /tmp/ccPArJ3U.s:452    .text.HAL_FLASH_EndOfOperationCallback:00000000 $t
-     /tmp/ccPArJ3U.s:458    .text.HAL_FLASH_EndOfOperationCallback:00000000 HAL_FLASH_EndOfOperationCallback
-     /tmp/ccPArJ3U.s:473    .text.HAL_FLASH_OperationErrorCallback:00000000 $t
-     /tmp/ccPArJ3U.s:479    .text.HAL_FLASH_OperationErrorCallback:00000000 HAL_FLASH_OperationErrorCallback
-     /tmp/ccPArJ3U.s:494    .text.HAL_FLASH_IRQHandler:00000000 $t
-     /tmp/ccPArJ3U.s:500    .text.HAL_FLASH_IRQHandler:00000000 HAL_FLASH_IRQHandler
-     /tmp/ccPArJ3U.s:709    .text.HAL_FLASH_IRQHandler:000000e8 $d
-     /tmp/ccPArJ3U.s:715    .text.HAL_FLASH_Unlock:00000000 $t
-     /tmp/ccPArJ3U.s:721    .text.HAL_FLASH_Unlock:00000000 HAL_FLASH_Unlock
-     /tmp/ccPArJ3U.s:767    .text.HAL_FLASH_Unlock:00000028 $d
-     /tmp/ccPArJ3U.s:773    .text.HAL_FLASH_Lock:00000000 $t
-     /tmp/ccPArJ3U.s:779    .text.HAL_FLASH_Lock:00000000 HAL_FLASH_Lock
-     /tmp/ccPArJ3U.s:800    .text.HAL_FLASH_Lock:00000010 $d
-     /tmp/ccPArJ3U.s:805    .text.HAL_FLASH_OB_Unlock:00000000 $t
-     /tmp/ccPArJ3U.s:811    .text.HAL_FLASH_OB_Unlock:00000000 HAL_FLASH_OB_Unlock
-     /tmp/ccPArJ3U.s:846    .text.HAL_FLASH_OB_Unlock:00000020 $d
-     /tmp/ccPArJ3U.s:852    .text.HAL_FLASH_OB_Lock:00000000 $t
-     /tmp/ccPArJ3U.s:858    .text.HAL_FLASH_OB_Lock:00000000 HAL_FLASH_OB_Lock
-     /tmp/ccPArJ3U.s:879    .text.HAL_FLASH_OB_Lock:00000010 $d
-     /tmp/ccPArJ3U.s:884    .text.HAL_FLASH_GetError:00000000 $t
-     /tmp/ccPArJ3U.s:890    .text.HAL_FLASH_GetError:00000000 HAL_FLASH_GetError
-     /tmp/ccPArJ3U.s:905    .text.HAL_FLASH_GetError:00000008 $d
-     /tmp/ccPArJ3U.s:910    .text.FLASH_WaitForLastOperation:00000000 $t
-     /tmp/ccPArJ3U.s:916    .text.FLASH_WaitForLastOperation:00000000 FLASH_WaitForLastOperation
-     /tmp/ccPArJ3U.s:1011   .text.FLASH_WaitForLastOperation:00000058 $d
-     /tmp/ccPArJ3U.s:1017   .text.HAL_FLASH_Program:00000000 $t
-     /tmp/ccPArJ3U.s:1023   .text.HAL_FLASH_Program:00000000 HAL_FLASH_Program
-     /tmp/ccPArJ3U.s:1153   .text.HAL_FLASH_Program:00000074 $d
-     /tmp/ccPArJ3U.s:1159   .text.HAL_FLASH_OB_Launch:00000000 $t
-     /tmp/ccPArJ3U.s:1165   .text.HAL_FLASH_OB_Launch:00000000 HAL_FLASH_OB_Launch
-     /tmp/ccPArJ3U.s:1192   .text.HAL_FLASH_OB_Launch:00000018 $d
-     /tmp/ccPArJ3U.s:1198   .data.pFlash:00000000 $d
+     /tmp/ccBr8N9d.s:21     .text.FLASH_Program_DoubleWord:00000000 $t
+     /tmp/ccBr8N9d.s:26     .text.FLASH_Program_DoubleWord:00000000 FLASH_Program_DoubleWord
+     /tmp/ccBr8N9d.s:78     .text.FLASH_Program_DoubleWord:00000030 $d
+     /tmp/ccBr8N9d.s:83     .text.FLASH_Program_Word:00000000 $t
+     /tmp/ccBr8N9d.s:88     .text.FLASH_Program_Word:00000000 FLASH_Program_Word
+     /tmp/ccBr8N9d.s:122    .text.FLASH_Program_Word:00000020 $d
+     /tmp/ccBr8N9d.s:127    .text.FLASH_Program_HalfWord:00000000 $t
+     /tmp/ccBr8N9d.s:132    .text.FLASH_Program_HalfWord:00000000 FLASH_Program_HalfWord
+     /tmp/ccBr8N9d.s:166    .text.FLASH_Program_HalfWord:00000020 $d
+     /tmp/ccBr8N9d.s:171    .text.FLASH_Program_Byte:00000000 $t
+     /tmp/ccBr8N9d.s:176    .text.FLASH_Program_Byte:00000000 FLASH_Program_Byte
+     /tmp/ccBr8N9d.s:209    .text.FLASH_Program_Byte:0000001c $d
+     /tmp/ccBr8N9d.s:214    .text.FLASH_SetErrorCode:00000000 $t
+     /tmp/ccBr8N9d.s:219    .text.FLASH_SetErrorCode:00000000 FLASH_SetErrorCode
+     /tmp/ccBr8N9d.s:345    .text.FLASH_SetErrorCode:000000a0 $d
+     /tmp/ccBr8N9d.s:1201   .data.pFlash:00000000 pFlash
+     /tmp/ccBr8N9d.s:351    .text.HAL_FLASH_Program_IT:00000000 $t
+     /tmp/ccBr8N9d.s:357    .text.HAL_FLASH_Program_IT:00000000 HAL_FLASH_Program_IT
+     /tmp/ccBr8N9d.s:446    .text.HAL_FLASH_Program_IT:0000005c $d
+     /tmp/ccBr8N9d.s:452    .text.HAL_FLASH_EndOfOperationCallback:00000000 $t
+     /tmp/ccBr8N9d.s:458    .text.HAL_FLASH_EndOfOperationCallback:00000000 HAL_FLASH_EndOfOperationCallback
+     /tmp/ccBr8N9d.s:473    .text.HAL_FLASH_OperationErrorCallback:00000000 $t
+     /tmp/ccBr8N9d.s:479    .text.HAL_FLASH_OperationErrorCallback:00000000 HAL_FLASH_OperationErrorCallback
+     /tmp/ccBr8N9d.s:494    .text.HAL_FLASH_IRQHandler:00000000 $t
+     /tmp/ccBr8N9d.s:500    .text.HAL_FLASH_IRQHandler:00000000 HAL_FLASH_IRQHandler
+     /tmp/ccBr8N9d.s:709    .text.HAL_FLASH_IRQHandler:000000e8 $d
+     /tmp/ccBr8N9d.s:715    .text.HAL_FLASH_Unlock:00000000 $t
+     /tmp/ccBr8N9d.s:721    .text.HAL_FLASH_Unlock:00000000 HAL_FLASH_Unlock
+     /tmp/ccBr8N9d.s:767    .text.HAL_FLASH_Unlock:00000028 $d
+     /tmp/ccBr8N9d.s:773    .text.HAL_FLASH_Lock:00000000 $t
+     /tmp/ccBr8N9d.s:779    .text.HAL_FLASH_Lock:00000000 HAL_FLASH_Lock
+     /tmp/ccBr8N9d.s:800    .text.HAL_FLASH_Lock:00000010 $d
+     /tmp/ccBr8N9d.s:805    .text.HAL_FLASH_OB_Unlock:00000000 $t
+     /tmp/ccBr8N9d.s:811    .text.HAL_FLASH_OB_Unlock:00000000 HAL_FLASH_OB_Unlock
+     /tmp/ccBr8N9d.s:846    .text.HAL_FLASH_OB_Unlock:00000020 $d
+     /tmp/ccBr8N9d.s:852    .text.HAL_FLASH_OB_Lock:00000000 $t
+     /tmp/ccBr8N9d.s:858    .text.HAL_FLASH_OB_Lock:00000000 HAL_FLASH_OB_Lock
+     /tmp/ccBr8N9d.s:879    .text.HAL_FLASH_OB_Lock:00000010 $d
+     /tmp/ccBr8N9d.s:884    .text.HAL_FLASH_GetError:00000000 $t
+     /tmp/ccBr8N9d.s:890    .text.HAL_FLASH_GetError:00000000 HAL_FLASH_GetError
+     /tmp/ccBr8N9d.s:905    .text.HAL_FLASH_GetError:00000008 $d
+     /tmp/ccBr8N9d.s:910    .text.FLASH_WaitForLastOperation:00000000 $t
+     /tmp/ccBr8N9d.s:916    .text.FLASH_WaitForLastOperation:00000000 FLASH_WaitForLastOperation
+     /tmp/ccBr8N9d.s:1011   .text.FLASH_WaitForLastOperation:00000058 $d
+     /tmp/ccBr8N9d.s:1017   .text.HAL_FLASH_Program:00000000 $t
+     /tmp/ccBr8N9d.s:1023   .text.HAL_FLASH_Program:00000000 HAL_FLASH_Program
+     /tmp/ccBr8N9d.s:1153   .text.HAL_FLASH_Program:00000074 $d
+     /tmp/ccBr8N9d.s:1159   .text.HAL_FLASH_OB_Launch:00000000 $t
+     /tmp/ccBr8N9d.s:1165   .text.HAL_FLASH_OB_Launch:00000000 HAL_FLASH_OB_Launch
+     /tmp/ccBr8N9d.s:1192   .text.HAL_FLASH_OB_Launch:00000018 $d
+     /tmp/ccBr8N9d.s:1198   .data.pFlash:00000000 $d
 
 UNDEFINED SYMBOLS
 FLASH_Erase_Sector
 FLASH_FlushCaches
-ARM GAS  /tmp/ccPArJ3U.s 			page 45
+ARM GAS  /tmp/ccBr8N9d.s 			page 45
 
 
 HAL_GetTick

@@ -212,8 +212,11 @@ void StartTelemetryTask(void *argument)
                 // verileri alıp crc hesaplayacak 
                 if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
                 {
+                    osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
                     // usbyte fırlat
                     CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
+                    osDelay(1);
+                    osMutexRelease(usbMutexHandle); // kilidi aç
                 }
             }
         }
@@ -268,12 +271,9 @@ void StartEbyteTask(void *argument)
       E22_Init(&ebyte_dev);
       E22_SetModeRX(&ebyte_dev);
 
-  /* Infinite loop */
-  for(;;)
-  {
-              
+        
 
-          /* Infinite loop */
+    /* Infinite loop */
       for(;;)
       {
            
@@ -290,7 +290,10 @@ void StartEbyteTask(void *argument)
                   if (FYUK_ProcessPacket(rxBuffer, length, usbBuffer))
                   {
 
+                    osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
                     CDC_Transmit_FS((uint8_t*)usbBuffer,(uint16_t)strlen(usbBuffer));
+                    osDelay(1);
+                    osMutexRelease(usbMutexHandle); // kilidi aç
                     
                     }
 
@@ -300,8 +303,9 @@ void StartEbyteTask(void *argument)
             }
              
             osDelay(1);
+            
       }
-  }
+  
   /* USER CODE END StartEbyteTask */
 }
 

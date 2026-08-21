@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccSGqrxa.s 			page 1
+ARM GAS  /tmp/ccQNMSl4.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
   27:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   */
   28:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
   29:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** /** @defgroup RCCEx RCCEx
-ARM GAS  /tmp/ccSGqrxa.s 			page 2
+ARM GAS  /tmp/ccQNMSl4.s 			page 2
 
 
   30:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   * @brief RCCEx HAL module driver
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
   84:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   *
   85:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   * @retval HAL status
   86:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   */
-ARM GAS  /tmp/ccSGqrxa.s 			page 3
+ARM GAS  /tmp/ccQNMSl4.s 			page 3
 
 
   87:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(RCC_PeriphCLKInitTypeDef  *PeriphClkInit)
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
   64              		.loc 1 106 5 is_stmt 1 view .LVU15
  107:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
  108:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* Configure I2S Clock source */
-ARM GAS  /tmp/ccSGqrxa.s 			page 4
+ARM GAS  /tmp/ccQNMSl4.s 			page 4
 
 
  109:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     __HAL_RCC_I2S_APB1_CONFIG(PeriphClkInit->I2sApb1ClockSelection);
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
   99 0042 03B9     		cbnz	r3, .L3
  128:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
  129:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       plli2sused = 1U;
-ARM GAS  /tmp/ccSGqrxa.s 			page 5
+ARM GAS  /tmp/ccQNMSl4.s 			page 5
 
 
  100              		.loc 1 129 18 view .LVU29
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  134              	.L4:
  135              	.LVL5:
  149:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
-ARM GAS  /tmp/ccSGqrxa.s 			page 6
+ARM GAS  /tmp/ccQNMSl4.s 			page 6
 
 
  150:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       pllsaiused = 1U;
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  174:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
  175:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*--------------------------------------------------------------------------*/
  176:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 7
+ARM GAS  /tmp/ccQNMSl4.s 			page 7
 
 
  177:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*----------------------------- RTC configuration --------------------------*/
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  223:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
  224:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         }
  225:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/ccSGqrxa.s 			page 8
+ARM GAS  /tmp/ccQNMSl4.s 			page 8
 
 
  226:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  202              		.loc 1 251 22 is_stmt 0 view .LVU66
  203 00ce 2368     		ldr	r3, [r4]
  204              		.loc 1 251 6 view .LVU67
-ARM GAS  /tmp/ccSGqrxa.s 			page 9
+ARM GAS  /tmp/ccQNMSl4.s 			page 9
 
 
  205 00d0 13F0400F 		tst	r3, #64
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  273:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       pllsaiused = 1U;
  274:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
  275:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
-ARM GAS  /tmp/ccSGqrxa.s 			page 10
+ARM GAS  /tmp/ccQNMSl4.s 			page 10
 
 
  276:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*--------------------------------------------------------------------------*/
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  269 0140 236D     		ldr	r3, [r4, #80]
  270              		.loc 1 298 8 view .LVU90
  271 0142 B3F1005F 		cmp	r3, #536870912
-ARM GAS  /tmp/ccSGqrxa.s 			page 11
+ARM GAS  /tmp/ccQNMSl4.s 			page 11
 
 
  272 0146 7BD0     		beq	.L24
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  340:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* PLLI2S_VCO = f(VCO clock) = f(PLLI2S clock input) * (PLLI2SN/PLLI2SM) */
  341:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* I2SCLK = f(PLLI2S clock output) = f(VCO clock) / PLLI2SR */
  342:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       __HAL_RCC_PLLI2S_CONFIG(PeriphClkInit->PLLI2S.PLLI2SM, PeriphClkInit->PLLI2S.PLLI2SN, plli2sp
-ARM GAS  /tmp/ccSGqrxa.s 			page 12
+ARM GAS  /tmp/ccQNMSl4.s 			page 12
 
 
  343:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                               PeriphClkInit->PLLI2S.PLLI2SR);
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  397:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                               PeriphClkInit->PLLI2S.PLLI2SQ, PeriphClkInit->PLLI2S.PLLI2SR);
  398:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
  399:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 13
+ARM GAS  /tmp/ccQNMSl4.s 			page 13
 
 
  400:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* Enable the PLLI2S */
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  448:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Read PLLSAIP value from PLLSAICFGR register (this value is not needed for SAI configuratio
  449:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       pllsaip = ((((RCC->PLLSAICFGR & RCC_PLLSAICFGR_PLLSAIP) >> RCC_PLLSAICFGR_PLLSAIP_Pos) + 1U) 
  450:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* PLLSAI_VCO Input  = PLL_SOURCE/PLLM */
-ARM GAS  /tmp/ccSGqrxa.s 			page 14
+ARM GAS  /tmp/ccQNMSl4.s 			page 14
 
 
  451:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* PLLSAI_VCO Output = PLLSAI_VCO Input * PLLSAIN */
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  150:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
  303              		.loc 1 150 18 view .LVU100
  304 0162 0123     		movs	r3, #1
-ARM GAS  /tmp/ccSGqrxa.s 			page 15
+ARM GAS  /tmp/ccQNMSl4.s 			page 15
 
 
  305 0164 1F46     		mov	r7, r3
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  345              	.LVL18:
  190:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
  346              		.loc 1 190 17 view .LVU115
-ARM GAS  /tmp/ccSGqrxa.s 			page 16
+ARM GAS  /tmp/ccQNMSl4.s 			page 16
 
 
  347 0192 0646     		mov	r6, r0
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  385 01ba 9A42     		cmp	r2, r3
  386 01bc 0FD0     		beq	.L12
  204:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* RTC Clock selection can be changed only if the Backup Domain is reset */
-ARM GAS  /tmp/ccSGqrxa.s 			page 17
+ARM GAS  /tmp/ccQNMSl4.s 			page 17
 
 
  387              		.loc 1 204 7 is_stmt 1 view .LVU132
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  427 01f4 1C49     		ldr	r1, .L66
  428 01f6 0B6F     		ldr	r3, [r1, #112]
  429 01f8 226C     		ldr	r2, [r4, #64]
-ARM GAS  /tmp/ccSGqrxa.s 			page 18
+ARM GAS  /tmp/ccQNMSl4.s 			page 18
 
 
  430 01fa C2F30B02 		ubfx	r2, r2, #0, #12
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  472 0236 8B60     		str	r3, [r1, #8]
  473 0238 DCE7     		b	.L17
  474              	.LVL31:
-ARM GAS  /tmp/ccSGqrxa.s 			page 19
+ARM GAS  /tmp/ccQNMSl4.s 			page 19
 
 
  475              	.L57:
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  515 0260 0320     		movs	r0, #3
  516              	.L10:
  491:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** }
-ARM GAS  /tmp/ccSGqrxa.s 			page 20
+ARM GAS  /tmp/ccQNMSl4.s 			page 20
 
 
  517              		.loc 1 491 1 view .LVU173
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  559              		.loc 1 337 7 view .LVU186
  337:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       plli2sq = ((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SQ) >> RCC_PLLI2SCFGR_PLLI2SQ_Pos);
  560              		.loc 1 337 24 is_stmt 0 view .LVU187
-ARM GAS  /tmp/ccSGqrxa.s 			page 21
+ARM GAS  /tmp/ccQNMSl4.s 			page 21
 
 
  561 028e 754A     		ldr	r2, .L68
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  602              		.loc 1 349 112 discriminator 1 view .LVU200
  603 02cc 636B     		ldr	r3, [r4, #52]
  349:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
-ARM GAS  /tmp/ccSGqrxa.s 			page 22
+ARM GAS  /tmp/ccQNMSl4.s 			page 22
 
 
  604              		.loc 1 349 95 discriminator 1 view .LVU201
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  371:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         && (PeriphClkInit->SpdifClockSelection == RCC_SPDIFRXCLKSOURCE_PLLI2SP))
  646              		.loc 1 371 8 view .LVU214
  647 0310 13F4806F 		tst	r3, #1024
-ARM GAS  /tmp/ccSGqrxa.s 			page 23
+ARM GAS  /tmp/ccQNMSl4.s 			page 23
 
 
  648 0314 03D0     		beq	.L34
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  689              		.loc 1 405 5 is_stmt 1 view .LVU227
  690              	.L36:
  405:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
-ARM GAS  /tmp/ccSGqrxa.s 			page 24
+ARM GAS  /tmp/ccQNMSl4.s 			page 24
 
 
  691              		.loc 1 405 52 discriminator 1 view .LVU228
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  731 038c 43EA0143 		orr	r3, r3, r1, lsl #16
  732 0390 43EA4263 		orr	r3, r3, r2, lsl #25
  733 0394 05F0E042 		and	r2, r5, #1879048192
-ARM GAS  /tmp/ccSGqrxa.s 			page 25
+ARM GAS  /tmp/ccQNMSl4.s 			page 25
 
 
  734              	.LVL57:
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  773              		.loc 1 439 5 view .LVU257
  439:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****          && (PeriphClkInit->Sai1ClockSelection == RCC_SAI1CLKSOURCE_PLLSAI)) ||
  774              		.loc 1 439 26 is_stmt 0 view .LVU258
-ARM GAS  /tmp/ccSGqrxa.s 			page 26
+ARM GAS  /tmp/ccQNMSl4.s 			page 26
 
 
  775 03c2 2368     		ldr	r3, [r4]
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  816 0406 C2F88C30 		str	r3, [r2, #140]
  817              	.LVL64:
  818              	.L43:
-ARM GAS  /tmp/ccSGqrxa.s 			page 27
+ARM GAS  /tmp/ccQNMSl4.s 			page 27
 
 
  462:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         && (PeriphClkInit->Clk48ClockSelection == RCC_CLK48CLKSOURCE_PLLSAIP))
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  857              		.loc 1 483 10 discriminator 1 view .LVU287
  858 0438 0228     		cmp	r0, #2
  859 043a F4D9     		bls	.L45
-ARM GAS  /tmp/ccSGqrxa.s 			page 28
+ARM GAS  /tmp/ccQNMSl4.s 			page 28
 
 
  860 043c 10E7     		b	.L14
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  902              		@ frame_needed = 0, uses_anonymous_args = 0
  903              		@ link register save eliminated.
  502:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   uint32_t tempreg;
-ARM GAS  /tmp/ccSGqrxa.s 			page 29
+ARM GAS  /tmp/ccQNMSl4.s 			page 29
 
 
  904              		.loc 1 502 3 view .LVU293
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  943              		.loc 1 517 50 is_stmt 0 view .LVU315
  944 0034 D3F88420 		ldr	r2, [r3, #132]
  945              		.loc 1 517 35 view .LVU316
-ARM GAS  /tmp/ccSGqrxa.s 			page 30
+ARM GAS  /tmp/ccQNMSl4.s 			page 30
 
 
  946 0038 C2F30272 		ubfx	r2, r2, #28, #3
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  992 0078 C2F30422 		ubfx	r2, r2, #8, #5
  993              		.loc 1 525 29 view .LVU343
  994 007c C262     		str	r2, [r0, #44]
-ARM GAS  /tmp/ccSGqrxa.s 			page 31
+ARM GAS  /tmp/ccQNMSl4.s 			page 31
 
 
  526:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1033 00b4 0264     		str	r2, [r0, #64]
  542:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
  543:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Get the CEC clock configuration -----------------------------------------*/
-ARM GAS  /tmp/ccSGqrxa.s 			page 32
+ARM GAS  /tmp/ccQNMSl4.s 			page 32
 
 
  544:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   PeriphClkInit->CecClockSelection = __HAL_RCC_GET_CEC_SOURCE();
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1070              		.loc 1 561 5 is_stmt 1 view .LVU382
  1071              		.loc 1 561 37 is_stmt 0 view .LVU383
  1072 00f2 0023     		movs	r3, #0
-ARM GAS  /tmp/ccSGqrxa.s 			page 33
+ARM GAS  /tmp/ccQNMSl4.s 			page 33
 
 
  1073 00f4 80F85830 		strb	r3, [r0, #88]
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  585:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* This variable used to store the VCO Input (value in Hz) */
  586:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   uint32_t vcoinput = 0U;
  1106              		.loc 1 586 3 view .LVU390
-ARM GAS  /tmp/ccSGqrxa.s 			page 34
+ARM GAS  /tmp/ccQNMSl4.s 			page 34
 
 
  587:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* This variable used to store the SAI clock source */
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1148              	.L76:
  581:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   uint32_t tmpreg1 = 0U;
  1149              		.loc 1 581 1 is_stmt 0 view .LVU401
-ARM GAS  /tmp/ccSGqrxa.s 			page 35
+ARM GAS  /tmp/ccQNMSl4.s 			page 35
 
 
  1150 0042 0020     		movs	r0, #0
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1185 0070 9A4B     		ldr	r3, .L117
  1186 0072 D3F88820 		ldr	r2, [r3, #136]
  1187              		.loc 1 617 19 view .LVU414
-ARM GAS  /tmp/ccSGqrxa.s 			page 36
+ARM GAS  /tmp/ccQNMSl4.s 			page 36
 
 
  1188 0076 C2F30362 		ubfx	r2, r2, #24, #4
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  628:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* Configure the PLLI2S division factor */
  629:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* PLLI2S_VCO Input  = PLL_SOURCE/PLLI2SM */
  630:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           if ((RCC->PLLCFGR & RCC_PLLCFGR_PLLSRC) == RCC_PLLSOURCE_HSI)
-ARM GAS  /tmp/ccSGqrxa.s 			page 37
+ARM GAS  /tmp/ccQNMSl4.s 			page 37
 
 
  1228              		.loc 1 630 11 is_stmt 1 view .LVU431
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1265              		.loc 1 647 11 is_stmt 1 view .LVU447
  1266              		.loc 1 647 26 is_stmt 0 view .LVU448
  1267 00e0 D3F88C30 		ldr	r3, [r3, #140]
-ARM GAS  /tmp/ccSGqrxa.s 			page 38
+ARM GAS  /tmp/ccQNMSl4.s 			page 38
 
 
  1268              		.loc 1 647 36 view .LVU449
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1306              		.loc 1 659 37 view .LVU464
  1307 0110 03F03F03 		and	r3, r3, #63
  1308              		.loc 1 659 22 view .LVU465
-ARM GAS  /tmp/ccSGqrxa.s 			page 39
+ARM GAS  /tmp/ccQNMSl4.s 			page 39
 
 
  1309 0114 724A     		ldr	r2, .L117+4
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  673:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         case RCC_DCKCFGR_SAI1SRC: /* External clock is the clock source for SAI*/
  674:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
  675:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           frequency = EXTERNAL_CLOCK_VALUE;
-ARM GAS  /tmp/ccSGqrxa.s 			page 40
+ARM GAS  /tmp/ccQNMSl4.s 			page 40
 
 
  676:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1372 0166 B3F1007F 		cmp	r3, #33554432
  1373 016a 40F0B480 		bne	.L111
  1374 016e 5E48     		ldr	r0, .L117+12
-ARM GAS  /tmp/ccSGqrxa.s 			page 41
+ARM GAS  /tmp/ccQNMSl4.s 			page 41
 
 
  1375 0170 7047     		bx	lr
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  754:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
  755:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         }
  756:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Check if I2S clock selection is HSI or HSE depending from PLL source Clock */
-ARM GAS  /tmp/ccSGqrxa.s 			page 42
+ARM GAS  /tmp/ccQNMSl4.s 			page 42
 
 
  757:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         case RCC_I2SAPB1CLKSOURCE_PLLSRC:
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1417              		.loc 1 729 97 view .LVU503
  1418 01aa C0F38810 		ubfx	r0, r0, #6, #9
  729:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* I2S_CLK = PLLI2S_VCO Output/PLLI2SR */
-ARM GAS  /tmp/ccSGqrxa.s 			page 43
+ARM GAS  /tmp/ccQNMSl4.s 			page 43
 
 
  1419              		.loc 1 729 21 view .LVU504
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1458 01dc 3F4B     		ldr	r3, .L117
  1459 01de 5A68     		ldr	r2, [r3, #4]
  742:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
-ARM GAS  /tmp/ccSGqrxa.s 			page 44
+ARM GAS  /tmp/ccQNMSl4.s 			page 44
 
 
  1460              		.loc 1 742 47 view .LVU520
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1500              	.L79:
  762:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
  763:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           else
-ARM GAS  /tmp/ccSGqrxa.s 			page 45
+ARM GAS  /tmp/ccQNMSl4.s 			page 45
 
 
  764:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  799:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****             vcoinput = (uint32_t)(HSE_VALUE / (uint32_t)(RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SM))
  800:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
  801:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           else
-ARM GAS  /tmp/ccSGqrxa.s 			page 46
+ARM GAS  /tmp/ccQNMSl4.s 			page 46
 
 
  802:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1534              		.loc 1 796 11 is_stmt 1 view .LVU544
  796:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
  1535              		.loc 1 796 19 is_stmt 0 view .LVU545
-ARM GAS  /tmp/ccSGqrxa.s 			page 47
+ARM GAS  /tmp/ccQNMSl4.s 			page 47
 
 
  1536 0246 254B     		ldr	r3, .L117
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1575              	.L105:
  804:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
  1576              		.loc 1 804 13 view .LVU561
-ARM GAS  /tmp/ccSGqrxa.s 			page 48
+ARM GAS  /tmp/ccQNMSl4.s 			page 48
 
 
  804:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1616              	.LVL133:
  832:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
  1617              		.loc 1 832 11 is_stmt 1 view .LVU577
-ARM GAS  /tmp/ccSGqrxa.s 			page 49
+ARM GAS  /tmp/ccQNMSl4.s 			page 49
 
 
  832:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1661 02e8 0080BB00 		.word	12288000
  1662              	.LVL140:
  1663              	.L112:
-ARM GAS  /tmp/ccSGqrxa.s 			page 50
+ARM GAS  /tmp/ccQNMSl4.s 			page 50
 
 
  765:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           }
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1695              	.LVL144:
  1696              	.LFB137:
  864:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #endif /* STM32F446xx */
-ARM GAS  /tmp/ccSGqrxa.s 			page 51
+ARM GAS  /tmp/ccQNMSl4.s 			page 51
 
 
  865:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  919:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_SAI_PLLI2S) == RCC_PERIPHCLK_SAI_PLLI
  920:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_PLLI2S) == RCC_PERIPHCLK_PLLI2S))
  921:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/ccSGqrxa.s 			page 52
+ARM GAS  /tmp/ccQNMSl4.s 			page 52
 
 
  922:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* check for Parameters */
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  976:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       assert_param(IS_RCC_PLLI2SQ_VALUE(PeriphClkInit->PLLI2S.PLLI2SQ));
  977:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       assert_param(IS_RCC_PLLI2SR_VALUE(PeriphClkInit->PLLI2S.PLLI2SR));
  978:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 53
+ARM GAS  /tmp/ccQNMSl4.s 			page 53
 
 
  979:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Configure the PLLI2S multiplication and division factors */
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1033:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 1034:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Read PLLSAIP value from PLLSAICFGR register (this value is not needed for SAI configuratio
 1035:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       pllsaip = ((((RCC->PLLSAICFGR & RCC_PLLSAICFGR_PLLSAIP) >> RCC_PLLSAICFGR_PLLSAIP_Pos) + 1U) 
-ARM GAS  /tmp/ccSGqrxa.s 			page 54
+ARM GAS  /tmp/ccQNMSl4.s 			page 54
 
 
 1036:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Read PLLSAIR value from PLLSAICFGR register (this value is not need for SAI configuration)
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1090:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* return in case of Timeout detected */
 1091:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         return HAL_TIMEOUT;
 1092:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/ccSGqrxa.s 			page 55
+ARM GAS  /tmp/ccQNMSl4.s 			page 55
 
 
 1093:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1147:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
 1148:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     __HAL_RCC_RTC_CONFIG(PeriphClkInit->RTCClockSelection);
 1149:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
-ARM GAS  /tmp/ccSGqrxa.s 			page 56
+ARM GAS  /tmp/ccQNMSl4.s 			page 56
 
 
 1150:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*--------------------------------------------------------------------------*/
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1204:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
 1205:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     PeriphClkInit->TIMPresSelection = RCC_TIMPRES_ACTIVATED;
 1206:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
-ARM GAS  /tmp/ccSGqrxa.s 			page 57
+ARM GAS  /tmp/ccQNMSl4.s 			page 57
 
 
 1207:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** }
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1261:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
 1262:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         }
 1263:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Clock not enabled for I2S*/
-ARM GAS  /tmp/ccSGqrxa.s 			page 58
+ARM GAS  /tmp/ccQNMSl4.s 			page 58
 
 
 1264:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         default:
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1318:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
 1319:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       plli2sused = 1U;
 1320:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/ccSGqrxa.s 			page 59
+ARM GAS  /tmp/ccQNMSl4.s 			page 59
 
 
 1321:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1375:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     if (PeriphClkInit->SaiBClockSelection == RCC_SAIBCLKSOURCE_PLLI2SR)
 1376:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
 1377:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       plli2sused = 1U;
-ARM GAS  /tmp/ccSGqrxa.s 			page 60
+ARM GAS  /tmp/ccQNMSl4.s 			page 60
 
 
 1378:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1432:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Wait till LSE is ready */
 1433:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         while (__HAL_RCC_GET_FLAG(RCC_FLAG_LSERDY) == RESET)
 1434:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
-ARM GAS  /tmp/ccSGqrxa.s 			page 61
+ARM GAS  /tmp/ccQNMSl4.s 			page 61
 
 
 1435:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           if ((HAL_GetTick() - tickstart) > RCC_LSE_TIMEOUT_VALUE)
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1489:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     __HAL_RCC_SDIO_CONFIG(PeriphClkInit->SdioClockSelection);
 1490:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
 1491:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*--------------------------------------------------------------------------*/
-ARM GAS  /tmp/ccSGqrxa.s 			page 62
+ARM GAS  /tmp/ccQNMSl4.s 			page 62
 
 
 1492:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1546:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       assert_param(IS_RCC_PLLI2S_DIVR_VALUE(PeriphClkInit->PLLI2SDivR));
 1547:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 1548:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Read PLLI2SQ value from PLLI2SCFGR register (this value is not needed for SAI configuratio
-ARM GAS  /tmp/ccSGqrxa.s 			page 63
+ARM GAS  /tmp/ccQNMSl4.s 			page 63
 
 
 1549:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       plli2sq = ((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SQ) >> RCC_PLLI2SCFGR_PLLI2SQ_Pos);
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1603:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*-------------------- DFSDM1 Audio clock source configuration -------------*/
 1604:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_DFSDM1_AUDIO) == RCC_PERIPHCLK_DFSDM1_
 1605:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/ccSGqrxa.s 			page 64
+ARM GAS  /tmp/ccQNMSl4.s 			page 64
 
 
 1606:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* Check the parameters */
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1660:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** {
 1661:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   uint32_t tempreg;
 1662:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 65
+ARM GAS  /tmp/ccQNMSl4.s 			page 65
 
 
 1663:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Set all possible values for the extended clock type parameter------------*/
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1717:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 1718:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #if defined(STM32F413xx) || defined(STM32F423xx)
 1719:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Get the DFSDM2 clock configuration --------------------------------------*/
-ARM GAS  /tmp/ccSGqrxa.s 			page 66
+ARM GAS  /tmp/ccQNMSl4.s 			page 66
 
 
 1720:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   PeriphClkInit->Dfsdm2ClockSelection = __HAL_RCC_GET_DFSDM2_SOURCE();
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1774:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
 1775:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* Set the I2S clock to the external clock  value */
 1776:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           frequency = EXTERNAL_CLOCK_VALUE;
-ARM GAS  /tmp/ccSGqrxa.s 			page 67
+ARM GAS  /tmp/ccQNMSl4.s 			page 67
 
 
 1777:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1831:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         case RCC_I2SAPB1CLKSOURCE_PLLSRC:
 1832:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
 1833:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           if ((RCC->PLLCFGR & RCC_PLLCFGR_PLLSRC) == RCC_PLLSOURCE_HSE)
-ARM GAS  /tmp/ccSGqrxa.s 			page 68
+ARM GAS  /tmp/ccQNMSl4.s 			page 68
 
 
 1834:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1888:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* PLLI2S_VCO Output = PLLI2S_VCO Input * PLLI2SN */
 1889:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           vcooutput = (uint32_t)(vcoinput * (((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SN) >> 6U) & (
 1890:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* I2S_CLK = PLLI2S_VCO Output/PLLI2SR */
-ARM GAS  /tmp/ccSGqrxa.s 			page 69
+ARM GAS  /tmp/ccQNMSl4.s 			page 69
 
 
 1891:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           frequency = (uint32_t)(vcooutput / (((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SR) >> 28U) &
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 1945:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #endif /* STM32F412Zx || STM32F412Vx || STM32F412Rx || STM32F412Cx || STM32F413xx || STM32F423xx */
 1946:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 1947:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #if defined(STM32F410Tx) || defined(STM32F410Cx) || defined(STM32F410Rx)
-ARM GAS  /tmp/ccSGqrxa.s 			page 70
+ARM GAS  /tmp/ccQNMSl4.s 			page 70
 
 
 1948:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** /**
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2002:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Wait for LSE reactivation if LSE was enable prior to Backup Domain reset */
 2003:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       if (HAL_IS_BIT_SET(RCC->BDCR, RCC_BDCR_LSEON))
 2004:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       {
-ARM GAS  /tmp/ccSGqrxa.s 			page 71
+ARM GAS  /tmp/ccQNMSl4.s 			page 71
 
 
 2005:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Get tick */
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2059:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 2060:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   return HAL_OK;
 2061:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** }
-ARM GAS  /tmp/ccSGqrxa.s 			page 72
+ARM GAS  /tmp/ccQNMSl4.s 			page 72
 
 
 2062:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2116:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
 2117:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Get the current I2S source */
 2118:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       srcclk = __HAL_RCC_GET_I2S_SOURCE();
-ARM GAS  /tmp/ccSGqrxa.s 			page 73
+ARM GAS  /tmp/ccQNMSl4.s 			page 73
 
 
 2119:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       switch (srcclk)
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2173:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
 2174:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       break;
 2175:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/ccSGqrxa.s 			page 74
+ARM GAS  /tmp/ccQNMSl4.s 			page 74
 
 
 2176:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2230:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* In Case of I2S Clock Configuration through PLLI2S, PLLI2SR must be added
 2231:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       only for I2S configuration */
 2232:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_I2S) == (RCC_PERIPHCLK_I2S))
-ARM GAS  /tmp/ccSGqrxa.s 			page 75
+ARM GAS  /tmp/ccQNMSl4.s 			page 75
 
 
 2233:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2287:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
 2288:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*--------------------------------------------------------------------------*/
 2289:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 76
+ARM GAS  /tmp/ccQNMSl4.s 			page 76
 
 
 2290:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /*----------------------- SAI/LTDC Configuration (PLLSAI) ------------------*/
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2344:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* LTDC_CLK = LTDC_CLK(first level)/PLLSAIDIVR */
 2345:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       __HAL_RCC_PLLSAI_PLLSAICLKDIVR_CONFIG(PeriphClkInit->PLLSAIDivR);
 2346:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/ccSGqrxa.s 			page 77
+ARM GAS  /tmp/ccQNMSl4.s 			page 77
 
 
 2347:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* Enable PLLSAI Clock */
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2401:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         tickstart = HAL_GetTick();
 2402:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 2403:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Wait till LSE is ready */
-ARM GAS  /tmp/ccSGqrxa.s 			page 78
+ARM GAS  /tmp/ccQNMSl4.s 			page 78
 
 
 2404:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         while (__HAL_RCC_GET_FLAG(RCC_FLAG_LSERDY) == RESET)
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2458:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
 2459:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   else
 2460:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/ccSGqrxa.s 			page 79
+ARM GAS  /tmp/ccQNMSl4.s 			page 79
 
 
 2461:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     PeriphClkInit->TIMPresSelection = RCC_TIMPRES_ACTIVATED;
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2515:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* I2S_CLK = PLLI2S_VCO Output/PLLI2SR */
 2516:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           frequency = (uint32_t)(vcooutput / (((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SR) >> 28U) &
 2517:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           break;
-ARM GAS  /tmp/ccSGqrxa.s 			page 80
+ARM GAS  /tmp/ccQNMSl4.s 			page 80
 
 
 2518:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         }
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2572:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     tickstart = HAL_GetTick();
 2573:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     /* Wait till PLLI2S is disabled */
 2574:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     while (__HAL_RCC_GET_FLAG(RCC_FLAG_PLLI2SRDY)  != RESET)
-ARM GAS  /tmp/ccSGqrxa.s 			page 81
+ARM GAS  /tmp/ccQNMSl4.s 			page 81
 
 
 2575:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2629:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       {
 2630:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         return HAL_TIMEOUT;
 2631:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
-ARM GAS  /tmp/ccSGqrxa.s 			page 82
+ARM GAS  /tmp/ccQNMSl4.s 			page 82
 
 
 2632:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2686:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 2687:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Get the PLLI2S Clock configuration --------------------------------------*/
 2688:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   PeriphClkInit->PLLI2S.PLLI2SN = (uint32_t)((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SN) >> RCC_PLLI
-ARM GAS  /tmp/ccSGqrxa.s 			page 83
+ARM GAS  /tmp/ccQNMSl4.s 			page 83
 
 
 2689:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   PeriphClkInit->PLLI2S.PLLI2SR = (uint32_t)((RCC->PLLI2SCFGR & RCC_PLLI2SCFGR_PLLI2SR) >> RCC_PLLI
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2743:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         case RCC_I2SCLKSOURCE_PLLI2S:
 2744:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
 2745:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #if defined(STM32F411xE)
-ARM GAS  /tmp/ccSGqrxa.s 			page 84
+ARM GAS  /tmp/ccQNMSl4.s 			page 84
 
 
 2746:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           /* Configure the PLLI2S division factor */
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2800:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   *
 2801:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   * @note   This mode is only available for STM32F410xx/STM32F411xx/STM32F446xx/STM32F469xx/STM32F4
 2802:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   *
-ARM GAS  /tmp/ccSGqrxa.s 			page 85
+ARM GAS  /tmp/ccQNMSl4.s 			page 85
 
 
 2803:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   * @param  Mode specifies the LSE mode.
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1732              		.thumb
  1733              		.thumb_func
  1735              	HAL_RCCEx_EnablePLLI2S:
-ARM GAS  /tmp/ccSGqrxa.s 			page 86
+ARM GAS  /tmp/ccQNMSl4.s 			page 86
 
 
  1736              	.LVL145:
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2857:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   assert_param(IS_RCC_PLLI2SP_VALUE(PLLI2SInit->PLLI2SP));
  1755              		.loc 1 2857 3 view .LVU607
 2858:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #endif /* RCC_PLLI2SCFGR_PLLI2SP */
-ARM GAS  /tmp/ccSGqrxa.s 			page 87
+ARM GAS  /tmp/ccQNMSl4.s 			page 87
 
 
 2859:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #if defined(RCC_PLLI2SCFGR_PLLI2SQ)
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2879:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* PLLI2S_VCO = f(VCO clock) = f(PLLI2S clock input) * (PLLI2SN/PLLI2SM) */
 2880:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* I2SPCLK = PLLI2S_VCO / PLLI2SP */
 2881:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* I2SQCLK = PLLI2S_VCO / PLLI2SQ */
-ARM GAS  /tmp/ccSGqrxa.s 			page 88
+ARM GAS  /tmp/ccQNMSl4.s 			page 88
 
 
 2882:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* I2SRCLK = PLLI2S_VCO / PLLI2SR */
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1801 0036 43EA0243 		orr	r3, r3, r2, lsl #16
  1802 003a EA68     		ldr	r2, [r5, #12]
  1803 003c 43EA0263 		orr	r3, r3, r2, lsl #24
-ARM GAS  /tmp/ccSGqrxa.s 			page 89
+ARM GAS  /tmp/ccQNMSl4.s 			page 89
 
 
  1804 0040 2A69     		ldr	r2, [r5, #16]
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1846              		.cfi_endproc
  1847              	.LFE138:
  1849              		.section	.text.HAL_RCCEx_DisablePLLI2S,"ax",%progbits
-ARM GAS  /tmp/ccSGqrxa.s 			page 90
+ARM GAS  /tmp/ccQNMSl4.s 			page 90
 
 
  1850              		.align	1
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1888              		.loc 1 2940 10 is_stmt 0 view .LVU646
  1889 0018 FFF7FEFF 		bl	HAL_GetTick
  1890              	.LVL155:
-ARM GAS  /tmp/ccSGqrxa.s 			page 91
+ARM GAS  /tmp/ccQNMSl4.s 			page 91
 
 
  1891              		.loc 1 2940 24 discriminator 1 view .LVU647
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  1927              		@ args = 0, pretend = 0, frame = 0
  1928              		@ frame_needed = 0, uses_anonymous_args = 0
  1929              		.loc 1 2960 1 is_stmt 0 view .LVU654
-ARM GAS  /tmp/ccSGqrxa.s 			page 92
+ARM GAS  /tmp/ccQNMSl4.s 			page 92
 
 
  1930 0000 38B5     		push	{r3, r4, r5, lr}
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 2982:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
 2983:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     if ((HAL_GetTick() - tickstart) > PLLSAI_TIMEOUT_VALUE)
  1963              		.loc 1 2983 5 is_stmt 1 view .LVU668
-ARM GAS  /tmp/ccSGqrxa.s 			page 93
+ARM GAS  /tmp/ccQNMSl4.s 			page 93
 
 
  1964              		.loc 1 2983 10 is_stmt 0 view .LVU669
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3026:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   return HAL_OK;
 3027:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** }
  1976              		.loc 1 3027 1 view .LVU673
-ARM GAS  /tmp/ccSGqrxa.s 			page 94
+ARM GAS  /tmp/ccQNMSl4.s 			page 94
 
 
  1977 0026 38BD     		pop	{r3, r4, r5, pc}
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2019 0064 F5D9     		bls	.L152
  2020 0066 DDE7     		b	.L153
  2021              	.L157:
-ARM GAS  /tmp/ccSGqrxa.s 			page 95
+ARM GAS  /tmp/ccQNMSl4.s 			page 95
 
 
 3026:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** }
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2062              		.loc 1 3042 3 is_stmt 1 view .LVU692
  2063              	.L161:
  2064              		.loc 1 3042 38 discriminator 1 view .LVU693
-ARM GAS  /tmp/ccSGqrxa.s 			page 96
+ARM GAS  /tmp/ccQNMSl4.s 			page 96
 
 
  2065              		.loc 1 3042 10 is_stmt 0 discriminator 1 view .LVU694
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3056:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** /**
 3057:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   * @}
 3058:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   */
-ARM GAS  /tmp/ccSGqrxa.s 			page 97
+ARM GAS  /tmp/ccQNMSl4.s 			page 97
 
 
 3059:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2121              		.loc 1 3099 3 view .LVU708
 3100:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   uint32_t sysclockfreq = 0U;
  2122              		.loc 1 3100 3 view .LVU709
-ARM GAS  /tmp/ccSGqrxa.s 			page 98
+ARM GAS  /tmp/ccQNMSl4.s 			page 98
 
 
 3101:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2154              		.loc 1 3123 70 is_stmt 0 view .LVU722
  2155 002c 554B     		ldr	r3, .L179
  2156 002e 5868     		ldr	r0, [r3, #4]
-ARM GAS  /tmp/ccSGqrxa.s 			page 99
+ARM GAS  /tmp/ccQNMSl4.s 			page 99
 
 
  2157              		.loc 1 3123 55 view .LVU723
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2200              		.loc 1 3128 9 view .LVU734
 3128:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
  2201              		.loc 1 3128 70 is_stmt 0 view .LVU735
-ARM GAS  /tmp/ccSGqrxa.s 			page 100
+ARM GAS  /tmp/ccQNMSl4.s 			page 100
 
 
  2202 0086 3F4B     		ldr	r3, .L179
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3142:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* HSE used as PLL clock source */
 3143:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         pllvco = (uint32_t)((((uint64_t) HSE_VALUE * ((uint64_t)((RCC->PLLCFGR & RCC_PLLCFGR_PLLN) 
  2244              		.loc 1 3143 9 is_stmt 1 view .LVU746
-ARM GAS  /tmp/ccSGqrxa.s 			page 101
+ARM GAS  /tmp/ccQNMSl4.s 			page 101
 
 
  2245              		.loc 1 3143 70 is_stmt 0 view .LVU747
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3148:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
  2288              		.loc 1 3148 70 is_stmt 0 view .LVU758
  2289 0136 134B     		ldr	r3, .L179
-ARM GAS  /tmp/ccSGqrxa.s 			page 102
+ARM GAS  /tmp/ccQNMSl4.s 			page 102
 
 
  2290 0138 5868     		ldr	r0, [r3, #4]
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2330 018c 0024F400 		.word	16000000
  2331              		.cfi_endproc
  2332              	.LFE142:
-ARM GAS  /tmp/ccSGqrxa.s 			page 103
+ARM GAS  /tmp/ccQNMSl4.s 			page 103
 
 
  2334              		.section	.text.HAL_RCC_DeInit,"ax",%progbits
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2360              	.LVL186:
 3192:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 3193:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Set HSION bit to the reset value */
-ARM GAS  /tmp/ccSGqrxa.s 			page 104
+ARM GAS  /tmp/ccQNMSl4.s 			page 104
 
 
 3194:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   SET_BIT(RCC->CR, RCC_CR_HSION);
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3220:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
 3221:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
 3222:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 105
+ARM GAS  /tmp/ccQNMSl4.s 			page 105
 
 
 3223:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Get Start Tick */
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3277:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Wait till PLLSAI is disabled */
 3278:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   while (READ_BIT(RCC->CR, RCC_CR_PLLSAIRDY) != RESET)
 3279:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/ccSGqrxa.s 			page 106
+ARM GAS  /tmp/ccQNMSl4.s 			page 106
 
 
 3280:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     if ((HAL_GetTick() - tickstart) > PLLSAI_TIMEOUT_VALUE)
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3334:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 3335:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #if defined(RCC_CIR_PLLSAIRDYC)
 3336:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   SET_BIT(RCC->CIR, RCC_CIR_PLLSAIRDYC);
-ARM GAS  /tmp/ccSGqrxa.s 			page 107
+ARM GAS  /tmp/ccQNMSl4.s 			page 107
 
 
 3337:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #endif /* RCC_CIR_PLLSAIRDYC */
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2414              		.loc 1 3215 44 discriminator 1 view .LVU788
  2415 0042 13F00C0F 		tst	r3, #12
  2416 0046 07D0     		beq	.L198
-ARM GAS  /tmp/ccSGqrxa.s 			page 108
+ARM GAS  /tmp/ccQNMSl4.s 			page 108
 
 
 3217:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2456              		.loc 1 3232 8 discriminator 1 view .LVU803
  2457 0078 6428     		cmp	r0, #100
  2458 007a F5D9     		bls	.L188
-ARM GAS  /tmp/ccSGqrxa.s 			page 109
+ARM GAS  /tmp/ccQNMSl4.s 			page 109
 
 
  2459 007c D3E7     		b	.L186
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2499              		.loc 1 3258 3 is_stmt 1 view .LVU817
  2500 00aa 2C4A     		ldr	r2, .L203
  2501 00ac 1368     		ldr	r3, [r2]
-ARM GAS  /tmp/ccSGqrxa.s 			page 110
+ARM GAS  /tmp/ccQNMSl4.s 			page 110
 
 
  2502 00ae 23F08063 		bic	r3, r3, #67108864
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2542 00dc 1B68     		ldr	r3, [r3]
 3278:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
  2543              		.loc 1 3278 46 discriminator 1 view .LVU832
-ARM GAS  /tmp/ccSGqrxa.s 			page 111
+ARM GAS  /tmp/ccQNMSl4.s 			page 111
 
 
  2544 00de 13F0005F 		tst	r3, #536870912
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2584 0120 DA60     		str	r2, [r3, #12]
 3332:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #endif /* RCC_CIR_PLLI2SRDYC */
  2585              		.loc 1 3332 3 view .LVU847
-ARM GAS  /tmp/ccSGqrxa.s 			page 112
+ARM GAS  /tmp/ccQNMSl4.s 			page 112
 
 
  2586 0122 DA68     		ldr	r2, [r3, #12]
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2632              		.syntax unified
  2633              		.thumb
  2634              		.thumb_func
-ARM GAS  /tmp/ccSGqrxa.s 			page 113
+ARM GAS  /tmp/ccQNMSl4.s 			page 113
 
 
  2636              	HAL_RCC_OscConfig:
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3386:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
 3387:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 3388:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Check the parameters */
-ARM GAS  /tmp/ccSGqrxa.s 			page 114
+ARM GAS  /tmp/ccQNMSl4.s 			page 114
 
 
 3389:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   assert_param(IS_RCC_OSCILLATORTYPE(RCC_OscInitStruct->OscillatorType));
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3409:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         return HAL_ERROR;
 3410:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       }
 3411:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
-ARM GAS  /tmp/ccSGqrxa.s 			page 115
+ARM GAS  /tmp/ccQNMSl4.s 			page 115
 
 
 3412:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     else
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3425:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
 3426:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           if ((HAL_GetTick() - tickstart) > HSE_TIMEOUT_VALUE)
  2734              		.loc 1 3426 11 is_stmt 1 view .LVU891
-ARM GAS  /tmp/ccSGqrxa.s 			page 116
+ARM GAS  /tmp/ccQNMSl4.s 			page 116
 
 
  2735              		.loc 1 3426 16 is_stmt 0 view .LVU892
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3436:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
 3437:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         /* Wait till HSE is bypassed or disabled */
 3438:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         while (__HAL_RCC_GET_FLAG(RCC_FLAG_HSERDY) != RESET)
-ARM GAS  /tmp/ccSGqrxa.s 			page 117
+ARM GAS  /tmp/ccQNMSl4.s 			page 117
 
 
 3439:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2802              	.L225:
 3461:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #else
 3462:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     if ((__HAL_RCC_GET_SYSCLK_SOURCE() == RCC_CFGR_SWS_HSI)
-ARM GAS  /tmp/ccSGqrxa.s 			page 118
+ARM GAS  /tmp/ccQNMSl4.s 			page 118
 
 
 3463:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         || \
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3492:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
 3493:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           if ((HAL_GetTick() - tickstart) > HSI_TIMEOUT_VALUE)
  2828              		.loc 1 3493 11 is_stmt 1 view .LVU925
-ARM GAS  /tmp/ccSGqrxa.s 			page 119
+ARM GAS  /tmp/ccQNMSl4.s 			page 119
 
 
  2829              		.loc 1 3493 16 is_stmt 0 view .LVU926
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2874              	.L219:
 3438:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
  2875              		.loc 1 3438 52 discriminator 1 view .LVU938
-ARM GAS  /tmp/ccSGqrxa.s 			page 120
+ARM GAS  /tmp/ccQNMSl4.s 			page 120
 
 
 3438:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2916 014e 1368     		ldr	r3, [r2]
  2917 0150 23F0F803 		bic	r3, r3, #248
  2918 0154 2169     		ldr	r1, [r4, #16]
-ARM GAS  /tmp/ccSGqrxa.s 			page 121
+ARM GAS  /tmp/ccQNMSl4.s 			page 121
 
 
  2919 0156 43EAC103 		orr	r3, r3, r1, lsl #3
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  2935              		.loc 1 3531 7 is_stmt 1 view .LVU960
  2936 016a 444B     		ldr	r3, .L280+4
  2937 016c 0122     		movs	r2, #1
-ARM GAS  /tmp/ccSGqrxa.s 			page 122
+ARM GAS  /tmp/ccQNMSl4.s 			page 122
 
 
  2938 016e C3F8802E 		str	r2, [r3, #3712]
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3555:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       {
 3556:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         if ((HAL_GetTick() - tickstart) > LSI_TIMEOUT_VALUE)
 3557:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
-ARM GAS  /tmp/ccSGqrxa.s 			page 123
+ARM GAS  /tmp/ccQNMSl4.s 			page 123
 
 
 3558:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           return HAL_TIMEOUT;
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3612:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     }
 3613:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     else
 3614:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
-ARM GAS  /tmp/ccSGqrxa.s 			page 124
+ARM GAS  /tmp/ccQNMSl4.s 			page 124
 
 
 3615:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       /* Get Start Tick*/
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3669:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                                  RCC_OscInitStruct->PLL.PLLM                                       
 3670:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                                  (RCC_OscInitStruct->PLL.PLLN << RCC_PLLCFGR_PLLN_Pos)             
 3671:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                                  (((RCC_OscInitStruct->PLL.PLLP >> 1U) - 1U) << RCC_PLLCFGR_PLLP_Po
-ARM GAS  /tmp/ccSGqrxa.s 			page 125
+ARM GAS  /tmp/ccQNMSl4.s 			page 125
 
 
 3672:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****                                  (RCC_OscInitStruct->PLL.PLLQ << RCC_PLLCFGR_PLLQ_Pos)             
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3726:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** #else
 3727:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         if (((RCC_OscInitStruct->PLL.PLLState) == RCC_PLL_OFF) ||
 3728:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****             (READ_BIT(pll_config, RCC_PLLCFGR_PLLSRC) != RCC_OscInitStruct->PLL.PLLSource) ||
-ARM GAS  /tmp/ccSGqrxa.s 			page 126
+ARM GAS  /tmp/ccQNMSl4.s 			page 126
 
 
 3729:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****             (READ_BIT(pll_config, RCC_PLLCFGR_PLLM) != (RCC_OscInitStruct->PLL.PLLM) << RCC_PLLCFGR
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3003              		.loc 1 3508 21 is_stmt 0 view .LVU978
  3004 01b6 FFF7FEFF 		bl	HAL_GetTick
  3005              	.LVL233:
-ARM GAS  /tmp/ccSGqrxa.s 			page 127
+ARM GAS  /tmp/ccQNMSl4.s 			page 127
 
 
  3006 01ba 0546     		mov	r5, r0
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3045              		.loc 1 3554 50 discriminator 1 view .LVU993
  3046 01e4 13F0020F 		tst	r3, #2
  3047 01e8 05D0     		beq	.L232
-ARM GAS  /tmp/ccSGqrxa.s 			page 128
+ARM GAS  /tmp/ccQNMSl4.s 			page 128
 
 
 3556:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****         {
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3575:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****       pwrclkchanged = SET;
  3087              		.loc 1 3575 7 view .LVU1009
  3088 0216 1B6C     		ldr	r3, [r3, #64]
-ARM GAS  /tmp/ccSGqrxa.s 			page 129
+ARM GAS  /tmp/ccQNMSl4.s 			page 129
 
 
  3089 0218 03F08053 		and	r3, r3, #268435456
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3129              		.loc 1 3599 5 view .LVU1023
 3599:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     {
  3130              		.loc 1 3599 27 is_stmt 0 view .LVU1024
-ARM GAS  /tmp/ccSGqrxa.s 			page 130
+ARM GAS  /tmp/ccQNMSl4.s 			page 130
 
 
  3131 024a A368     		ldr	r3, [r4, #8]
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3173              	.LVL248:
  3174              	.L274:
 3582:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c **** 
-ARM GAS  /tmp/ccSGqrxa.s 			page 131
+ARM GAS  /tmp/ccQNMSl4.s 			page 131
 
 
  3175              		.loc 1 3582 7 is_stmt 1 view .LVU1037
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3218 02c0 1A6F     		ldr	r2, [r3, #112]
  3219 02c2 42F00102 		orr	r2, r2, #1
  3220 02c6 1A67     		str	r2, [r3, #112]
-ARM GAS  /tmp/ccSGqrxa.s 			page 132
+ARM GAS  /tmp/ccQNMSl4.s 			page 132
 
 
  3221 02c8 BFE7     		b	.L244
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3259              		.loc 1 3637 30 is_stmt 0 view .LVU1064
  3260 02ec A369     		ldr	r3, [r4, #24]
 3637:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   {
-ARM GAS  /tmp/ccSGqrxa.s 			page 133
+ARM GAS  /tmp/ccQNMSl4.s 			page 133
 
 
  3261              		.loc 1 3637 6 view .LVU1065
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3300 031c 001B     		subs	r0, r0, r4
 3700:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
  3301              		.loc 1 3700 14 discriminator 1 view .LVU1081
-ARM GAS  /tmp/ccSGqrxa.s 			page 134
+ARM GAS  /tmp/ccQNMSl4.s 			page 134
 
 
  3302 031e 0228     		cmp	r0, #2
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3341 0340 13F0007F 		tst	r3, #33554432
  3342 0344 05D0     		beq	.L279
 3661:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
-ARM GAS  /tmp/ccSGqrxa.s 			page 135
+ARM GAS  /tmp/ccQNMSl4.s 			page 135
 
 
  3343              		.loc 1 3661 11 is_stmt 1 view .LVU1097
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3386              		.loc 1 3681 52 discriminator 1 view .LVU1108
  3387 0388 13F0007F 		tst	r3, #33554432
  3388 038c 05D1     		bne	.L252
-ARM GAS  /tmp/ccSGqrxa.s 			page 136
+ARM GAS  /tmp/ccQNMSl4.s 			page 136
 
 
 3683:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****           {
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3427              		.loc 1 3720 92 discriminator 1 view .LVU1124
  3428 03ba 8A42     		cmp	r2, r1
  3429 03bc 7FF45DAE 		bne	.L212
-ARM GAS  /tmp/ccSGqrxa.s 			page 137
+ARM GAS  /tmp/ccQNMSl4.s 			page 137
 
 
 3722:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****             (READ_BIT(pll_config, RCC_PLLCFGR_PLLP) != (((RCC_OscInitStruct->PLL.PLLP >> 1U) - 1U))
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3469 0402 C4E6     		b	.L207
  3470              	.LVL272:
  3471              	.L266:
-ARM GAS  /tmp/ccSGqrxa.s 			page 138
+ARM GAS  /tmp/ccQNMSl4.s 			page 138
 
 
  3472              	.LCFI14:
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3758:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   if ((RCC->CR & RCC_CR_HSEBYP) == RCC_CR_HSEBYP)
  3511              		.loc 1 3758 3 is_stmt 1 view .LVU1145
  3512              		.loc 1 3758 11 is_stmt 0 view .LVU1146
-ARM GAS  /tmp/ccSGqrxa.s 			page 139
+ARM GAS  /tmp/ccQNMSl4.s 			page 139
 
 
  3513 0004 324B     		ldr	r3, .L297
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3783:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   /* Get the LSE configuration -----------------------------------------------*/
 3784:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   if ((RCC->BDCR & RCC_BDCR_LSEBYP) == RCC_BDCR_LSEBYP)
  3543              		.loc 1 3784 3 is_stmt 1 view .LVU1159
-ARM GAS  /tmp/ccSGqrxa.s 			page 140
+ARM GAS  /tmp/ccQNMSl4.s 			page 140
 
 
  3544              		.loc 1 3784 11 is_stmt 0 view .LVU1160
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3810:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****     RCC_OscInitStruct->PLL.PLLState = RCC_PLL_ON;
  3573              		.loc 1 3810 5 is_stmt 1 view .LVU1172
  3574              		.loc 1 3810 37 is_stmt 0 view .LVU1173
-ARM GAS  /tmp/ccSGqrxa.s 			page 141
+ARM GAS  /tmp/ccQNMSl4.s 			page 141
 
 
  3575 0050 0223     		movs	r3, #2
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3618              		.loc 1 3821 3 is_stmt 1 view .LVU1196
  3619              		.loc 1 3821 48 is_stmt 0 view .LVU1197
  3620 0084 5368     		ldr	r3, [r2, #4]
-ARM GAS  /tmp/ccSGqrxa.s 			page 142
+ARM GAS  /tmp/ccQNMSl4.s 			page 142
 
 
  3621              		.loc 1 3821 33 view .LVU1198
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
 3790:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.c ****   }
  3661              		.loc 1 3790 33 is_stmt 0 view .LVU1214
  3662 00b6 0123     		movs	r3, #1
-ARM GAS  /tmp/ccSGqrxa.s 			page 143
+ARM GAS  /tmp/ccQNMSl4.s 			page 143
 
 
  3663 00b8 8360     		str	r3, [r0, #8]
@@ -8564,55 +8564,55 @@ ARM GAS  /tmp/ccSGqrxa.s 			page 1
  3698              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h"
  3699              		.file 9 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h"
  3700              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
-ARM GAS  /tmp/ccSGqrxa.s 			page 144
+ARM GAS  /tmp/ccQNMSl4.s 			page 144
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32f4xx_hal_rcc_ex.c
-     /tmp/ccSGqrxa.s:21     .text.HAL_RCCEx_PeriphCLKConfig:00000000 $t
-     /tmp/ccSGqrxa.s:27     .text.HAL_RCCEx_PeriphCLKConfig:00000000 HAL_RCCEx_PeriphCLKConfig
-     /tmp/ccSGqrxa.s:529    .text.HAL_RCCEx_PeriphCLKConfig:00000268 $d
-     /tmp/ccSGqrxa.s:541    .text.HAL_RCCEx_PeriphCLKConfig:00000278 $t
-     /tmp/ccSGqrxa.s:884    .text.HAL_RCCEx_PeriphCLKConfig:00000464 $d
-     /tmp/ccSGqrxa.s:890    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 $t
-     /tmp/ccSGqrxa.s:896    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 HAL_RCCEx_GetPeriphCLKConfig
-     /tmp/ccSGqrxa.s:1085   .text.HAL_RCCEx_GetPeriphCLKConfig:00000104 $d
-     /tmp/ccSGqrxa.s:1090   .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 $t
-     /tmp/ccSGqrxa.s:1096   .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 HAL_RCCEx_GetPeriphCLKFreq
-     /tmp/ccSGqrxa.s:1118   .text.HAL_RCCEx_GetPeriphCLKFreq:0000000a $d
-     /tmp/ccSGqrxa.s:1126   .text.HAL_RCCEx_GetPeriphCLKFreq:0000001a $t
-     /tmp/ccSGqrxa.s:1658   .text.HAL_RCCEx_GetPeriphCLKFreq:000002dc $d
-     /tmp/ccSGqrxa.s:1665   .text.HAL_RCCEx_GetPeriphCLKFreq:000002ec $t
-     /tmp/ccSGqrxa.s:1683   .text.HAL_RCCEx_GetPeriphCLKFreq:000002f8 $d
-     /tmp/ccSGqrxa.s:1688   .text.HAL_RCCEx_SelectLSEMode:00000000 $t
-     /tmp/ccSGqrxa.s:1694   .text.HAL_RCCEx_SelectLSEMode:00000000 HAL_RCCEx_SelectLSEMode
-     /tmp/ccSGqrxa.s:1724   .text.HAL_RCCEx_SelectLSEMode:0000001c $d
-     /tmp/ccSGqrxa.s:1729   .text.HAL_RCCEx_EnablePLLI2S:00000000 $t
-     /tmp/ccSGqrxa.s:1735   .text.HAL_RCCEx_EnablePLLI2S:00000000 HAL_RCCEx_EnablePLLI2S
-     /tmp/ccSGqrxa.s:1844   .text.HAL_RCCEx_EnablePLLI2S:00000074 $d
-     /tmp/ccSGqrxa.s:1850   .text.HAL_RCCEx_DisablePLLI2S:00000000 $t
-     /tmp/ccSGqrxa.s:1856   .text.HAL_RCCEx_DisablePLLI2S:00000000 HAL_RCCEx_DisablePLLI2S
-     /tmp/ccSGqrxa.s:1910   .text.HAL_RCCEx_DisablePLLI2S:0000002c $d
-     /tmp/ccSGqrxa.s:1916   .text.HAL_RCCEx_EnablePLLSAI:00000000 $t
-     /tmp/ccSGqrxa.s:1922   .text.HAL_RCCEx_EnablePLLSAI:00000000 HAL_RCCEx_EnablePLLSAI
-     /tmp/ccSGqrxa.s:2028   .text.HAL_RCCEx_EnablePLLSAI:0000006c $d
-     /tmp/ccSGqrxa.s:2034   .text.HAL_RCCEx_DisablePLLSAI:00000000 $t
-     /tmp/ccSGqrxa.s:2040   .text.HAL_RCCEx_DisablePLLSAI:00000000 HAL_RCCEx_DisablePLLSAI
-     /tmp/ccSGqrxa.s:2094   .text.HAL_RCCEx_DisablePLLSAI:0000002c $d
-     /tmp/ccSGqrxa.s:2100   .text.HAL_RCC_GetSysClockFreq:00000000 $t
-     /tmp/ccSGqrxa.s:2106   .text.HAL_RCC_GetSysClockFreq:00000000 HAL_RCC_GetSysClockFreq
-     /tmp/ccSGqrxa.s:2328   .text.HAL_RCC_GetSysClockFreq:00000184 $d
-     /tmp/ccSGqrxa.s:2335   .text.HAL_RCC_DeInit:00000000 $t
-     /tmp/ccSGqrxa.s:2341   .text.HAL_RCC_DeInit:00000000 HAL_RCC_DeInit
-     /tmp/ccSGqrxa.s:2621   .text.HAL_RCC_DeInit:0000015c $d
-     /tmp/ccSGqrxa.s:2630   .text.HAL_RCC_OscConfig:00000000 $t
-     /tmp/ccSGqrxa.s:2636   .text.HAL_RCC_OscConfig:00000000 HAL_RCC_OscConfig
-     /tmp/ccSGqrxa.s:3170   .text.HAL_RCC_OscConfig:00000278 $d
-     /tmp/ccSGqrxa.s:3176   .text.HAL_RCC_OscConfig:00000284 $t
-     /tmp/ccSGqrxa.s:3486   .text.HAL_RCC_OscConfig:00000408 $d
-     /tmp/ccSGqrxa.s:3493   .text.HAL_RCC_GetOscConfig:00000000 $t
-     /tmp/ccSGqrxa.s:3499   .text.HAL_RCC_GetOscConfig:00000000 HAL_RCC_GetOscConfig
-     /tmp/ccSGqrxa.s:3686   .text.HAL_RCC_GetOscConfig:000000d0 $d
+     /tmp/ccQNMSl4.s:21     .text.HAL_RCCEx_PeriphCLKConfig:00000000 $t
+     /tmp/ccQNMSl4.s:27     .text.HAL_RCCEx_PeriphCLKConfig:00000000 HAL_RCCEx_PeriphCLKConfig
+     /tmp/ccQNMSl4.s:529    .text.HAL_RCCEx_PeriphCLKConfig:00000268 $d
+     /tmp/ccQNMSl4.s:541    .text.HAL_RCCEx_PeriphCLKConfig:00000278 $t
+     /tmp/ccQNMSl4.s:884    .text.HAL_RCCEx_PeriphCLKConfig:00000464 $d
+     /tmp/ccQNMSl4.s:890    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 $t
+     /tmp/ccQNMSl4.s:896    .text.HAL_RCCEx_GetPeriphCLKConfig:00000000 HAL_RCCEx_GetPeriphCLKConfig
+     /tmp/ccQNMSl4.s:1085   .text.HAL_RCCEx_GetPeriphCLKConfig:00000104 $d
+     /tmp/ccQNMSl4.s:1090   .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 $t
+     /tmp/ccQNMSl4.s:1096   .text.HAL_RCCEx_GetPeriphCLKFreq:00000000 HAL_RCCEx_GetPeriphCLKFreq
+     /tmp/ccQNMSl4.s:1118   .text.HAL_RCCEx_GetPeriphCLKFreq:0000000a $d
+     /tmp/ccQNMSl4.s:1126   .text.HAL_RCCEx_GetPeriphCLKFreq:0000001a $t
+     /tmp/ccQNMSl4.s:1658   .text.HAL_RCCEx_GetPeriphCLKFreq:000002dc $d
+     /tmp/ccQNMSl4.s:1665   .text.HAL_RCCEx_GetPeriphCLKFreq:000002ec $t
+     /tmp/ccQNMSl4.s:1683   .text.HAL_RCCEx_GetPeriphCLKFreq:000002f8 $d
+     /tmp/ccQNMSl4.s:1688   .text.HAL_RCCEx_SelectLSEMode:00000000 $t
+     /tmp/ccQNMSl4.s:1694   .text.HAL_RCCEx_SelectLSEMode:00000000 HAL_RCCEx_SelectLSEMode
+     /tmp/ccQNMSl4.s:1724   .text.HAL_RCCEx_SelectLSEMode:0000001c $d
+     /tmp/ccQNMSl4.s:1729   .text.HAL_RCCEx_EnablePLLI2S:00000000 $t
+     /tmp/ccQNMSl4.s:1735   .text.HAL_RCCEx_EnablePLLI2S:00000000 HAL_RCCEx_EnablePLLI2S
+     /tmp/ccQNMSl4.s:1844   .text.HAL_RCCEx_EnablePLLI2S:00000074 $d
+     /tmp/ccQNMSl4.s:1850   .text.HAL_RCCEx_DisablePLLI2S:00000000 $t
+     /tmp/ccQNMSl4.s:1856   .text.HAL_RCCEx_DisablePLLI2S:00000000 HAL_RCCEx_DisablePLLI2S
+     /tmp/ccQNMSl4.s:1910   .text.HAL_RCCEx_DisablePLLI2S:0000002c $d
+     /tmp/ccQNMSl4.s:1916   .text.HAL_RCCEx_EnablePLLSAI:00000000 $t
+     /tmp/ccQNMSl4.s:1922   .text.HAL_RCCEx_EnablePLLSAI:00000000 HAL_RCCEx_EnablePLLSAI
+     /tmp/ccQNMSl4.s:2028   .text.HAL_RCCEx_EnablePLLSAI:0000006c $d
+     /tmp/ccQNMSl4.s:2034   .text.HAL_RCCEx_DisablePLLSAI:00000000 $t
+     /tmp/ccQNMSl4.s:2040   .text.HAL_RCCEx_DisablePLLSAI:00000000 HAL_RCCEx_DisablePLLSAI
+     /tmp/ccQNMSl4.s:2094   .text.HAL_RCCEx_DisablePLLSAI:0000002c $d
+     /tmp/ccQNMSl4.s:2100   .text.HAL_RCC_GetSysClockFreq:00000000 $t
+     /tmp/ccQNMSl4.s:2106   .text.HAL_RCC_GetSysClockFreq:00000000 HAL_RCC_GetSysClockFreq
+     /tmp/ccQNMSl4.s:2328   .text.HAL_RCC_GetSysClockFreq:00000184 $d
+     /tmp/ccQNMSl4.s:2335   .text.HAL_RCC_DeInit:00000000 $t
+     /tmp/ccQNMSl4.s:2341   .text.HAL_RCC_DeInit:00000000 HAL_RCC_DeInit
+     /tmp/ccQNMSl4.s:2621   .text.HAL_RCC_DeInit:0000015c $d
+     /tmp/ccQNMSl4.s:2630   .text.HAL_RCC_OscConfig:00000000 $t
+     /tmp/ccQNMSl4.s:2636   .text.HAL_RCC_OscConfig:00000000 HAL_RCC_OscConfig
+     /tmp/ccQNMSl4.s:3170   .text.HAL_RCC_OscConfig:00000278 $d
+     /tmp/ccQNMSl4.s:3176   .text.HAL_RCC_OscConfig:00000284 $t
+     /tmp/ccQNMSl4.s:3486   .text.HAL_RCC_OscConfig:00000408 $d
+     /tmp/ccQNMSl4.s:3493   .text.HAL_RCC_GetOscConfig:00000000 $t
+     /tmp/ccQNMSl4.s:3499   .text.HAL_RCC_GetOscConfig:00000000 HAL_RCC_GetOscConfig
+     /tmp/ccQNMSl4.s:3686   .text.HAL_RCC_GetOscConfig:000000d0 $d
 
 UNDEFINED SYMBOLS
 HAL_GetTick

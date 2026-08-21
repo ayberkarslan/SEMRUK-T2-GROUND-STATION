@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc1SLc5J.s 			page 1
+ARM GAS  /tmp/ccIO6c88.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
   28:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       The SPI HAL driver can be used as follows:
   29:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
   30:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       (#) Declare a SPI_HandleTypeDef handle structure, for example:
-ARM GAS  /tmp/cc1SLc5J.s 			page 2
+ARM GAS  /tmp/ccIO6c88.s 			page 2
 
 
   31:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           SPI_HandleTypeDef  hspi;
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
   85:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****             (++) ErrorCallback         : SPI Error callback
   86:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****             (++) AbortCpltCallback     : SPI Abort callback
   87:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****             (++) MspInitCallback       : SPI Msp Init callback
-ARM GAS  /tmp/cc1SLc5J.s 			page 3
+ARM GAS  /tmp/ccIO6c88.s 			page 3
 
 
   88:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****             (++) MspDeInitCallback     : SPI Msp DeInit callback
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  142:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****        DataSize = SPI_DATASIZE_8BIT:
  143:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****        +-------------------------------------------------------------------------------------------
  144:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****        |         |                | 2Lines Fullduplex   |     2Lines RxOnly    |         1Line     
-ARM GAS  /tmp/cc1SLc5J.s 			page 4
+ARM GAS  /tmp/ccIO6c88.s 			page 4
 
 
  145:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****        | Process | Transfer mode  |---------------------|----------------------|-------------------
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  199:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   */
  200:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  201:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** /* Includes ------------------------------------------------------------------*/
-ARM GAS  /tmp/cc1SLc5J.s 			page 5
+ARM GAS  /tmp/ccIO6c88.s 			page 5
 
 
  202:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #include "stm32f4xx_hal.h"
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  256:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_SPI_CRC */
  257:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** static void SPI_AbortRx_ISR(SPI_HandleTypeDef *hspi);
  258:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** static void SPI_AbortTx_ISR(SPI_HandleTypeDef *hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 6
+ARM GAS  /tmp/ccIO6c88.s 			page 6
 
 
  259:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** static void SPI_CloseRxTx_ISR(SPI_HandleTypeDef *hspi);
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  313:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** HAL_StatusTypeDef HAL_SPI_Init(SPI_HandleTypeDef *hspi)
  314:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
  315:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Check the SPI handle allocation */
-ARM GAS  /tmp/cc1SLc5J.s 			page 7
+ARM GAS  /tmp/ccIO6c88.s 			page 7
 
 
  316:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi == NULL)
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  370:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->TxCpltCallback       = HAL_SPI_TxCpltCallback;       /* Legacy weak TxCpltCallback       
  371:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->RxCpltCallback       = HAL_SPI_RxCpltCallback;       /* Legacy weak RxCpltCallback       
  372:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->TxRxCpltCallback     = HAL_SPI_TxRxCpltCallback;     /* Legacy weak TxRxCpltCallback     
-ARM GAS  /tmp/cc1SLc5J.s 			page 8
+ARM GAS  /tmp/ccIO6c88.s 			page 8
 
 
  373:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->TxHalfCpltCallback   = HAL_SPI_TxHalfCpltCallback;   /* Legacy weak TxHalfCpltCallback   
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  427:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->ErrorCode = HAL_SPI_ERROR_NONE;
  428:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->State     = HAL_SPI_STATE_READY;
  429:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 9
+ARM GAS  /tmp/ccIO6c88.s 			page 9
 
 
  430:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   return HAL_OK;
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  484:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
  485:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Prevent unused argument(s) compilation warning */
  486:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   UNUSED(hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 10
+ARM GAS  /tmp/ccIO6c88.s 			page 10
 
 
  487:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  541:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  542:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       case HAL_SPI_RX_COMPLETE_CB_ID :
  543:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->RxCpltCallback = pCallback;
-ARM GAS  /tmp/cc1SLc5J.s 			page 11
+ARM GAS  /tmp/ccIO6c88.s 			page 11
 
 
  544:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         break;
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  598:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  599:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       default :
  600:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         /* Update the error code */
-ARM GAS  /tmp/cc1SLc5J.s 			page 12
+ARM GAS  /tmp/ccIO6c88.s 			page 12
 
 
  601:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_INVALID_CALLBACK);
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  655:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         break;
  656:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  657:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       case HAL_SPI_RX_HALF_COMPLETE_CB_ID :
-ARM GAS  /tmp/cc1SLc5J.s 			page 13
+ARM GAS  /tmp/ccIO6c88.s 			page 13
 
 
  658:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->RxHalfCpltCallback = HAL_SPI_RxHalfCpltCallback;     /* Legacy weak RxHalfCpltCallbac
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  712:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  713:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Update the error code */
  714:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_INVALID_CALLBACK);
-ARM GAS  /tmp/cc1SLc5J.s 			page 14
+ARM GAS  /tmp/ccIO6c88.s 			page 14
 
 
  715:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  769:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @retval HAL status
  770:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   */
  771:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** HAL_StatusTypeDef HAL_SPI_Transmit(SPI_HandleTypeDef *hspi, const uint8_t *pData, uint16_t Size, ui
-ARM GAS  /tmp/cc1SLc5J.s 			page 15
+ARM GAS  /tmp/ccIO6c88.s 			page 15
 
 
  772:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  826:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Check if the SPI is already enabled */
  827:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if ((hspi->Instance->CR1 & SPI_CR1_SPE) != SPI_CR1_SPE)
  828:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 16
+ARM GAS  /tmp/ccIO6c88.s 			page 16
 
 
  829:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Enable SPI peripheral */
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  883:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  884:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         /* Timeout management */
  885:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         if ((((HAL_GetTick() - tickstart) >=  Timeout) && (Timeout != HAL_MAX_DELAY)) || (Timeout =
-ARM GAS  /tmp/cc1SLc5J.s 			page 17
+ARM GAS  /tmp/ccIO6c88.s 			page 17
 
 
  886:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         {
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  940:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** HAL_StatusTypeDef HAL_SPI_Receive(SPI_HandleTypeDef *hspi, uint8_t *pData, uint16_t Size, uint32_t 
  941:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
  942:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_SPI_CRC != 0U)
-ARM GAS  /tmp/cc1SLc5J.s 			page 18
+ARM GAS  /tmp/ccIO6c88.s 			page 18
 
 
  943:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __IO uint32_t tmpreg = 0U;
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  997:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Disable SPI Peripheral before set 1Line direction (BIDIOE bit) */
  998:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     __HAL_SPI_DISABLE(hspi);
  999:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SPI_1LINE_RX(hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 19
+ARM GAS  /tmp/ccIO6c88.s 			page 19
 
 
 1000:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1054:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           return HAL_TIMEOUT;
 1055:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         }
 1056:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
-ARM GAS  /tmp/cc1SLc5J.s 			page 20
+ARM GAS  /tmp/ccIO6c88.s 			page 20
 
 
 1057:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1111:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
 1112:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_CRC);
 1113:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     __HAL_SPI_CLEAR_CRCERRFLAG(hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 21
+ARM GAS  /tmp/ccIO6c88.s 			page 21
 
 
 1114:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1168:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
 1169:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     return HAL_BUSY;
 1170:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
-ARM GAS  /tmp/cc1SLc5J.s 			page 22
+ARM GAS  /tmp/ccIO6c88.s 			page 22
 
 
 1171:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1225:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       if ((hspi->TxXferCount == 0U) && (hspi->Init.CRCCalculation == SPI_CRCCALCULATION_ENABLE))
 1226:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
 1227:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         SET_BIT(hspi->Instance->CR1, SPI_CR1_CRCNEXT);
-ARM GAS  /tmp/cc1SLc5J.s 			page 23
+ARM GAS  /tmp/ccIO6c88.s 			page 23
 
 
 1228:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1282:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         SET_BIT(hspi->Instance->CR1, SPI_CR1_CRCNEXT);
 1283:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
 1284:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_SPI_CRC */
-ARM GAS  /tmp/cc1SLc5J.s 			page 24
+ARM GAS  /tmp/ccIO6c88.s 			page 24
 
 
 1285:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1339:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* To avoid GCC warning */
 1340:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     UNUSED(tmpreg);
 1341:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
-ARM GAS  /tmp/cc1SLc5J.s 			page 25
+ARM GAS  /tmp/ccIO6c88.s 			page 25
 
 
 1342:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1396:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 1397:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 1398:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if ((pData == NULL) || (Size == 0U))
-ARM GAS  /tmp/cc1SLc5J.s 			page 26
+ARM GAS  /tmp/ccIO6c88.s 			page 26
 
 
 1399:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1453:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Enable SPI peripheral */
 1454:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     __HAL_SPI_ENABLE(hspi);
 1455:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
-ARM GAS  /tmp/cc1SLc5J.s 			page 27
+ARM GAS  /tmp/ccIO6c88.s 			page 27
 
 
 1456:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1510:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Set the function for IT treatment */
 1511:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->Init.DataSize > SPI_DATASIZE_8BIT)
 1512:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 28
+ARM GAS  /tmp/ccIO6c88.s 			page 28
 
 
 1513:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->RxISR = SPI_RxISR_16BIT;
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1567:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   uint32_t             tmp_mode;
 1568:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   HAL_SPI_StateTypeDef tmp_state;
 1569:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 29
+ARM GAS  /tmp/ccIO6c88.s 			page 29
 
 
 1570:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Check Direction parameter */
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1624:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
 1625:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_SPI_CRC */
 1626:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 30
+ARM GAS  /tmp/ccIO6c88.s 			page 30
 
 
 1627:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1681:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->pRxBuffPtr  = (uint8_t *)NULL;
 1682:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxISR       = NULL;
 1683:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxISR       = NULL;
-ARM GAS  /tmp/cc1SLc5J.s 			page 31
+ARM GAS  /tmp/ccIO6c88.s 			page 31
 
 
 1684:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferSize  = 0U;
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1738:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 1739:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Enable Tx DMA Request */
 1740:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   SET_BIT(hspi->Instance->CR2, SPI_CR2_TXDMAEN);
-ARM GAS  /tmp/cc1SLc5J.s 			page 32
+ARM GAS  /tmp/ccIO6c88.s 			page 32
 
 
 1741:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1795:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
 1796:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 1797:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Configure communication direction : 1Line */
-ARM GAS  /tmp/cc1SLc5J.s 			page 33
+ARM GAS  /tmp/ccIO6c88.s 			page 33
 
 
 1798:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->Init.Direction == SPI_DIRECTION_1LINE)
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1852:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   return HAL_OK;
 1853:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** }
 1854:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 34
+ARM GAS  /tmp/ccIO6c88.s 			page 34
 
 
 1855:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** /**
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1909:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferSize  = Size;
 1910:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferCount = Size;
 1911:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 35
+ARM GAS  /tmp/ccIO6c88.s 			page 35
 
 
 1912:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Init field not used in handle to zero */
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1966:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (HAL_OK != HAL_DMA_Start_IT(hspi->hdmatx, (uint32_t)hspi->pTxBuffPtr, (uint32_t)&hspi->Instanc
 1967:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****                                  hspi->TxXferCount))
 1968:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 36
+ARM GAS  /tmp/ccIO6c88.s 			page 36
 
 
 1969:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Update SPI error code */
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2023:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (HAL_IS_BIT_SET(hspi->Instance->CR2, SPI_CR2_TXEIE))
 2024:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
 2025:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->TxISR = SPI_AbortTx_ISR;
-ARM GAS  /tmp/cc1SLc5J.s 			page 37
+ARM GAS  /tmp/ccIO6c88.s 			page 37
 
 
 2026:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Wait HAL_SPI_STATE_ABORT state */
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2080:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         {
 2081:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_ABORT);
 2082:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           break;
-ARM GAS  /tmp/cc1SLc5J.s 			page 38
+ARM GAS  /tmp/ccIO6c88.s 			page 38
 
 
 2083:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         }
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2137:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 2138:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** /**
 2139:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @brief  Abort ongoing transfer (Interrupt mode).
-ARM GAS  /tmp/cc1SLc5J.s 			page 39
+ARM GAS  /tmp/ccIO6c88.s 			page 39
 
 
 2140:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @param  hspi SPI handle.
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2194:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
 2195:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_ABORT);
 2196:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         break;
-ARM GAS  /tmp/cc1SLc5J.s 			page 40
+ARM GAS  /tmp/ccIO6c88.s 			page 40
 
 
 2197:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2251:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
 2252:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
 2253:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Disable the SPI DMA Rx request if enabled */
-ARM GAS  /tmp/cc1SLc5J.s 			page 41
+ARM GAS  /tmp/ccIO6c88.s 			page 41
 
 
 2254:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (HAL_IS_BIT_SET(hspi->Instance->CR2, SPI_CR2_RXDMAEN))
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2308:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** /**
 2309:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @brief  Pause the DMA Transfer.
 2310:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @param  hspi pointer to a SPI_HandleTypeDef structure that contains
-ARM GAS  /tmp/cc1SLc5J.s 			page 42
+ARM GAS  /tmp/ccIO6c88.s 			page 42
 
 
 2311:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   *               the configuration information for the specified SPI module.
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2365:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Abort the SPI DMA tx Stream/Channel  */
 2366:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->hdmatx != NULL)
 2367:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 43
+ARM GAS  /tmp/ccIO6c88.s 			page 43
 
 
 2368:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     if (HAL_OK != HAL_DMA_Abort(hspi->hdmatx))
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2422:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
 2423:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       if (hspi->State != HAL_SPI_STATE_BUSY_TX)
 2424:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
-ARM GAS  /tmp/cc1SLc5J.s 			page 44
+ARM GAS  /tmp/ccIO6c88.s 			page 44
 
 
 2425:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_OVR);
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2479:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****             SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_ABORT);
 2480:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           }
 2481:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         }
-ARM GAS  /tmp/cc1SLc5J.s 			page 45
+ARM GAS  /tmp/ccIO6c88.s 			page 45
 
 
 2482:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2536:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
 2537:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Prevent unused argument(s) compilation warning */
 2538:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   UNUSED(hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 46
+ARM GAS  /tmp/ccIO6c88.s 			page 46
 
 
 2539:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2593:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** /**
 2594:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @brief  SPI error callback.
 2595:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @param  hspi pointer to a SPI_HandleTypeDef structure that contains
-ARM GAS  /tmp/cc1SLc5J.s 			page 47
+ARM GAS  /tmp/ccIO6c88.s 			page 47
 
 
 2596:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   *               the configuration information for SPI module.
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2650:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @retval SPI state
 2651:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   */
 2652:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** HAL_SPI_StateTypeDef HAL_SPI_GetState(const SPI_HandleTypeDef *hspi)
-ARM GAS  /tmp/cc1SLc5J.s 			page 48
+ARM GAS  /tmp/ccIO6c88.s 			page 48
 
 
 2653:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2707:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     if (SPI_EndRxTxTransaction(hspi, SPI_DEFAULT_TIMEOUT, tickstart) != HAL_OK)
 2708:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
 2709:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_FLAG);
-ARM GAS  /tmp/cc1SLc5J.s 			page 49
+ARM GAS  /tmp/ccIO6c88.s 			page 49
 
 
 2710:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2764:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* CRC handling */
 2765:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     if (hspi->Init.CRCCalculation == SPI_CRCCALCULATION_ENABLE)
 2766:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
-ARM GAS  /tmp/cc1SLc5J.s 			page 50
+ARM GAS  /tmp/ccIO6c88.s 			page 50
 
 
 2767:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       /* Wait until RXNE flag */
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2821:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Call user Rx complete callback */
 2822:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
 2823:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxCpltCallback(hspi);
-ARM GAS  /tmp/cc1SLc5J.s 			page 51
+ARM GAS  /tmp/ccIO6c88.s 			page 51
 
 
 2824:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #else
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2878:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->RxXferCount = 0U;
 2879:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     hspi->State = HAL_SPI_STATE_READY;
 2880:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 52
+ARM GAS  /tmp/ccIO6c88.s 			page 52
 
 
 2881:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_SPI_CRC != 0U)
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2935:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   SPI_HandleTypeDef *hspi = (SPI_HandleTypeDef *)(((DMA_HandleTypeDef *)hdma)->Parent);
 2936:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 2937:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Call user Rx half complete callback */
-ARM GAS  /tmp/cc1SLc5J.s 			page 53
+ARM GAS  /tmp/ccIO6c88.s 			page 53
 
 
 2938:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2992:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** static void SPI_DMAAbortOnError(DMA_HandleTypeDef *hdma)
 2993:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
 2994:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   SPI_HandleTypeDef *hspi = (SPI_HandleTypeDef *)(((DMA_HandleTypeDef *)hdma)->Parent);
-ARM GAS  /tmp/cc1SLc5J.s 			page 54
+ARM GAS  /tmp/ccIO6c88.s 			page 54
 
 
 2995:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferCount = 0U;
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3049:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Check no error during Abort procedure */
 3050:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->ErrorCode != HAL_SPI_ERROR_ABORT)
 3051:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 55
+ARM GAS  /tmp/ccIO6c88.s 			page 55
 
 
 3052:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Reset errorCode */
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3106:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* No Abort process still ongoing : All DMA Stream/Channel are aborted, call user Abort Complete 
 3107:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferCount = 0U;
 3108:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
-ARM GAS  /tmp/cc1SLc5J.s 			page 56
+ARM GAS  /tmp/ccIO6c88.s 			page 56
 
 
 3109:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3163:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
 3164:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** }
 3165:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 57
+ARM GAS  /tmp/ccIO6c88.s 			page 57
 
 
 3166:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_SPI_CRC != 0U)
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3220:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 3221:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Disable TXE interrupt */
 3222:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     __HAL_SPI_DISABLE_IT(hspi, SPI_IT_TXE);
-ARM GAS  /tmp/cc1SLc5J.s 			page 58
+ARM GAS  /tmp/ccIO6c88.s 			page 58
 
 
 3223:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3277:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* To avoid GCC warning */
 3278:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   UNUSED(tmpreg);
 3279:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 59
+ARM GAS  /tmp/ccIO6c88.s 			page 59
 
 
 3280:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Disable RXNE interrupt */
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3334:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __IO uint8_t  tmpreg8 = 0;
 3335:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 3336:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Initialize the 8bit temporary pointer */
-ARM GAS  /tmp/cc1SLc5J.s 			page 60
+ARM GAS  /tmp/ccIO6c88.s 			page 60
 
 
 3337:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   ptmpreg8 = (__IO uint8_t *)&hspi->Instance->DR;
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3391:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Read 16bit CRC to flush Data Register */
 3392:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   tmpreg = READ_REG(hspi->Instance->DR);
 3393:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* To avoid GCC warning */
-ARM GAS  /tmp/cc1SLc5J.s 			page 61
+ARM GAS  /tmp/ccIO6c88.s 			page 61
 
 
 3394:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   UNUSED(tmpreg);
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3448:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->TxXferCount == 0U)
 3449:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
 3450:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_SPI_CRC != 0U)
-ARM GAS  /tmp/cc1SLc5J.s 			page 62
+ARM GAS  /tmp/ccIO6c88.s 			page 62
 
 
 3451:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     if (hspi->Init.CRCCalculation == SPI_CRCCALCULATION_ENABLE)
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3505:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   tmp_timeout   = Timeout - (HAL_GetTick() - Tickstart);
 3506:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   tmp_tickstart = HAL_GetTick();
 3507:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 63
+ARM GAS  /tmp/ccIO6c88.s 			page 63
 
 
 3508:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Calculate Timeout based on a software loop to avoid blocking issue if Systick is disabled */
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3562:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   *               the configuration information for SPI module.
 3563:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @param  Timeout Timeout duration
 3564:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @param  Tickstart tick start value
-ARM GAS  /tmp/cc1SLc5J.s 			page 64
+ARM GAS  /tmp/ccIO6c88.s 			page 64
 
 
 3565:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   * @retval HAL status
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3619:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __IO uint32_t count;
 3620:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 3621:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Wait until TXE flag */
-ARM GAS  /tmp/cc1SLc5J.s 			page 65
+ARM GAS  /tmp/ccIO6c88.s 			page 65
 
 
 3622:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (SPI_WaitFlagStateUntilTimeout(hspi, SPI_FLAG_TXE, SET, Timeout, Tickstart) != HAL_OK)
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3676:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
 3677:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Wait until TXE flag is set */
 3678:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   do
-ARM GAS  /tmp/cc1SLc5J.s 			page 66
+ARM GAS  /tmp/ccIO6c88.s 			page 66
 
 
 3679:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3733:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #if (USE_HAL_SPI_REGISTER_CALLBACKS == 1U)
 3734:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->TxRxCpltCallback(hspi);
 3735:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #else
-ARM GAS  /tmp/cc1SLc5J.s 			page 67
+ARM GAS  /tmp/ccIO6c88.s 			page 67
 
 
 3736:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         HAL_SPI_TxRxCpltCallback(hspi);
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3790:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
 3791:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
 3792:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   else
-ARM GAS  /tmp/cc1SLc5J.s 			page 68
+ARM GAS  /tmp/ccIO6c88.s 			page 68
 
 
 3793:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3847:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (SPI_EndRxTxTransaction(hspi, SPI_DEFAULT_TIMEOUT, tickstart) != HAL_OK)
 3848:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
 3849:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SET_BIT(hspi->ErrorCode, HAL_SPI_ERROR_FLAG);
-ARM GAS  /tmp/cc1SLc5J.s 			page 69
+ARM GAS  /tmp/ccIO6c88.s 			page 69
 
 
 3850:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
   44 0006 164B     		ldr	r3, .L7
   45 0008 1B68     		ldr	r3, [r3]
   46 000a 164A     		ldr	r2, .L7+4
-ARM GAS  /tmp/cc1SLc5J.s 			page 70
+ARM GAS  /tmp/ccIO6c88.s 			page 70
 
 
   47 000c A2FB0323 		umull	r2, r3, r2, r3
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
   85 003c 23F04003 		bic	r3, r3, #64
   86 0040 1360     		str	r3, [r2]
 3903:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 71
+ARM GAS  /tmp/ccIO6c88.s 			page 71
 
 
 3904:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Disable TXEIE, RXNEIE and ERRIE(mode fault event, overrun error, TI frame error) interrupts */
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3920:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   */
 3921:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** static void SPI_AbortTx_ISR(SPI_HandleTypeDef *hspi)
 3922:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** {
-ARM GAS  /tmp/cc1SLc5J.s 			page 72
+ARM GAS  /tmp/ccIO6c88.s 			page 72
 
 
  127              		.loc 1 3922 1 is_stmt 1 view -0
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  173              		.cfi_offset 9, -8
  174              		.cfi_offset 14, -4
  175 0004 83B0     		sub	sp, sp, #12
-ARM GAS  /tmp/cc1SLc5J.s 			page 73
+ARM GAS  /tmp/ccIO6c88.s 			page 73
 
 
  176              	.LCFI3:
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  214              		.loc 1 3511 57 discriminator 1 view .LVU52
 3511:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  215              		.loc 1 3511 11 is_stmt 0 discriminator 1 view .LVU53
-ARM GAS  /tmp/cc1SLc5J.s 			page 74
+ARM GAS  /tmp/ccIO6c88.s 			page 74
 
 
  216 002e 2368     		ldr	r3, [r4]
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  256 005c 5368     		ldr	r3, [r2, #4]
  257              	.LVL13:
 3522:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 75
+ARM GAS  /tmp/ccIO6c88.s 			page 75
 
 
  258              		.loc 1 3522 9 is_stmt 0 view .LVU68
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  295              		.loc 1 3525 54 view .LVU85
  296 008c B3F5806F 		cmp	r3, #1024
  297 0090 ECD1     		bne	.L14
-ARM GAS  /tmp/cc1SLc5J.s 			page 76
+ARM GAS  /tmp/ccIO6c88.s 			page 76
 
 
  298              	.L15:
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  344              		.section	.text.SPI_EndRxTxTransaction,"ax",%progbits
  345              		.align	1
  346              		.syntax unified
-ARM GAS  /tmp/cc1SLc5J.s 			page 77
+ARM GAS  /tmp/ccIO6c88.s 			page 77
 
 
  347              		.thumb
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  392 0022 5B0D     		lsrs	r3, r3, #21
 3629:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Erratasheet: BSY bit may stay high at the end of a data transfer in Slave mode */
  393              		.loc 1 3629 43 view .LVU105
-ARM GAS  /tmp/cc1SLc5J.s 			page 78
+ARM GAS  /tmp/ccIO6c88.s 			page 78
 
 
  394 0024 4FF47A72 		mov	r2, #1000
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  434              		.cfi_restore_state
 3624:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     return HAL_TIMEOUT;
  435              		.loc 1 3624 5 is_stmt 1 view .LVU120
-ARM GAS  /tmp/cc1SLc5J.s 			page 79
+ARM GAS  /tmp/ccIO6c88.s 			page 79
 
 
  436 004e 636D     		ldr	r3, [r4, #84]
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  483              		@ args = 0, pretend = 0, frame = 0
  484              		@ frame_needed = 0, uses_anonymous_args = 0
 3568:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if ((hspi->Init.Mode == SPI_MODE_MASTER) && ((hspi->Init.Direction == SPI_DIRECTION_1LINE)
-ARM GAS  /tmp/cc1SLc5J.s 			page 80
+ARM GAS  /tmp/ccIO6c88.s 			page 80
 
 
  485              		.loc 1 3568 1 is_stmt 0 view .LVU130
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3582:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  527              		.loc 1 3582 10 discriminator 1 view .LVU143
  528 002c 20B3     		cbz	r0, .L46
-ARM GAS  /tmp/cc1SLc5J.s 			page 81
+ARM GAS  /tmp/ccIO6c88.s 			page 81
 
 
 3584:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         return HAL_TIMEOUT;
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  570 0062 43F02003 		orr	r3, r3, #32
  571 0066 6365     		str	r3, [r4, #84]
 3594:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       }
-ARM GAS  /tmp/cc1SLc5J.s 			page 82
+ARM GAS  /tmp/ccIO6c88.s 			page 82
 
 
  572              		.loc 1 3594 9 view .LVU157
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  618              		.thumb_func
  620              	HAL_SPI_MspInit:
  621              	.LVL34:
-ARM GAS  /tmp/cc1SLc5J.s 			page 83
+ARM GAS  /tmp/ccIO6c88.s 			page 83
 
 
  622              	.LFB136:
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  328:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   assert_param(IS_SPI_TIMODE(hspi->Init.TIMode));
  665              		.loc 1 328 3 view .LVU180
  329:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   if (hspi->Init.TIMode == SPI_TIMODE_DISABLE)
-ARM GAS  /tmp/cc1SLc5J.s 			page 84
+ARM GAS  /tmp/ccIO6c88.s 			page 84
 
 
  666              		.loc 1 329 3 view .LVU181
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  701 0024 94F85130 		ldrb	r3, [r4, #81]	@ zero_extendqisi2
  363:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  702              		.loc 1 363 6 view .LVU201
-ARM GAS  /tmp/cc1SLc5J.s 			page 85
+ARM GAS  /tmp/ccIO6c88.s 			page 85
 
 
  703 0028 002B     		cmp	r3, #0
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  752 0096 4B60     		str	r3, [r1, #4]
  424:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* SPI_I2SCFGR_I2SMOD */
  753              		.loc 1 424 3 view .LVU207
-ARM GAS  /tmp/cc1SLc5J.s 			page 86
+ARM GAS  /tmp/ccIO6c88.s 			page 86
 
 
  754 0098 2268     		ldr	r2, [r4]
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  797              		.weak	HAL_SPI_MspDeInit
  798              		.syntax unified
  799              		.thumb
-ARM GAS  /tmp/cc1SLc5J.s 			page 87
+ARM GAS  /tmp/ccIO6c88.s 			page 87
 
 
  800              		.thumb_func
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  846 000c 0268     		ldr	r2, [r0]
  847 000e 1368     		ldr	r3, [r2]
  848 0010 23F04003 		bic	r3, r3, #64
-ARM GAS  /tmp/cc1SLc5J.s 			page 88
+ARM GAS  /tmp/ccIO6c88.s 			page 88
 
 
  849 0014 1360     		str	r3, [r2]
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  892              		.cfi_startproc
  893              		@ args = 0, pretend = 0, frame = 8
  894              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/cc1SLc5J.s 			page 89
+ARM GAS  /tmp/ccIO6c88.s 			page 89
 
 
  772:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   uint32_t tickstart;
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  936 0026 38D0     		beq	.L73
  794:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  937              		.loc 1 794 3 is_stmt 1 view .LVU257
-ARM GAS  /tmp/cc1SLc5J.s 			page 90
+ARM GAS  /tmp/ccIO6c88.s 			page 90
 
 
  794:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  972              		.loc 1 807 3 is_stmt 1 view .LVU277
  807:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxISR       = NULL;
  973              		.loc 1 807 21 is_stmt 0 view .LVU278
-ARM GAS  /tmp/cc1SLc5J.s 			page 91
+ARM GAS  /tmp/ccIO6c88.s 			page 91
 
 
  974 0052 6364     		str	r3, [r4, #68]
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1011 007c 4346     		mov	r3, r8
  1012 007e 012B     		cmp	r3, #1
  1013 0080 58D1     		bne	.L96
-ARM GAS  /tmp/cc1SLc5J.s 			page 92
+ARM GAS  /tmp/ccIO6c88.s 			page 92
 
 
  1014              	.L89:
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  814:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SPI_1LINE_TX(hspi);
  1055              		.loc 1 814 5 is_stmt 1 view .LVU309
  1056 00a2 2268     		ldr	r2, [r4]
-ARM GAS  /tmp/cc1SLc5J.s 			page 93
+ARM GAS  /tmp/ccIO6c88.s 			page 93
 
 
  1057 00a4 1368     		ldr	r3, [r2]
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1095              		.loc 1 840 24 view .LVU325
  1096 00d2 013B     		subs	r3, r3, #1
  1097 00d4 E386     		strh	r3, [r4, #54]	@ movhi
-ARM GAS  /tmp/cc1SLc5J.s 			page 94
+ARM GAS  /tmp/ccIO6c88.s 			page 94
 
 
  1098 00d6 08E0     		b	.L86
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1136 00fe DA60     		str	r2, [r3, #12]
  849:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->TxXferCount--;
  1137              		.loc 1 849 9 is_stmt 1 view .LVU342
-ARM GAS  /tmp/cc1SLc5J.s 			page 95
+ARM GAS  /tmp/ccIO6c88.s 			page 95
 
 
  849:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->TxXferCount--;
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  879:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->TxXferCount--;
  1174              		.loc 1 879 26 view .LVU361
  1175 0124 0131     		adds	r1, r1, #1
-ARM GAS  /tmp/cc1SLc5J.s 			page 96
+ARM GAS  /tmp/ccIO6c88.s 			page 96
 
 
  1176 0126 2163     		str	r1, [r4, #48]
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  887:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           __HAL_UNLOCK(hspi);
  1214              		.loc 1 887 23 is_stmt 0 view .LVU378
  1215 0156 0123     		movs	r3, #1
-ARM GAS  /tmp/cc1SLc5J.s 			page 97
+ARM GAS  /tmp/ccIO6c88.s 			page 97
 
 
  1216 0158 84F85130 		strb	r3, [r4, #81]
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1254 0180 0192     		str	r2, [sp, #4]
  911:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
  1255              		.loc 1 911 5 view .LVU395
-ARM GAS  /tmp/cc1SLc5J.s 			page 98
+ARM GAS  /tmp/ccIO6c88.s 			page 98
 
 
  1256 0182 9B68     		ldr	r3, [r3, #8]
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1299 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
  1300              	.LCFI21:
  1301              		.cfi_def_cfa_offset 28
-ARM GAS  /tmp/cc1SLc5J.s 			page 99
+ARM GAS  /tmp/ccIO6c88.s 			page 99
 
 
  1302              		.cfi_offset 4, -28
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1165:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         ((tmp_mode == SPI_MODE_MASTER) && (hspi->Init.Direction == SPI_DIRECTION_2LINES) &&
  1341              		.loc 1 1165 6 is_stmt 0 view .LVU424
  1342 001c 012B     		cmp	r3, #1
-ARM GAS  /tmp/cc1SLc5J.s 			page 100
+ARM GAS  /tmp/ccIO6c88.s 			page 100
 
 
  1343 001e 07D0     		beq	.L106
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1383 004e 0123     		movs	r3, #1
  1384 0050 84F85030 		strb	r3, [r4, #80]
 1178:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 101
+ARM GAS  /tmp/ccIO6c88.s 			page 101
 
 
  1385              		.loc 1 1178 3 discriminator 2 view .LVU439
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1419              		.loc 1 1196 3 is_stmt 1 view .LVU459
 1196:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxISR       = NULL;
  1420              		.loc 1 1196 21 is_stmt 0 view .LVU460
-ARM GAS  /tmp/cc1SLc5J.s 			page 102
+ARM GAS  /tmp/ccIO6c88.s 			page 102
 
 
  1421 007c 2364     		str	r3, [r4, #64]
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1458              		.loc 1 1274 30 view .LVU477
  1459 00a6 2368     		ldr	r3, [r4]
 1274:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       hspi->pTxBuffPtr += sizeof(uint8_t);
-ARM GAS  /tmp/cc1SLc5J.s 			page 103
+ARM GAS  /tmp/ccIO6c88.s 			page 103
 
 
  1460              		.loc 1 1274 48 view .LVU478
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1501              		.loc 1 1217 20 is_stmt 0 view .LVU491
  1502 00c6 6368     		ldr	r3, [r4, #4]
 1217:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
-ARM GAS  /tmp/cc1SLc5J.s 			page 104
+ARM GAS  /tmp/ccIO6c88.s 			page 104
 
 
  1503              		.loc 1 1217 8 view .LVU492
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1541              		.loc 1 1253 12 is_stmt 0 view .LVU508
  1542 00ea 2268     		ldr	r2, [r4]
  1543 00ec 9368     		ldr	r3, [r2, #8]
-ARM GAS  /tmp/cc1SLc5J.s 			page 105
+ARM GAS  /tmp/ccIO6c88.s 			page 105
 
 
 1253:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1580              		.loc 1 1261 27 discriminator 1 view .LVU526
  1581 0110 801B     		subs	r0, r0, r6
 1261:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
-ARM GAS  /tmp/cc1SLc5J.s 			page 106
+ARM GAS  /tmp/ccIO6c88.s 			page 106
 
 
  1582              		.loc 1 1261 10 discriminator 1 view .LVU527
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1237:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->pTxBuffPtr += sizeof(uint16_t);
  1621              		.loc 1 1237 28 view .LVU543
  1622 013e DA60     		str	r2, [r3, #12]
-ARM GAS  /tmp/cc1SLc5J.s 			page 107
+ARM GAS  /tmp/ccIO6c88.s 			page 107
 
 
 1238:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->TxXferCount--;
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1660 0162 9368     		ldr	r3, [r2, #8]
 1307:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  1661              		.loc 1 1307 10 view .LVU561
-ARM GAS  /tmp/cc1SLc5J.s 			page 108
+ARM GAS  /tmp/ccIO6c88.s 			page 108
 
 
  1662 0164 13F00103 		ands	r3, r3, #1
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1315:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  1699              		.loc 1 1315 10 discriminator 1 view .LVU579
  1700 0188 AB42     		cmp	r3, r5
-ARM GAS  /tmp/cc1SLc5J.s 			page 109
+ARM GAS  /tmp/ccIO6c88.s 			page 109
 
 
  1701 018a 02D3     		bcc	.L135
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1739 01b2 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
 1291:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         hspi->pTxBuffPtr++;
  1740              		.loc 1 1291 46 view .LVU596
-ARM GAS  /tmp/cc1SLc5J.s 			page 110
+ARM GAS  /tmp/ccIO6c88.s 			page 110
 
 
  1741 01b4 1A73     		strb	r2, [r3, #12]
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1778              		.loc 1 1355 7 is_stmt 0 view .LVU613
  1779 01d8 3246     		mov	r2, r6
  1780 01da 2946     		mov	r1, r5
-ARM GAS  /tmp/cc1SLc5J.s 			page 111
+ARM GAS  /tmp/ccIO6c88.s 			page 111
 
 
  1781 01dc 2046     		mov	r0, r4
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1818 0202 636D     		ldr	r3, [r4, #84]
 1373:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  1819              		.loc 1 1373 6 view .LVU631
-ARM GAS  /tmp/cc1SLc5J.s 			page 112
+ARM GAS  /tmp/ccIO6c88.s 			page 112
 
 
  1820 0204 002B     		cmp	r3, #0
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1866              		.cfi_offset 8, -12
  1867              		.cfi_offset 9, -8
  1868              		.cfi_offset 14, -4
-ARM GAS  /tmp/cc1SLc5J.s 			page 113
+ARM GAS  /tmp/ccIO6c88.s 			page 113
 
 
  1869 0004 83B0     		sub	sp, sp, #12
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1907              		.loc 1 968 3 is_stmt 1 view .LVU657
  968:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  1908              		.loc 1 968 3 view .LVU658
-ARM GAS  /tmp/cc1SLc5J.s 			page 114
+ARM GAS  /tmp/ccIO6c88.s 			page 114
 
 
  1909 002c 94F85030 		ldrb	r3, [r4, #80]	@ zero_extendqisi2
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1943              		.loc 1 981 21 is_stmt 0 view .LVU678
  1944 0056 2364     		str	r3, [r4, #64]
  982:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 115
+ARM GAS  /tmp/ccIO6c88.s 			page 115
 
 
  1945              		.loc 1 982 3 is_stmt 1 view .LVU679
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  1985              		@ sp needed
  1986 0080 BDE8F083 		pop	{r4, r5, r6, r7, r8, r9, pc}
  1987              	.LVL96:
-ARM GAS  /tmp/cc1SLc5J.s 			page 116
+ARM GAS  /tmp/ccIO6c88.s 			page 116
 
 
  1988              	.L172:
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2029              		.loc 1 1026 12 discriminator 1 view .LVU706
  2030 00b4 A842     		cmp	r0, r5
  2031 00b6 02D3     		bcc	.L159
-ARM GAS  /tmp/cc1SLc5J.s 			page 117
+ARM GAS  /tmp/ccIO6c88.s 			page 117
 
 
 1026:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         {
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2068              		.loc 1 1021 26 view .LVU724
  2069 00de 013B     		subs	r3, r3, #1
  2070 00e0 E387     		strh	r3, [r4, #62]	@ movhi
-ARM GAS  /tmp/cc1SLc5J.s 			page 118
+ARM GAS  /tmp/ccIO6c88.s 			page 118
 
 
  2071 00e2 EDE7     		b	.L155
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1041:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  2109              		.loc 1 1041 7 is_stmt 1 view .LVU741
 1041:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
-ARM GAS  /tmp/cc1SLc5J.s 			page 119
+ARM GAS  /tmp/ccIO6c88.s 			page 119
 
 
  2110              		.loc 1 1041 11 is_stmt 0 view .LVU742
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1054:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         }
  2147              		.loc 1 1054 18 is_stmt 0 view .LVU760
  2148 0134 DCE7     		b	.L167
-ARM GAS  /tmp/cc1SLc5J.s 			page 120
+ARM GAS  /tmp/ccIO6c88.s 			page 120
 
 
  2149              	.L162:
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2190              		.thumb_func
  2192              	HAL_SPI_Transmit_IT:
  2193              	.LVL104:
-ARM GAS  /tmp/cc1SLc5J.s 			page 121
+ARM GAS  /tmp/ccIO6c88.s 			page 121
 
 
  2194              	.LFB141:
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2231              		.loc 1 1414 3 is_stmt 1 view .LVU791
 1414:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferSize  = Size;
  2232              		.loc 1 1414 21 is_stmt 0 view .LVU792
-ARM GAS  /tmp/cc1SLc5J.s 			page 122
+ARM GAS  /tmp/ccIO6c88.s 			page 122
 
 
  2233 0028 0163     		str	r1, [r0, #48]
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2267 0044 19D0     		beq	.L184
  2268              	.LVL105:
  2269              	.L182:
-ARM GAS  /tmp/cc1SLc5J.s 			page 123
+ARM GAS  /tmp/ccIO6c88.s 			page 123
 
 
 1451:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2309              	.L179:
 1405:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
  2310              		.loc 1 1405 12 view .LVU828
-ARM GAS  /tmp/cc1SLc5J.s 			page 124
+ARM GAS  /tmp/ccIO6c88.s 			page 124
 
 
  2311 0070 0220     		movs	r0, #2
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2359              		.loc 1 1566 1 is_stmt 0 view .LVU836
  2360 0000 10B5     		push	{r4, lr}
  2361              	.LCFI29:
-ARM GAS  /tmp/cc1SLc5J.s 			page 125
+ARM GAS  /tmp/ccIO6c88.s 			page 125
 
 
  2362              		.cfi_def_cfa_offset 8
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2400 002c 36D0     		beq	.L192
 1590:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  2401              		.loc 1 1590 3 is_stmt 1 view .LVU853
-ARM GAS  /tmp/cc1SLc5J.s 			page 126
+ARM GAS  /tmp/ccIO6c88.s 			page 126
 
 
 1590:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2437              		.loc 1 1603 21 is_stmt 0 view .LVU872
  2438 0060 8263     		str	r2, [r0, #56]
 1604:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferCount = Size;
-ARM GAS  /tmp/cc1SLc5J.s 			page 127
+ARM GAS  /tmp/ccIO6c88.s 			page 127
 
 
  2439              		.loc 1 1604 3 is_stmt 1 view .LVU873
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2476              		.loc 1 1636 3 view .LVU890
  2477 0084 0023     		movs	r3, #0
  2478 0086 80F85030 		strb	r3, [r0, #80]
-ARM GAS  /tmp/cc1SLc5J.s 			page 128
+ARM GAS  /tmp/ccIO6c88.s 			page 128
 
 
 1636:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Enable TXE, RXNE and ERR interrupt */
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2519              	.L200:
  2520 00aa 00BF     		.align	2
  2521              	.L199:
-ARM GAS  /tmp/cc1SLc5J.s 			page 129
+ARM GAS  /tmp/ccIO6c88.s 			page 129
 
 
  2522 00ac 00000000 		.word	SPI_2linesRxISR_16BIT
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2567 0014 DCF80800 		ldr	r0, [ip, #8]
 1486:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  2568              		.loc 1 1486 6 view .LVU916
-ARM GAS  /tmp/cc1SLc5J.s 			page 130
+ARM GAS  /tmp/ccIO6c88.s 			page 130
 
 
  2569 0018 20B9     		cbnz	r0, .L206
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1506:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
  2605              		.loc 1 1506 3 is_stmt 1 view .LVU935
 1506:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
-ARM GAS  /tmp/cc1SLc5J.s 			page 131
+ARM GAS  /tmp/ccIO6c88.s 			page 131
 
 
  2606              		.loc 1 1506 21 is_stmt 0 view .LVU936
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2643              		.loc 1 1548 3 view .LVU953
 1548:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Enable RXNE and ERR interrupt */
  2644              		.loc 1 1548 3 view .LVU954
-ARM GAS  /tmp/cc1SLc5J.s 			page 132
+ARM GAS  /tmp/ccIO6c88.s 			page 132
 
 
  2645 0080 0020     		movs	r0, #0
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2686              	.L219:
 1524:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     SPI_1LINE_RX(hspi);
  2687              		.loc 1 1524 5 is_stmt 1 view .LVU968
-ARM GAS  /tmp/cc1SLc5J.s 			page 133
+ARM GAS  /tmp/ccIO6c88.s 			page 133
 
 
  2688 00b2 DCF80020 		ldr	r2, [ip]
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2738              		.cfi_offset 3, -16
  2739              		.cfi_offset 4, -12
  2740              		.cfi_offset 5, -8
-ARM GAS  /tmp/cc1SLc5J.s 			page 134
+ARM GAS  /tmp/ccIO6c88.s 			page 134
 
 
  2741              		.cfi_offset 14, -4
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2777 002c 0163     		str	r1, [r0, #48]
 1677:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = Size;
  2778              		.loc 1 1677 3 is_stmt 1 view .LVU993
-ARM GAS  /tmp/cc1SLc5J.s 			page 135
+ARM GAS  /tmp/ccIO6c88.s 			page 135
 
 
 1677:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = Size;
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2813              		.loc 1 1707 3 is_stmt 1 view .LVU1013
 1707:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  2814              		.loc 1 1707 7 is_stmt 0 view .LVU1014
-ARM GAS  /tmp/cc1SLc5J.s 			page 136
+ARM GAS  /tmp/ccIO6c88.s 			page 136
 
 
  2815 004a A36C     		ldr	r3, [r4, #72]
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1727:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  2853              		.loc 1 1727 6 view .LVU1031
  2854 0072 12F0400F 		tst	r2, #64
-ARM GAS  /tmp/cc1SLc5J.s 			page 137
+ARM GAS  /tmp/ccIO6c88.s 			page 137
 
 
  2855 0076 03D1     		bne	.L230
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2897 00ac 1360     		str	r3, [r2]
  2898              	.LVL149:
 1692:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
-ARM GAS  /tmp/cc1SLc5J.s 			page 138
+ARM GAS  /tmp/ccIO6c88.s 			page 138
 
 
  2899              		.loc 1 1692 5 is_stmt 1 view .LVU1044
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2947              		.cfi_offset 4, -12
  2948              		.cfi_offset 5, -8
  2949              		.cfi_offset 14, -4
-ARM GAS  /tmp/cc1SLc5J.s 			page 139
+ARM GAS  /tmp/ccIO6c88.s 			page 139
 
 
  2950 0002 0446     		mov	r4, r0
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  2986              		.loc 1 1889 46 discriminator 2 view .LVU1070
  2987 0028 002B     		cmp	r3, #0
  2988 002a 36D0     		beq	.L241
-ARM GAS  /tmp/cc1SLc5J.s 			page 140
+ARM GAS  /tmp/ccIO6c88.s 			page 140
 
 
 1895:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3024              		.loc 1 1908 3 is_stmt 1 view .LVU1089
 1908:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->RxXferSize  = Size;
  3025              		.loc 1 1908 21 is_stmt 0 view .LVU1090
-ARM GAS  /tmp/cc1SLc5J.s 			page 141
+ARM GAS  /tmp/ccIO6c88.s 			page 141
 
 
  3026 0052 A263     		str	r2, [r4, #56]
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1939:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  3062              		.loc 1 1939 3 is_stmt 1 view .LVU1109
 1939:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 142
+ARM GAS  /tmp/ccIO6c88.s 			page 142
 
 
  3063              		.loc 1 1939 7 is_stmt 0 view .LVU1110
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1886:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
  3103              		.loc 1 1886 12 view .LVU1125
  3104 009e 0220     		movs	r0, #2
-ARM GAS  /tmp/cc1SLc5J.s 			page 143
+ARM GAS  /tmp/ccIO6c88.s 			page 143
 
 
  3105              	.LVL161:
@@ -8578,7 +8578,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1962:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->hdmatx->XferAbortCallback    = NULL;
  3144              		.loc 1 1962 3 is_stmt 1 view .LVU1141
 1962:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->hdmatx->XferAbortCallback    = NULL;
-ARM GAS  /tmp/cc1SLc5J.s 			page 144
+ARM GAS  /tmp/ccIO6c88.s 			page 144
 
 
  3145              		.loc 1 1962 7 is_stmt 0 view .LVU1142
@@ -8638,7 +8638,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3183              		.loc 1 1984 3 view .LVU1158
 1987:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  3184              		.loc 1 1987 3 view .LVU1159
-ARM GAS  /tmp/cc1SLc5J.s 			page 145
+ARM GAS  /tmp/ccIO6c88.s 			page 145
 
 
  3185 00f2 2268     		ldr	r2, [r4]
@@ -8698,7 +8698,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3231              		.loc 1 1756 1 is_stmt 1 view -0
  3232              		.cfi_startproc
  3233              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/cc1SLc5J.s 			page 146
+ARM GAS  /tmp/ccIO6c88.s 			page 146
 
 
  3234              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -8758,7 +8758,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3273 0024 012B     		cmp	r3, #1
  3274 0026 3ED0     		beq	.L260
 1782:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 147
+ARM GAS  /tmp/ccIO6c88.s 			page 147
 
 
  3275              		.loc 1 1782 3 discriminator 2 view .LVU1185
@@ -8818,7 +8818,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1798:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  3309              		.loc 1 1798 6 is_stmt 0 view .LVU1206
  3310 0046 B0F5004F 		cmp	r0, #32768
-ARM GAS  /tmp/cc1SLc5J.s 			page 148
+ARM GAS  /tmp/ccIO6c88.s 			page 148
 
 
  3311 004a 39D0     		beq	.L266
@@ -8878,7 +8878,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3349              		.loc 1 1826 6 discriminator 1 view .LVU1222
  3350 0072 0146     		mov	r1, r0
  3351 0074 78BB     		cbnz	r0, .L267
-ARM GAS  /tmp/cc1SLc5J.s 			page 149
+ARM GAS  /tmp/ccIO6c88.s 			page 149
 
 
 1837:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
@@ -8938,7 +8938,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3392 00aa 38BD     		pop	{r3, r4, r5, pc}
  3393              	.LVL174:
  3394              	.L265:
-ARM GAS  /tmp/cc1SLc5J.s 			page 150
+ARM GAS  /tmp/ccIO6c88.s 			page 150
 
 
 1772:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -8998,7 +8998,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 1832:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     return HAL_ERROR;
  3436              		.loc 1 1832 5 view .LVU1250
  3437 00de 0023     		movs	r3, #0
-ARM GAS  /tmp/cc1SLc5J.s 			page 151
+ARM GAS  /tmp/ccIO6c88.s 			page 151
 
 
  3438 00e0 84F85030 		strb	r3, [r4, #80]
@@ -9058,7 +9058,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3483 0006 4A4B     		ldr	r3, .L291
  3484 0008 1B68     		ldr	r3, [r3]
  3485 000a 4A4A     		ldr	r2, .L291+4
-ARM GAS  /tmp/cc1SLc5J.s 			page 152
+ARM GAS  /tmp/ccIO6c88.s 			page 152
 
 
  3486 000c A2FB0323 		umull	r2, r3, r2, r3
@@ -9118,7 +9118,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3524 003e 0393     		str	r3, [sp, #12]
 2035:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Reset Timeout Counter */
  3525              		.loc 1 2035 26 is_stmt 1 view .LVU1278
-ARM GAS  /tmp/cc1SLc5J.s 			page 153
+ARM GAS  /tmp/ccIO6c88.s 			page 153
 
 
 2035:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Reset Timeout Counter */
@@ -9178,7 +9178,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3563 0066 039B     		ldr	r3, [sp, #12]
  3564 0068 013B     		subs	r3, r3, #1
  3565 006a 0393     		str	r3, [sp, #12]
-ARM GAS  /tmp/cc1SLc5J.s 			page 154
+ARM GAS  /tmp/ccIO6c88.s 			page 154
 
 
 2052:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     /* Reset Timeout Counter */
@@ -9238,7 +9238,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3603              	.LVL183:
 2068:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  3604              		.loc 1 2068 11 view .LVU1313
-ARM GAS  /tmp/cc1SLc5J.s 			page 155
+ARM GAS  /tmp/ccIO6c88.s 			page 155
 
 
  3605 0094 FFF7FEFF 		bl	HAL_DMA_Abort
@@ -9298,7 +9298,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3644 00c4 6365     		str	r3, [r4, #84]
 2082:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****         }
  3645              		.loc 1 2082 11 view .LVU1329
-ARM GAS  /tmp/cc1SLc5J.s 			page 156
+ARM GAS  /tmp/ccIO6c88.s 			page 156
 
 
  3646              	.L279:
@@ -9358,7 +9358,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3685              	.L283:
 2113:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
  3686              		.loc 1 2113 3 view .LVU1345
-ARM GAS  /tmp/cc1SLc5J.s 			page 157
+ARM GAS  /tmp/ccIO6c88.s 			page 157
 
 
 2113:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
@@ -9418,7 +9418,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2130:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  3725              		.loc 1 2130 3 view .LVU1362
  3726 011a 9B68     		ldr	r3, [r3, #8]
-ARM GAS  /tmp/cc1SLc5J.s 			page 158
+ARM GAS  /tmp/ccIO6c88.s 			page 158
 
 
  3727 011c 0193     		str	r3, [sp, #4]
@@ -9478,7 +9478,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3775              		@ link register save eliminated.
 2317:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  3776              		.loc 1 2317 3 view .LVU1371
-ARM GAS  /tmp/cc1SLc5J.s 			page 159
+ARM GAS  /tmp/ccIO6c88.s 			page 159
 
 
 2317:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -9538,7 +9538,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2335:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* Process Locked */
  3821              		.loc 1 2335 1 is_stmt 1 view -0
  3822              		.cfi_startproc
-ARM GAS  /tmp/cc1SLc5J.s 			page 160
+ARM GAS  /tmp/ccIO6c88.s 			page 160
 
 
  3823              		@ args = 0, pretend = 0, frame = 0
@@ -9598,7 +9598,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3865              		.thumb
  3866              		.thumb_func
  3868              	HAL_SPI_DMAStop:
-ARM GAS  /tmp/cc1SLc5J.s 			page 161
+ARM GAS  /tmp/ccIO6c88.s 			page 161
 
 
  3869              	.LVL196:
@@ -9658,7 +9658,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2356:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   /* The Lock is not implemented on this API to allow the user application
  3911              		.loc 1 2356 21 view .LVU1410
  3912 001e 0546     		mov	r5, r0
-ARM GAS  /tmp/cc1SLc5J.s 			page 162
+ARM GAS  /tmp/ccIO6c88.s 			page 162
 
 
  3913              	.LVL202:
@@ -9718,7 +9718,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  3952              	.LFE151:
  3954              		.section	.text.HAL_SPI_TxCpltCallback,"ax",%progbits
  3955              		.align	1
-ARM GAS  /tmp/cc1SLc5J.s 			page 163
+ARM GAS  /tmp/ccIO6c88.s 			page 163
 
 
  3956              		.weak	HAL_SPI_TxCpltCallback
@@ -9778,7 +9778,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4008              		@ args = 0, pretend = 0, frame = 0
  4009              		@ frame_needed = 0, uses_anonymous_args = 0
  4010              		@ link register save eliminated.
-ARM GAS  /tmp/cc1SLc5J.s 			page 164
+ARM GAS  /tmp/ccIO6c88.s 			page 164
 
 
 2538:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -9838,7 +9838,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4060 0002 806B     		ldr	r0, [r0, #56]
  4061              	.LVL212:
 2923:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
-ARM GAS  /tmp/cc1SLc5J.s 			page 165
+ARM GAS  /tmp/ccIO6c88.s 			page 165
 
 
  4062              		.loc 1 2923 3 is_stmt 0 view .LVU1442
@@ -9898,7 +9898,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4112              		.loc 1 2941 3 view .LVU1450
  4113 0002 806B     		ldr	r0, [r0, #56]
  4114              	.LVL217:
-ARM GAS  /tmp/cc1SLc5J.s 			page 166
+ARM GAS  /tmp/ccIO6c88.s 			page 166
 
 
 2941:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
@@ -9958,7 +9958,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2959:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
  4165              		.loc 1 2959 3 view .LVU1459
  4166 0002 806B     		ldr	r0, [r0, #56]
-ARM GAS  /tmp/cc1SLc5J.s 			page 167
+ARM GAS  /tmp/ccIO6c88.s 			page 167
 
 
  4167              	.LVL222:
@@ -10018,7 +10018,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4218              		.cfi_def_cfa_offset 16
  4219 0004 0446     		mov	r4, r0
 3826:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __IO uint32_t count = SPI_DEFAULT_TIMEOUT * (SystemCoreClock / 24U / 1000U);
-ARM GAS  /tmp/cc1SLc5J.s 			page 168
+ARM GAS  /tmp/ccIO6c88.s 			page 168
 
 
  4220              		.loc 1 3826 3 is_stmt 1 view .LVU1467
@@ -10078,7 +10078,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4257              		.loc 1 3841 48 view .LVU1484
  4258 002e 13F0020F 		tst	r3, #2
  4259 0032 F5D0     		beq	.L322
-ARM GAS  /tmp/cc1SLc5J.s 			page 169
+ARM GAS  /tmp/ccIO6c88.s 			page 169
 
 
  4260 0034 03E0     		b	.L321
@@ -10138,7 +10138,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4300 0064 0092     		str	r2, [sp]
 3855:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
  4301              		.loc 1 3855 5 view .LVU1499
-ARM GAS  /tmp/cc1SLc5J.s 			page 170
+ARM GAS  /tmp/ccIO6c88.s 			page 170
 
 
  4302 0066 9B68     		ldr	r3, [r3, #8]
@@ -10198,7 +10198,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4345              		.cfi_endproc
  4346              	.LFE186:
  4348              		.section	.text.SPI_TxISR_8BIT,"ax",%progbits
-ARM GAS  /tmp/cc1SLc5J.s 			page 171
+ARM GAS  /tmp/ccIO6c88.s 			page 171
 
 
  4349              		.align	1
@@ -10258,7 +10258,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4389              		.loc 1 3448 11 is_stmt 0 view .LVU1525
  4390 0016 C38E     		ldrh	r3, [r0, #54]
 3448:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 172
+ARM GAS  /tmp/ccIO6c88.s 			page 172
 
 
  4391              		.loc 1 3448 6 view .LVU1526
@@ -10318,7 +10318,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3471:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount--;
  4436              		.loc 1 3471 7 is_stmt 0 view .LVU1538
  4437 000a 036B     		ldr	r3, [r0, #48]
-ARM GAS  /tmp/cc1SLc5J.s 			page 173
+ARM GAS  /tmp/ccIO6c88.s 			page 173
 
 
 3471:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount--;
@@ -10378,7 +10378,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4482              		.cfi_def_cfa_offset 8
  4483              		.cfi_offset 4, -8
  4484              		.cfi_offset 14, -4
-ARM GAS  /tmp/cc1SLc5J.s 			page 174
+ARM GAS  /tmp/ccIO6c88.s 			page 174
 
 
  4485 0002 82B0     		sub	sp, sp, #8
@@ -10438,7 +10438,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4525              		.loc 1 3775 5 view .LVU1564
  4526 0034 9B68     		ldr	r3, [r3, #8]
  4527 0036 0193     		str	r3, [sp, #4]
-ARM GAS  /tmp/cc1SLc5J.s 			page 175
+ARM GAS  /tmp/ccIO6c88.s 			page 175
 
 
 3775:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
@@ -10498,7 +10498,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4573              	SPI_RxISR_8BIT:
  4574              	.LVL247:
  4575              	.LFB177:
-ARM GAS  /tmp/cc1SLc5J.s 			page 176
+ARM GAS  /tmp/ccIO6c88.s 			page 176
 
 
 3354:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   *hspi->pRxBuffPtr = (*(__IO uint8_t *)&hspi->Instance->DR);
@@ -10558,7 +10558,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3378:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  4614              		.loc 1 3378 1 view .LVU1592
  4615 001a 08BD     		pop	{r3, pc}
-ARM GAS  /tmp/cc1SLc5J.s 			page 177
+ARM GAS  /tmp/ccIO6c88.s 			page 177
 
 
  4616              	.LVL249:
@@ -10618,7 +10618,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3413:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  4660              		.loc 1 3413 3 is_stmt 1 view .LVU1605
 3413:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 178
+ARM GAS  /tmp/ccIO6c88.s 			page 178
 
 
  4661              		.loc 1 3413 7 is_stmt 0 view .LVU1606
@@ -10678,7 +10678,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3668:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __IO uint32_t count = SPI_DEFAULT_TIMEOUT * (SystemCoreClock / 24U / 1000U);
  4708              		.loc 1 3668 3 is_stmt 1 view .LVU1616
 3669:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 179
+ARM GAS  /tmp/ccIO6c88.s 			page 179
 
 
  4709              		.loc 1 3669 3 view .LVU1617
@@ -10738,7 +10738,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3686:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  4748              		.loc 1 3686 27 view .LVU1633
  4749 0036 9B68     		ldr	r3, [r3, #8]
-ARM GAS  /tmp/cc1SLc5J.s 			page 180
+ARM GAS  /tmp/ccIO6c88.s 			page 180
 
 
 3686:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
@@ -10798,7 +10798,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4789              		.loc 1 3697 5 view .LVU1648
  4790 0066 9B68     		ldr	r3, [r3, #8]
  4791 0068 0093     		str	r3, [sp]
-ARM GAS  /tmp/cc1SLc5J.s 			page 181
+ARM GAS  /tmp/ccIO6c88.s 			page 181
 
 
 3697:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
@@ -10858,7 +10858,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3726:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
  4832              		.loc 1 3726 9 is_stmt 1 view .LVU1663
  4833 008e 2046     		mov	r0, r4
-ARM GAS  /tmp/cc1SLc5J.s 			page 182
+ARM GAS  /tmp/ccIO6c88.s 			page 182
 
 
  4834 0090 FFF7FEFF 		bl	HAL_SPI_RxCpltCallback
@@ -10918,7 +10918,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4880              		.loc 1 3203 42 view .LVU1673
  4881 0006 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
 3203:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->pTxBuffPtr++;
-ARM GAS  /tmp/cc1SLc5J.s 			page 183
+ARM GAS  /tmp/ccIO6c88.s 			page 183
 
 
  4882              		.loc 1 3203 40 view .LVU1674
@@ -10978,7 +10978,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4920              		.loc 1 3229 1 is_stmt 0 view .LVU1690
  4921 002e FBE7     		b	.L367
  4922              		.cfi_endproc
-ARM GAS  /tmp/cc1SLc5J.s 			page 184
+ARM GAS  /tmp/ccIO6c88.s 			page 184
 
 
  4923              	.LFE174:
@@ -11038,7 +11038,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  4965              		.loc 1 3146 3 is_stmt 1 view .LVU1704
 3146:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  4966              		.loc 1 3146 11 is_stmt 0 view .LVU1705
-ARM GAS  /tmp/cc1SLc5J.s 			page 185
+ARM GAS  /tmp/ccIO6c88.s 			page 185
 
 
  4967 0016 C38F     		ldrh	r3, [r0, #62]
@@ -11098,7 +11098,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3296:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->pTxBuffPtr += sizeof(uint16_t);
  5013              		.loc 1 3296 3 is_stmt 1 view .LVU1716
 3296:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->pTxBuffPtr += sizeof(uint16_t);
-ARM GAS  /tmp/cc1SLc5J.s 			page 186
+ARM GAS  /tmp/ccIO6c88.s 			page 186
 
 
  5014              		.loc 1 3296 48 is_stmt 0 view .LVU1717
@@ -11158,7 +11158,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5051              		.loc 1 3322 1 view .LVU1734
  5052 0028 08BD     		pop	{r3, pc}
  5053              	.LVL274:
-ARM GAS  /tmp/cc1SLc5J.s 			page 187
+ARM GAS  /tmp/ccIO6c88.s 			page 187
 
 
  5054              	.L378:
@@ -11218,7 +11218,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5097              		.loc 1 3242 3 is_stmt 1 view .LVU1747
 3242:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  5098              		.loc 1 3242 7 is_stmt 0 view .LVU1748
-ARM GAS  /tmp/cc1SLc5J.s 			page 188
+ARM GAS  /tmp/ccIO6c88.s 			page 188
 
 
  5099 0010 C38F     		ldrh	r3, [r0, #62]
@@ -11278,7 +11278,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5143              		@ args = 0, pretend = 0, frame = 0
  5144              		@ frame_needed = 0, uses_anonymous_args = 0
 2970:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   SPI_HandleTypeDef *hspi = (SPI_HandleTypeDef *)(((DMA_HandleTypeDef *)hdma)->Parent);
-ARM GAS  /tmp/cc1SLc5J.s 			page 189
+ARM GAS  /tmp/ccIO6c88.s 			page 189
 
 
  5145              		.loc 1 2970 1 is_stmt 0 view .LVU1761
@@ -11338,7 +11338,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5191              	.LCFI64:
  5192              		.cfi_def_cfa_offset 12
  5193              		.cfi_offset 4, -12
-ARM GAS  /tmp/cc1SLc5J.s 			page 190
+ARM GAS  /tmp/ccIO6c88.s 			page 190
 
 
  5194              		.cfi_offset 5, -8
@@ -11398,7 +11398,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5234 0030 FFF7FEFF 		bl	SPI_EndRxTxTransaction
  5235              	.LVL287:
 2707:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
-ARM GAS  /tmp/cc1SLc5J.s 			page 191
+ARM GAS  /tmp/ccIO6c88.s 			page 191
 
 
  5236              		.loc 1 2707 8 discriminator 1 view .LVU1786
@@ -11458,7 +11458,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5274 005a 636D     		ldr	r3, [r4, #84]
 2721:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
  5275              		.loc 1 2721 8 view .LVU1803
-ARM GAS  /tmp/cc1SLc5J.s 			page 192
+ARM GAS  /tmp/ccIO6c88.s 			page 192
 
 
  5276 005c 23B9     		cbnz	r3, .L391
@@ -11518,7 +11518,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5325              		.loc 1 2748 3 is_stmt 1 view .LVU1810
 2748:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   uint32_t tickstart;
  5326              		.loc 1 2748 22 is_stmt 0 view .LVU1811
-ARM GAS  /tmp/cc1SLc5J.s 			page 193
+ARM GAS  /tmp/ccIO6c88.s 			page 193
 
 
  5327 0004 846B     		ldr	r4, [r0, #56]
@@ -11578,7 +11578,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2793:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
  5366              		.loc 1 2793 9 is_stmt 0 view .LVU1827
  5367 0036 6421     		movs	r1, #100
-ARM GAS  /tmp/cc1SLc5J.s 			page 194
+ARM GAS  /tmp/ccIO6c88.s 			page 194
 
 
  5368 0038 2046     		mov	r0, r4
@@ -11638,7 +11638,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5408 0064 E7E7     		b	.L395
  5409              	.LVL298:
  5410              	.L400:
-ARM GAS  /tmp/cc1SLc5J.s 			page 195
+ARM GAS  /tmp/ccIO6c88.s 			page 195
 
 
 2816:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
@@ -11698,7 +11698,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5455 000c 1B68     		ldr	r3, [r3]
 2847:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
  5456              		.loc 1 2847 6 view .LVU1854
-ARM GAS  /tmp/cc1SLc5J.s 			page 196
+ARM GAS  /tmp/ccIO6c88.s 			page 196
 
 
  5457 000e 13F4807F 		tst	r3, #256
@@ -11758,7 +11758,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2890:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
  5497              		.loc 1 2890 13 is_stmt 0 view .LVU1869
  5498 0048 636D     		ldr	r3, [r4, #84]
-ARM GAS  /tmp/cc1SLc5J.s 			page 197
+ARM GAS  /tmp/ccIO6c88.s 			page 197
 
 
 2890:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
@@ -11818,7 +11818,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5546 0006 0268     		ldr	r2, [r0]
 2398:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   uint32_t itflag   = hspi->Instance->SR;
  5547              		.loc 1 2398 12 view .LVU1879
-ARM GAS  /tmp/cc1SLc5J.s 			page 198
+ARM GAS  /tmp/ccIO6c88.s 			page 198
 
 
  5548 0008 5168     		ldr	r1, [r2, #4]
@@ -11878,7 +11878,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5588 0044 62D0     		beq	.L407
 2421:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
  5589              		.loc 1 2421 5 is_stmt 1 view .LVU1894
-ARM GAS  /tmp/cc1SLc5J.s 			page 199
+ARM GAS  /tmp/ccIO6c88.s 			page 199
 
 
 2421:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
@@ -11938,7 +11938,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5628              		.loc 1 2439 7 view .LVU1910
  5629 0074 0020     		movs	r0, #0
  5630 0076 0290     		str	r0, [sp, #8]
-ARM GAS  /tmp/cc1SLc5J.s 			page 200
+ARM GAS  /tmp/ccIO6c88.s 			page 200
 
 
 2439:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
@@ -11998,7 +11998,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5669              		.loc 1 2449 5 view .LVU1926
 2449:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
  5670              		.loc 1 2449 13 is_stmt 0 view .LVU1927
-ARM GAS  /tmp/cc1SLc5J.s 			page 201
+ARM GAS  /tmp/ccIO6c88.s 			page 201
 
 
  5671 00a0 636D     		ldr	r3, [r4, #84]
@@ -12058,7 +12058,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5710              	.LVL313:
 2466:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****           {
  5711              		.loc 1 2466 14 discriminator 1 view .LVU1943
-ARM GAS  /tmp/cc1SLc5J.s 			page 202
+ARM GAS  /tmp/ccIO6c88.s 			page 202
 
 
  5712 00da 18B1     		cbz	r0, .L418
@@ -12118,7 +12118,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5752              	.L421:
 2412:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     return;
  5753              		.loc 1 2412 5 view .LVU1958
-ARM GAS  /tmp/cc1SLc5J.s 			page 203
+ARM GAS  /tmp/ccIO6c88.s 			page 203
 
 
 2412:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     return;
@@ -12178,7 +12178,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5795 0120 2046     		mov	r0, r4
  5796 0122 FFF7FEFF 		bl	HAL_SPI_ErrorCallback
  5797              	.LVL323:
-ARM GAS  /tmp/cc1SLc5J.s 			page 204
+ARM GAS  /tmp/ccIO6c88.s 			page 204
 
 
 2489:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** #endif /* USE_HAL_SPI_REGISTER_CALLBACKS */
@@ -12238,7 +12238,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5843              	.LFE170:
  5845              		.section	.text.HAL_SPI_AbortCpltCallback,"ax",%progbits
  5846              		.align	1
-ARM GAS  /tmp/cc1SLc5J.s 			page 205
+ARM GAS  /tmp/ccIO6c88.s 			page 205
 
 
  5847              		.weak	HAL_SPI_AbortCpltCallback
@@ -12298,7 +12298,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5895              		.loc 1 2158 3 view .LVU1991
 2161:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   abortcplt = 1U;
  5896              		.loc 1 2161 3 view .LVU1992
-ARM GAS  /tmp/cc1SLc5J.s 			page 206
+ARM GAS  /tmp/ccIO6c88.s 			page 206
 
 
  5897              	.LVL329:
@@ -12358,7 +12358,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  5935 0036 039B     		ldr	r3, [sp, #12]
 2176:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  5936              		.loc 1 2176 10 view .LVU2009
-ARM GAS  /tmp/cc1SLc5J.s 			page 207
+ARM GAS  /tmp/ccIO6c88.s 			page 207
 
 
  5937 0038 3BB1     		cbz	r3, .L450
@@ -12418,7 +12418,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 2193:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
  5975              		.loc 1 2193 17 is_stmt 0 view .LVU2026
  5976 0062 039B     		ldr	r3, [sp, #12]
-ARM GAS  /tmp/cc1SLc5J.s 			page 208
+ARM GAS  /tmp/ccIO6c88.s 			page 208
 
 
 2193:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****       {
@@ -12478,7 +12478,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6014              		.loc 1 2213 7 is_stmt 1 view .LVU2043
 2213:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     }
  6015              		.loc 1 2213 39 is_stmt 0 view .LVU2044
-ARM GAS  /tmp/cc1SLc5J.s 			page 209
+ARM GAS  /tmp/ccIO6c88.s 			page 209
 
 
  6016 008e 314A     		ldr	r2, .L453+16
@@ -12538,7 +12538,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6055 00b6 13F0010F 		tst	r3, #1
  6056 00ba 0AD0     		beq	.L443
 2257:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****     {
-ARM GAS  /tmp/cc1SLc5J.s 			page 210
+ARM GAS  /tmp/ccIO6c88.s 			page 210
 
 
  6057              		.loc 1 2257 5 is_stmt 1 view .LVU2060
@@ -12598,7 +12598,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6096              	.LVL334:
  6097              	.L437:
  6098              	.LCFI78:
-ARM GAS  /tmp/cc1SLc5J.s 			page 211
+ARM GAS  /tmp/ccIO6c88.s 			page 211
 
 
  6099              		.cfi_restore_state
@@ -12658,7 +12658,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6137              		.loc 1 2249 19 view .LVU2091
  6138 0100 0646     		mov	r6, r0
  6139 0102 D6E7     		b	.L441
-ARM GAS  /tmp/cc1SLc5J.s 			page 212
+ARM GAS  /tmp/ccIO6c88.s 			page 212
 
 
  6140              	.LVL337:
@@ -12718,7 +12718,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6178              		.loc 1 2291 5 view .LVU2107
 2292:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
  6179              		.loc 1 2292 5 view .LVU2108
-ARM GAS  /tmp/cc1SLc5J.s 			page 213
+ARM GAS  /tmp/ccIO6c88.s 			page 213
 
 
  6180              	.LBB15:
@@ -12778,7 +12778,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6227              		.cfi_startproc
  6228              		@ args = 0, pretend = 0, frame = 8
  6229              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/cc1SLc5J.s 			page 214
+ARM GAS  /tmp/ccIO6c88.s 			page 214
 
 
 3080:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   SPI_HandleTypeDef *hspi = (SPI_HandleTypeDef *)(((DMA_HandleTypeDef *)hdma)->Parent);
@@ -12838,7 +12838,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6271 002e 18B1     		cbz	r0, .L456
 3094:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   }
  6272              		.loc 1 3094 5 is_stmt 1 view .LVU2131
-ARM GAS  /tmp/cc1SLc5J.s 			page 215
+ARM GAS  /tmp/ccIO6c88.s 			page 215
 
 
  6273 0030 636D     		ldr	r3, [r4, #84]
@@ -12898,7 +12898,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
 3118:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   __HAL_SPI_CLEAR_FREFLAG(hspi);
  6310              		.loc 1 3118 3 view .LVU2149
  6311 0052 2368     		ldr	r3, [r4]
-ARM GAS  /tmp/cc1SLc5J.s 			page 216
+ARM GAS  /tmp/ccIO6c88.s 			page 216
 
 
  6312 0054 D968     		ldr	r1, [r3, #12]
@@ -12958,7 +12958,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6354              		.thumb
  6355              		.thumb_func
  6357              	SPI_DMATxAbortCallback:
-ARM GAS  /tmp/cc1SLc5J.s 			page 217
+ARM GAS  /tmp/ccIO6c88.s 			page 217
 
 
  6358              	.LVL346:
@@ -13018,7 +13018,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6399 0028 5360     		str	r3, [r2, #4]
  6400              	.L464:
 3026:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   {
-ARM GAS  /tmp/cc1SLc5J.s 			page 218
+ARM GAS  /tmp/ccIO6c88.s 			page 218
 
 
  6401              		.loc 1 3026 3 view .LVU2176
@@ -13078,7 +13078,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6438              	.L465:
 3046:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
  6439              		.loc 1 3046 3 is_stmt 1 view .LVU2194
-ARM GAS  /tmp/cc1SLc5J.s 			page 219
+ARM GAS  /tmp/ccIO6c88.s 			page 219
 
 
 3046:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c ****   hspi->TxXferCount = 0U;
@@ -13138,7 +13138,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6477 0070 9B68     		ldr	r3, [r3, #8]
  6478 0072 0293     		str	r3, [sp, #8]
 3058:Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c **** 
-ARM GAS  /tmp/cc1SLc5J.s 			page 220
+ARM GAS  /tmp/ccIO6c88.s 			page 220
 
 
  6479              		.loc 1 3058 3 view .LVU2212
@@ -13198,7 +13198,7 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6526              		.cfi_endproc
  6527              	.LFE161:
  6529              		.section	.text.HAL_SPI_GetError,"ax",%progbits
-ARM GAS  /tmp/cc1SLc5J.s 			page 221
+ARM GAS  /tmp/ccIO6c88.s 			page 221
 
 
  6530              		.align	1
@@ -13237,142 +13237,142 @@ ARM GAS  /tmp/cc1SLc5J.s 			page 1
  6561              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
  6562              		.file 9 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h"
  6563              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
-ARM GAS  /tmp/cc1SLc5J.s 			page 222
+ARM GAS  /tmp/ccIO6c88.s 			page 222
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32f4xx_hal_spi.c
-     /tmp/cc1SLc5J.s:21     .text.SPI_AbortRx_ISR:00000000 $t
-     /tmp/cc1SLc5J.s:26     .text.SPI_AbortRx_ISR:00000000 SPI_AbortRx_ISR
-     /tmp/cc1SLc5J.s:113    .text.SPI_AbortRx_ISR:00000060 $d
-     /tmp/cc1SLc5J.s:119    .text.SPI_AbortTx_ISR:00000000 $t
-     /tmp/cc1SLc5J.s:124    .text.SPI_AbortTx_ISR:00000000 SPI_AbortTx_ISR
-     /tmp/cc1SLc5J.s:152    .text.SPI_WaitFlagStateUntilTimeout:00000000 $t
-     /tmp/cc1SLc5J.s:157    .text.SPI_WaitFlagStateUntilTimeout:00000000 SPI_WaitFlagStateUntilTimeout
-     /tmp/cc1SLc5J.s:340    .text.SPI_WaitFlagStateUntilTimeout:000000c4 $d
-     /tmp/cc1SLc5J.s:345    .text.SPI_EndRxTxTransaction:00000000 $t
-     /tmp/cc1SLc5J.s:350    .text.SPI_EndRxTxTransaction:00000000 SPI_EndRxTxTransaction
-     /tmp/cc1SLc5J.s:467    .text.SPI_EndRxTxTransaction:00000078 $d
-     /tmp/cc1SLc5J.s:473    .text.SPI_EndRxTransaction:00000000 $t
-     /tmp/cc1SLc5J.s:478    .text.SPI_EndRxTransaction:00000000 SPI_EndRxTransaction
-     /tmp/cc1SLc5J.s:614    .text.HAL_SPI_MspInit:00000000 $t
-     /tmp/cc1SLc5J.s:620    .text.HAL_SPI_MspInit:00000000 HAL_SPI_MspInit
-     /tmp/cc1SLc5J.s:635    .text.HAL_SPI_Init:00000000 $t
-     /tmp/cc1SLc5J.s:641    .text.HAL_SPI_Init:00000000 HAL_SPI_Init
-     /tmp/cc1SLc5J.s:796    .text.HAL_SPI_MspDeInit:00000000 $t
-     /tmp/cc1SLc5J.s:802    .text.HAL_SPI_MspDeInit:00000000 HAL_SPI_MspDeInit
-     /tmp/cc1SLc5J.s:817    .text.HAL_SPI_DeInit:00000000 $t
-     /tmp/cc1SLc5J.s:823    .text.HAL_SPI_DeInit:00000000 HAL_SPI_DeInit
-     /tmp/cc1SLc5J.s:882    .text.HAL_SPI_Transmit:00000000 $t
-     /tmp/cc1SLc5J.s:888    .text.HAL_SPI_Transmit:00000000 HAL_SPI_Transmit
-     /tmp/cc1SLc5J.s:1285   .text.HAL_SPI_TransmitReceive:00000000 $t
-     /tmp/cc1SLc5J.s:1291   .text.HAL_SPI_TransmitReceive:00000000 HAL_SPI_TransmitReceive
-     /tmp/cc1SLc5J.s:1845   .text.HAL_SPI_Receive:00000000 $t
-     /tmp/cc1SLc5J.s:1851   .text.HAL_SPI_Receive:00000000 HAL_SPI_Receive
-     /tmp/cc1SLc5J.s:2186   .text.HAL_SPI_Transmit_IT:00000000 $t
-     /tmp/cc1SLc5J.s:2192   .text.HAL_SPI_Transmit_IT:00000000 HAL_SPI_Transmit_IT
-     /tmp/cc1SLc5J.s:2340   .text.HAL_SPI_Transmit_IT:00000090 $d
-     /tmp/cc1SLc5J.s:4413   .text.SPI_TxISR_16BIT:00000000 SPI_TxISR_16BIT
-     /tmp/cc1SLc5J.s:4354   .text.SPI_TxISR_8BIT:00000000 SPI_TxISR_8BIT
-     /tmp/cc1SLc5J.s:2346   .text.HAL_SPI_TransmitReceive_IT:00000000 $t
-     /tmp/cc1SLc5J.s:2352   .text.HAL_SPI_TransmitReceive_IT:00000000 HAL_SPI_TransmitReceive_IT
-     /tmp/cc1SLc5J.s:2522   .text.HAL_SPI_TransmitReceive_IT:000000ac $d
-     /tmp/cc1SLc5J.s:5069   .text.SPI_2linesRxISR_16BIT:00000000 SPI_2linesRxISR_16BIT
-     /tmp/cc1SLc5J.s:5000   .text.SPI_2linesTxISR_16BIT:00000000 SPI_2linesTxISR_16BIT
-     /tmp/cc1SLc5J.s:4931   .text.SPI_2linesRxISR_8BIT:00000000 SPI_2linesRxISR_8BIT
-     /tmp/cc1SLc5J.s:4862   .text.SPI_2linesTxISR_8BIT:00000000 SPI_2linesTxISR_8BIT
-     /tmp/cc1SLc5J.s:2530   .text.HAL_SPI_Receive_IT:00000000 $t
-     /tmp/cc1SLc5J.s:2536   .text.HAL_SPI_Receive_IT:00000000 HAL_SPI_Receive_IT
-     /tmp/cc1SLc5J.s:2715   .text.HAL_SPI_Receive_IT:000000d0 $d
-     /tmp/cc1SLc5J.s:4632   .text.SPI_RxISR_16BIT:00000000 SPI_RxISR_16BIT
-     /tmp/cc1SLc5J.s:4573   .text.SPI_RxISR_8BIT:00000000 SPI_RxISR_8BIT
-     /tmp/cc1SLc5J.s:2721   .text.HAL_SPI_Transmit_DMA:00000000 $t
-     /tmp/cc1SLc5J.s:2727   .text.HAL_SPI_Transmit_DMA:00000000 HAL_SPI_Transmit_DMA
-     /tmp/cc1SLc5J.s:2922   .text.HAL_SPI_Transmit_DMA:000000cc $d
-     /tmp/cc1SLc5J.s:4044   .text.SPI_DMAHalfTransmitCplt:00000000 SPI_DMAHalfTransmitCplt
-     /tmp/cc1SLc5J.s:5182   .text.SPI_DMATransmitCplt:00000000 SPI_DMATransmitCplt
-     /tmp/cc1SLc5J.s:5138   .text.SPI_DMAError:00000000 SPI_DMAError
-     /tmp/cc1SLc5J.s:2929   .text.HAL_SPI_TransmitReceive_DMA:00000000 $t
-     /tmp/cc1SLc5J.s:2935   .text.HAL_SPI_TransmitReceive_DMA:00000000 HAL_SPI_TransmitReceive_DMA
-     /tmp/cc1SLc5J.s:3213   .text.HAL_SPI_TransmitReceive_DMA:00000118 $d
-     /tmp/cc1SLc5J.s:4150   .text.SPI_DMAHalfTransmitReceiveCplt:00000000 SPI_DMAHalfTransmitReceiveCplt
-     /tmp/cc1SLc5J.s:5426   .text.SPI_DMATransmitReceiveCplt:00000000 SPI_DMATransmitReceiveCplt
-ARM GAS  /tmp/cc1SLc5J.s 			page 223
+     /tmp/ccIO6c88.s:21     .text.SPI_AbortRx_ISR:00000000 $t
+     /tmp/ccIO6c88.s:26     .text.SPI_AbortRx_ISR:00000000 SPI_AbortRx_ISR
+     /tmp/ccIO6c88.s:113    .text.SPI_AbortRx_ISR:00000060 $d
+     /tmp/ccIO6c88.s:119    .text.SPI_AbortTx_ISR:00000000 $t
+     /tmp/ccIO6c88.s:124    .text.SPI_AbortTx_ISR:00000000 SPI_AbortTx_ISR
+     /tmp/ccIO6c88.s:152    .text.SPI_WaitFlagStateUntilTimeout:00000000 $t
+     /tmp/ccIO6c88.s:157    .text.SPI_WaitFlagStateUntilTimeout:00000000 SPI_WaitFlagStateUntilTimeout
+     /tmp/ccIO6c88.s:340    .text.SPI_WaitFlagStateUntilTimeout:000000c4 $d
+     /tmp/ccIO6c88.s:345    .text.SPI_EndRxTxTransaction:00000000 $t
+     /tmp/ccIO6c88.s:350    .text.SPI_EndRxTxTransaction:00000000 SPI_EndRxTxTransaction
+     /tmp/ccIO6c88.s:467    .text.SPI_EndRxTxTransaction:00000078 $d
+     /tmp/ccIO6c88.s:473    .text.SPI_EndRxTransaction:00000000 $t
+     /tmp/ccIO6c88.s:478    .text.SPI_EndRxTransaction:00000000 SPI_EndRxTransaction
+     /tmp/ccIO6c88.s:614    .text.HAL_SPI_MspInit:00000000 $t
+     /tmp/ccIO6c88.s:620    .text.HAL_SPI_MspInit:00000000 HAL_SPI_MspInit
+     /tmp/ccIO6c88.s:635    .text.HAL_SPI_Init:00000000 $t
+     /tmp/ccIO6c88.s:641    .text.HAL_SPI_Init:00000000 HAL_SPI_Init
+     /tmp/ccIO6c88.s:796    .text.HAL_SPI_MspDeInit:00000000 $t
+     /tmp/ccIO6c88.s:802    .text.HAL_SPI_MspDeInit:00000000 HAL_SPI_MspDeInit
+     /tmp/ccIO6c88.s:817    .text.HAL_SPI_DeInit:00000000 $t
+     /tmp/ccIO6c88.s:823    .text.HAL_SPI_DeInit:00000000 HAL_SPI_DeInit
+     /tmp/ccIO6c88.s:882    .text.HAL_SPI_Transmit:00000000 $t
+     /tmp/ccIO6c88.s:888    .text.HAL_SPI_Transmit:00000000 HAL_SPI_Transmit
+     /tmp/ccIO6c88.s:1285   .text.HAL_SPI_TransmitReceive:00000000 $t
+     /tmp/ccIO6c88.s:1291   .text.HAL_SPI_TransmitReceive:00000000 HAL_SPI_TransmitReceive
+     /tmp/ccIO6c88.s:1845   .text.HAL_SPI_Receive:00000000 $t
+     /tmp/ccIO6c88.s:1851   .text.HAL_SPI_Receive:00000000 HAL_SPI_Receive
+     /tmp/ccIO6c88.s:2186   .text.HAL_SPI_Transmit_IT:00000000 $t
+     /tmp/ccIO6c88.s:2192   .text.HAL_SPI_Transmit_IT:00000000 HAL_SPI_Transmit_IT
+     /tmp/ccIO6c88.s:2340   .text.HAL_SPI_Transmit_IT:00000090 $d
+     /tmp/ccIO6c88.s:4413   .text.SPI_TxISR_16BIT:00000000 SPI_TxISR_16BIT
+     /tmp/ccIO6c88.s:4354   .text.SPI_TxISR_8BIT:00000000 SPI_TxISR_8BIT
+     /tmp/ccIO6c88.s:2346   .text.HAL_SPI_TransmitReceive_IT:00000000 $t
+     /tmp/ccIO6c88.s:2352   .text.HAL_SPI_TransmitReceive_IT:00000000 HAL_SPI_TransmitReceive_IT
+     /tmp/ccIO6c88.s:2522   .text.HAL_SPI_TransmitReceive_IT:000000ac $d
+     /tmp/ccIO6c88.s:5069   .text.SPI_2linesRxISR_16BIT:00000000 SPI_2linesRxISR_16BIT
+     /tmp/ccIO6c88.s:5000   .text.SPI_2linesTxISR_16BIT:00000000 SPI_2linesTxISR_16BIT
+     /tmp/ccIO6c88.s:4931   .text.SPI_2linesRxISR_8BIT:00000000 SPI_2linesRxISR_8BIT
+     /tmp/ccIO6c88.s:4862   .text.SPI_2linesTxISR_8BIT:00000000 SPI_2linesTxISR_8BIT
+     /tmp/ccIO6c88.s:2530   .text.HAL_SPI_Receive_IT:00000000 $t
+     /tmp/ccIO6c88.s:2536   .text.HAL_SPI_Receive_IT:00000000 HAL_SPI_Receive_IT
+     /tmp/ccIO6c88.s:2715   .text.HAL_SPI_Receive_IT:000000d0 $d
+     /tmp/ccIO6c88.s:4632   .text.SPI_RxISR_16BIT:00000000 SPI_RxISR_16BIT
+     /tmp/ccIO6c88.s:4573   .text.SPI_RxISR_8BIT:00000000 SPI_RxISR_8BIT
+     /tmp/ccIO6c88.s:2721   .text.HAL_SPI_Transmit_DMA:00000000 $t
+     /tmp/ccIO6c88.s:2727   .text.HAL_SPI_Transmit_DMA:00000000 HAL_SPI_Transmit_DMA
+     /tmp/ccIO6c88.s:2922   .text.HAL_SPI_Transmit_DMA:000000cc $d
+     /tmp/ccIO6c88.s:4044   .text.SPI_DMAHalfTransmitCplt:00000000 SPI_DMAHalfTransmitCplt
+     /tmp/ccIO6c88.s:5182   .text.SPI_DMATransmitCplt:00000000 SPI_DMATransmitCplt
+     /tmp/ccIO6c88.s:5138   .text.SPI_DMAError:00000000 SPI_DMAError
+     /tmp/ccIO6c88.s:2929   .text.HAL_SPI_TransmitReceive_DMA:00000000 $t
+     /tmp/ccIO6c88.s:2935   .text.HAL_SPI_TransmitReceive_DMA:00000000 HAL_SPI_TransmitReceive_DMA
+     /tmp/ccIO6c88.s:3213   .text.HAL_SPI_TransmitReceive_DMA:00000118 $d
+     /tmp/ccIO6c88.s:4150   .text.SPI_DMAHalfTransmitReceiveCplt:00000000 SPI_DMAHalfTransmitReceiveCplt
+     /tmp/ccIO6c88.s:5426   .text.SPI_DMATransmitReceiveCplt:00000000 SPI_DMATransmitReceiveCplt
+ARM GAS  /tmp/ccIO6c88.s 			page 223
 
 
-     /tmp/cc1SLc5J.s:4097   .text.SPI_DMAHalfReceiveCplt:00000000 SPI_DMAHalfReceiveCplt
-     /tmp/cc1SLc5J.s:5309   .text.SPI_DMAReceiveCplt:00000000 SPI_DMAReceiveCplt
-     /tmp/cc1SLc5J.s:3222   .text.HAL_SPI_Receive_DMA:00000000 $t
-     /tmp/cc1SLc5J.s:3228   .text.HAL_SPI_Receive_DMA:00000000 HAL_SPI_Receive_DMA
-     /tmp/cc1SLc5J.s:3446   .text.HAL_SPI_Receive_DMA:000000e8 $d
-     /tmp/cc1SLc5J.s:3453   .text.HAL_SPI_Abort:00000000 $t
-     /tmp/cc1SLc5J.s:3459   .text.HAL_SPI_Abort:00000000 HAL_SPI_Abort
-     /tmp/cc1SLc5J.s:3754   .text.HAL_SPI_Abort:00000130 $d
-     /tmp/cc1SLc5J.s:3762   .text.HAL_SPI_DMAPause:00000000 $t
-     /tmp/cc1SLc5J.s:3768   .text.HAL_SPI_DMAPause:00000000 HAL_SPI_DMAPause
-     /tmp/cc1SLc5J.s:3812   .text.HAL_SPI_DMAResume:00000000 $t
-     /tmp/cc1SLc5J.s:3818   .text.HAL_SPI_DMAResume:00000000 HAL_SPI_DMAResume
-     /tmp/cc1SLc5J.s:3862   .text.HAL_SPI_DMAStop:00000000 $t
-     /tmp/cc1SLc5J.s:3868   .text.HAL_SPI_DMAStop:00000000 HAL_SPI_DMAStop
-     /tmp/cc1SLc5J.s:3955   .text.HAL_SPI_TxCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:3961   .text.HAL_SPI_TxCpltCallback:00000000 HAL_SPI_TxCpltCallback
-     /tmp/cc1SLc5J.s:3976   .text.HAL_SPI_RxCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:3982   .text.HAL_SPI_RxCpltCallback:00000000 HAL_SPI_RxCpltCallback
-     /tmp/cc1SLc5J.s:3997   .text.HAL_SPI_TxRxCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:4003   .text.HAL_SPI_TxRxCpltCallback:00000000 HAL_SPI_TxRxCpltCallback
-     /tmp/cc1SLc5J.s:4018   .text.HAL_SPI_TxHalfCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:4024   .text.HAL_SPI_TxHalfCpltCallback:00000000 HAL_SPI_TxHalfCpltCallback
-     /tmp/cc1SLc5J.s:4039   .text.SPI_DMAHalfTransmitCplt:00000000 $t
-     /tmp/cc1SLc5J.s:4071   .text.HAL_SPI_RxHalfCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:4077   .text.HAL_SPI_RxHalfCpltCallback:00000000 HAL_SPI_RxHalfCpltCallback
-     /tmp/cc1SLc5J.s:4092   .text.SPI_DMAHalfReceiveCplt:00000000 $t
-     /tmp/cc1SLc5J.s:4124   .text.HAL_SPI_TxRxHalfCpltCallback:00000000 $t
-     /tmp/cc1SLc5J.s:4130   .text.HAL_SPI_TxRxHalfCpltCallback:00000000 HAL_SPI_TxRxHalfCpltCallback
-     /tmp/cc1SLc5J.s:4145   .text.SPI_DMAHalfTransmitReceiveCplt:00000000 $t
-     /tmp/cc1SLc5J.s:4177   .text.HAL_SPI_ErrorCallback:00000000 $t
-     /tmp/cc1SLc5J.s:4183   .text.HAL_SPI_ErrorCallback:00000000 HAL_SPI_ErrorCallback
-     /tmp/cc1SLc5J.s:4198   .text.SPI_CloseTx_ISR:00000000 $t
-     /tmp/cc1SLc5J.s:4203   .text.SPI_CloseTx_ISR:00000000 SPI_CloseTx_ISR
-     /tmp/cc1SLc5J.s:4343   .text.SPI_CloseTx_ISR:00000088 $d
-     /tmp/cc1SLc5J.s:4349   .text.SPI_TxISR_8BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4408   .text.SPI_TxISR_16BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4467   .text.SPI_CloseRx_ISR:00000000 $t
-     /tmp/cc1SLc5J.s:4472   .text.SPI_CloseRx_ISR:00000000 SPI_CloseRx_ISR
-     /tmp/cc1SLc5J.s:4568   .text.SPI_RxISR_8BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4627   .text.SPI_RxISR_16BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4686   .text.SPI_CloseRxTx_ISR:00000000 $t
-     /tmp/cc1SLc5J.s:4691   .text.SPI_CloseRxTx_ISR:00000000 SPI_CloseRxTx_ISR
-     /tmp/cc1SLc5J.s:4851   .text.SPI_CloseRxTx_ISR:000000a4 $d
-     /tmp/cc1SLc5J.s:4857   .text.SPI_2linesTxISR_8BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4926   .text.SPI_2linesRxISR_8BIT:00000000 $t
-     /tmp/cc1SLc5J.s:4995   .text.SPI_2linesTxISR_16BIT:00000000 $t
-     /tmp/cc1SLc5J.s:5064   .text.SPI_2linesRxISR_16BIT:00000000 $t
-     /tmp/cc1SLc5J.s:5133   .text.SPI_DMAError:00000000 $t
-     /tmp/cc1SLc5J.s:5177   .text.SPI_DMATransmitCplt:00000000 $t
-     /tmp/cc1SLc5J.s:5304   .text.SPI_DMAReceiveCplt:00000000 $t
-     /tmp/cc1SLc5J.s:5421   .text.SPI_DMATransmitReceiveCplt:00000000 $t
-     /tmp/cc1SLc5J.s:5521   .text.HAL_SPI_IRQHandler:00000000 $t
-     /tmp/cc1SLc5J.s:5527   .text.HAL_SPI_IRQHandler:00000000 HAL_SPI_IRQHandler
-     /tmp/cc1SLc5J.s:5803   .text.HAL_SPI_IRQHandler:00000128 $d
-     /tmp/cc1SLc5J.s:5813   .text.SPI_DMAAbortOnError:00000000 SPI_DMAAbortOnError
-     /tmp/cc1SLc5J.s:5808   .text.SPI_DMAAbortOnError:00000000 $t
-     /tmp/cc1SLc5J.s:5846   .text.HAL_SPI_AbortCpltCallback:00000000 $t
-ARM GAS  /tmp/cc1SLc5J.s 			page 224
+     /tmp/ccIO6c88.s:4097   .text.SPI_DMAHalfReceiveCplt:00000000 SPI_DMAHalfReceiveCplt
+     /tmp/ccIO6c88.s:5309   .text.SPI_DMAReceiveCplt:00000000 SPI_DMAReceiveCplt
+     /tmp/ccIO6c88.s:3222   .text.HAL_SPI_Receive_DMA:00000000 $t
+     /tmp/ccIO6c88.s:3228   .text.HAL_SPI_Receive_DMA:00000000 HAL_SPI_Receive_DMA
+     /tmp/ccIO6c88.s:3446   .text.HAL_SPI_Receive_DMA:000000e8 $d
+     /tmp/ccIO6c88.s:3453   .text.HAL_SPI_Abort:00000000 $t
+     /tmp/ccIO6c88.s:3459   .text.HAL_SPI_Abort:00000000 HAL_SPI_Abort
+     /tmp/ccIO6c88.s:3754   .text.HAL_SPI_Abort:00000130 $d
+     /tmp/ccIO6c88.s:3762   .text.HAL_SPI_DMAPause:00000000 $t
+     /tmp/ccIO6c88.s:3768   .text.HAL_SPI_DMAPause:00000000 HAL_SPI_DMAPause
+     /tmp/ccIO6c88.s:3812   .text.HAL_SPI_DMAResume:00000000 $t
+     /tmp/ccIO6c88.s:3818   .text.HAL_SPI_DMAResume:00000000 HAL_SPI_DMAResume
+     /tmp/ccIO6c88.s:3862   .text.HAL_SPI_DMAStop:00000000 $t
+     /tmp/ccIO6c88.s:3868   .text.HAL_SPI_DMAStop:00000000 HAL_SPI_DMAStop
+     /tmp/ccIO6c88.s:3955   .text.HAL_SPI_TxCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:3961   .text.HAL_SPI_TxCpltCallback:00000000 HAL_SPI_TxCpltCallback
+     /tmp/ccIO6c88.s:3976   .text.HAL_SPI_RxCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:3982   .text.HAL_SPI_RxCpltCallback:00000000 HAL_SPI_RxCpltCallback
+     /tmp/ccIO6c88.s:3997   .text.HAL_SPI_TxRxCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:4003   .text.HAL_SPI_TxRxCpltCallback:00000000 HAL_SPI_TxRxCpltCallback
+     /tmp/ccIO6c88.s:4018   .text.HAL_SPI_TxHalfCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:4024   .text.HAL_SPI_TxHalfCpltCallback:00000000 HAL_SPI_TxHalfCpltCallback
+     /tmp/ccIO6c88.s:4039   .text.SPI_DMAHalfTransmitCplt:00000000 $t
+     /tmp/ccIO6c88.s:4071   .text.HAL_SPI_RxHalfCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:4077   .text.HAL_SPI_RxHalfCpltCallback:00000000 HAL_SPI_RxHalfCpltCallback
+     /tmp/ccIO6c88.s:4092   .text.SPI_DMAHalfReceiveCplt:00000000 $t
+     /tmp/ccIO6c88.s:4124   .text.HAL_SPI_TxRxHalfCpltCallback:00000000 $t
+     /tmp/ccIO6c88.s:4130   .text.HAL_SPI_TxRxHalfCpltCallback:00000000 HAL_SPI_TxRxHalfCpltCallback
+     /tmp/ccIO6c88.s:4145   .text.SPI_DMAHalfTransmitReceiveCplt:00000000 $t
+     /tmp/ccIO6c88.s:4177   .text.HAL_SPI_ErrorCallback:00000000 $t
+     /tmp/ccIO6c88.s:4183   .text.HAL_SPI_ErrorCallback:00000000 HAL_SPI_ErrorCallback
+     /tmp/ccIO6c88.s:4198   .text.SPI_CloseTx_ISR:00000000 $t
+     /tmp/ccIO6c88.s:4203   .text.SPI_CloseTx_ISR:00000000 SPI_CloseTx_ISR
+     /tmp/ccIO6c88.s:4343   .text.SPI_CloseTx_ISR:00000088 $d
+     /tmp/ccIO6c88.s:4349   .text.SPI_TxISR_8BIT:00000000 $t
+     /tmp/ccIO6c88.s:4408   .text.SPI_TxISR_16BIT:00000000 $t
+     /tmp/ccIO6c88.s:4467   .text.SPI_CloseRx_ISR:00000000 $t
+     /tmp/ccIO6c88.s:4472   .text.SPI_CloseRx_ISR:00000000 SPI_CloseRx_ISR
+     /tmp/ccIO6c88.s:4568   .text.SPI_RxISR_8BIT:00000000 $t
+     /tmp/ccIO6c88.s:4627   .text.SPI_RxISR_16BIT:00000000 $t
+     /tmp/ccIO6c88.s:4686   .text.SPI_CloseRxTx_ISR:00000000 $t
+     /tmp/ccIO6c88.s:4691   .text.SPI_CloseRxTx_ISR:00000000 SPI_CloseRxTx_ISR
+     /tmp/ccIO6c88.s:4851   .text.SPI_CloseRxTx_ISR:000000a4 $d
+     /tmp/ccIO6c88.s:4857   .text.SPI_2linesTxISR_8BIT:00000000 $t
+     /tmp/ccIO6c88.s:4926   .text.SPI_2linesRxISR_8BIT:00000000 $t
+     /tmp/ccIO6c88.s:4995   .text.SPI_2linesTxISR_16BIT:00000000 $t
+     /tmp/ccIO6c88.s:5064   .text.SPI_2linesRxISR_16BIT:00000000 $t
+     /tmp/ccIO6c88.s:5133   .text.SPI_DMAError:00000000 $t
+     /tmp/ccIO6c88.s:5177   .text.SPI_DMATransmitCplt:00000000 $t
+     /tmp/ccIO6c88.s:5304   .text.SPI_DMAReceiveCplt:00000000 $t
+     /tmp/ccIO6c88.s:5421   .text.SPI_DMATransmitReceiveCplt:00000000 $t
+     /tmp/ccIO6c88.s:5521   .text.HAL_SPI_IRQHandler:00000000 $t
+     /tmp/ccIO6c88.s:5527   .text.HAL_SPI_IRQHandler:00000000 HAL_SPI_IRQHandler
+     /tmp/ccIO6c88.s:5803   .text.HAL_SPI_IRQHandler:00000128 $d
+     /tmp/ccIO6c88.s:5813   .text.SPI_DMAAbortOnError:00000000 SPI_DMAAbortOnError
+     /tmp/ccIO6c88.s:5808   .text.SPI_DMAAbortOnError:00000000 $t
+     /tmp/ccIO6c88.s:5846   .text.HAL_SPI_AbortCpltCallback:00000000 $t
+ARM GAS  /tmp/ccIO6c88.s 			page 224
 
 
-     /tmp/cc1SLc5J.s:5852   .text.HAL_SPI_AbortCpltCallback:00000000 HAL_SPI_AbortCpltCallback
-     /tmp/cc1SLc5J.s:5867   .text.HAL_SPI_Abort_IT:00000000 $t
-     /tmp/cc1SLc5J.s:5873   .text.HAL_SPI_Abort_IT:00000000 HAL_SPI_Abort_IT
-     /tmp/cc1SLc5J.s:6208   .text.HAL_SPI_Abort_IT:00000144 $d
-     /tmp/cc1SLc5J.s:6357   .text.SPI_DMATxAbortCallback:00000000 SPI_DMATxAbortCallback
-     /tmp/cc1SLc5J.s:6223   .text.SPI_DMARxAbortCallback:00000000 SPI_DMARxAbortCallback
-     /tmp/cc1SLc5J.s:6218   .text.SPI_DMARxAbortCallback:00000000 $t
-     /tmp/cc1SLc5J.s:6352   .text.SPI_DMATxAbortCallback:00000000 $t
-     /tmp/cc1SLc5J.s:6500   .text.SPI_DMATxAbortCallback:00000084 $d
-     /tmp/cc1SLc5J.s:6506   .text.HAL_SPI_GetState:00000000 $t
-     /tmp/cc1SLc5J.s:6512   .text.HAL_SPI_GetState:00000000 HAL_SPI_GetState
-     /tmp/cc1SLc5J.s:6530   .text.HAL_SPI_GetError:00000000 $t
-     /tmp/cc1SLc5J.s:6536   .text.HAL_SPI_GetError:00000000 HAL_SPI_GetError
+     /tmp/ccIO6c88.s:5852   .text.HAL_SPI_AbortCpltCallback:00000000 HAL_SPI_AbortCpltCallback
+     /tmp/ccIO6c88.s:5867   .text.HAL_SPI_Abort_IT:00000000 $t
+     /tmp/ccIO6c88.s:5873   .text.HAL_SPI_Abort_IT:00000000 HAL_SPI_Abort_IT
+     /tmp/ccIO6c88.s:6208   .text.HAL_SPI_Abort_IT:00000144 $d
+     /tmp/ccIO6c88.s:6357   .text.SPI_DMATxAbortCallback:00000000 SPI_DMATxAbortCallback
+     /tmp/ccIO6c88.s:6223   .text.SPI_DMARxAbortCallback:00000000 SPI_DMARxAbortCallback
+     /tmp/ccIO6c88.s:6218   .text.SPI_DMARxAbortCallback:00000000 $t
+     /tmp/ccIO6c88.s:6352   .text.SPI_DMATxAbortCallback:00000000 $t
+     /tmp/ccIO6c88.s:6500   .text.SPI_DMATxAbortCallback:00000084 $d
+     /tmp/ccIO6c88.s:6506   .text.HAL_SPI_GetState:00000000 $t
+     /tmp/ccIO6c88.s:6512   .text.HAL_SPI_GetState:00000000 HAL_SPI_GetState
+     /tmp/ccIO6c88.s:6530   .text.HAL_SPI_GetError:00000000 $t
+     /tmp/ccIO6c88.s:6536   .text.HAL_SPI_GetError:00000000 HAL_SPI_GetError
 
 UNDEFINED SYMBOLS
 SystemCoreClock
