@@ -146,14 +146,14 @@ send
                 returns     : Nothing
 \* -----------------------------------------------------------------------------
 */
-void LoRa_writeReg(LoRa *_LoRa, uint8_t *address, uint16_t r_length,
-                   uint8_t *values, uint16_t w_length)
+void LoRa_writeReg(LoRa *_LoRa, uint8_t *address, uint16_t a_length,
+                   uint8_t *values, uint16_t v_length)
 {
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
-    HAL_SPI_Transmit(_LoRa->hSPIx, address, r_length, TRANSMIT_TIMEOUT);
+    HAL_SPI_Transmit(_LoRa->hSPIx, address, a_length, TRANSMIT_TIMEOUT);
     while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
         ;
-    HAL_SPI_Transmit(_LoRa->hSPIx, values, w_length, TRANSMIT_TIMEOUT);
+    HAL_SPI_Transmit(_LoRa->hSPIx, values, v_length, TRANSMIT_TIMEOUT);
     while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
         ;
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);

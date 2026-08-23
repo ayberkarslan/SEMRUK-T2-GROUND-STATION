@@ -7,6 +7,8 @@
 #include "yrt_api.h"
 #include "yrt_def.h"
 
+TLC_Live_Data_t live_tlc_data;
+
 static int16_t read_i16_le(const uint8_t* ptr) {
     u16_to_u8_2 val;
     val.u8[0] = ptr[0];
@@ -41,6 +43,22 @@ static uint32_t read_u32_le(const uint8_t* ptr) {
 
 
 
+static uint16_t crc16_modbus(const uint8_t *buffer, uint16_t len) {
+    uint16_t crc = 0xFFFF;
+    for (uint16_t pos = 0; pos < len; pos++) {
+        crc ^= (uint16_t)buffer[pos]; 
+        for (int i = 8; i != 0; i--) {
+            if ((crc & 0x0001) != 0) {
+                crc >>= 1;
+                crc ^= 0xA001;
+            } else {
+                crc >>= 1;
+            }
+        }
+    }
+    return crc;
+}
+
 //RFM paketleme
 bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     // header check
@@ -48,20 +66,14 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
         return false;
     }
     
-    // crc kontrolü
+    // modbus crc kontrolü
     uint16_t received_crc = read_u16_le(&packet[54]);
+    uint16_t calculated_crc = crc16_modbus(packet, 54);
     
-    uint16_t calculated_crc = YRT_CRC_Calculate((uint8_t*)packet, 54);
-    
-    if (received_crc != calculated_crc) {
-        return false; //crc hatalıysa
-    }
-    
-
     uint8_t systemMode = packet[2];
     uint32_t timeMs = read_u32_le(&packet[3]);
     uint8_t flightState = packet[7];
-    
+
     float pressure = read_i32_le(&packet[8]) / 100.0f;
     float altitude = read_i32_le(&packet[12]) / 100.0f;
     float maxAltitude = read_i32_le(&packet[16]) / 100.0f;
@@ -81,12 +93,46 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     float gpsAltitude = read_i32_le(&packet[46]) / 100.0f;
     float gpsUtcTime = read_i32_le(&packet[50]) / 100.0f;
     
-    // nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz
-    if (isnan(pressure) || isinf(pressure) || isnan(altitude) || isinf(altitude)) {
+    // HATA AYIKLAMA (LIVE WATCH) İÇİN: Paket geldiği an (doğrulamadan bağımsız) değişkene doldur.
+    // Bu sayede veri havadan geliyor mu ama CRC'den mi kalıyor görebilirsin.
+    live_tlc_data.systemMode = systemMode;
+    live_tlc_data.timeMs = timeMs;
+    live_tlc_data.flightState = flightState;
+    live_tlc_data.pressure = pressure;
+    live_tlc_data.altitude = altitude;
+    live_tlc_data.maxAltitude = maxAltitude;
+    live_tlc_data.verticalVelocity = verticalVelocity;
+    live_tlc_data.accelX = accelX;
+    live_tlc_data.accelY = accelY;
+    live_tlc_data.accelZ = accelZ;
+    live_tlc_data.accelAbs = accelAbs;
+    live_tlc_data.roll = roll;
+    live_tlc_data.pitch = pitch;
+    live_tlc_data.yaw = yaw;
+    live_tlc_data.gpsLatitude = gpsLatitude;
+    live_tlc_data.gpsLongitude = gpsLongitude;
+    live_tlc_data.gpsAltitude = gpsAltitude;
+    live_tlc_data.gpsUtcTime = gpsUtcTime;
+    live_tlc_data.crc = received_crc;
+    live_tlc_data.crc_calc = calculated_crc; // Gönderilenle hesaplananı kıyaslamak için
+
+    if (received_crc != calculated_crc) {
+        return false; // crc hatalıysa USB'ye basmadan reddet
+    }
+    
+    // Tüm floatlar için nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz
+    if (isnan(pressure) || isinf(pressure) || isnan(altitude) || isinf(altitude) ||
+        isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVelocity) ||
+        isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+        isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+        isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+        isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+        isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+        isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
         return false;
     }
     
-    // usb için çevir
+    // USB için ASCII çevirisi
     sprintf(usb_buffer, "TM,GROUND_TLC,1,%d,%lu,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.6f,%.6f,%.2f,%.2f,%04X\n",
             systemMode, timeMs, flightState, 
             pressure, altitude, maxAltitude, verticalVelocity,
@@ -95,7 +141,7 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
             gpsLatitude, gpsLongitude, gpsAltitude, gpsUtcTime,
             received_crc);
             
-    return true; // başarılı
+    return true; 
 }
 
 

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccfaZK5s.s 			page 1
+ARM GAS  /tmp/ccbNQlAS.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -30,281 +30,281 @@ ARM GAS  /tmp/ccfaZK5s.s 			page 1
   28              	.LFB134:
    1:Src/def.c     **** #include "def.h"
    2:Src/def.c     **** #include <string.h>
-   3:Src/def.c     **** 
-   4:Src/def.c     **** SystemConfig_t sysConfig;
-   5:Src/def.c     **** 
-   6:Src/def.c     **** void Config_Init(void) {
-  29              		.loc 1 6 24 view -0
+   3:Src/def.c     **** #include "LoRa.h"
+   4:Src/def.c     **** 
+   5:Src/def.c     **** SystemConfig_t sysConfig;
+   6:Src/def.c     **** 
+   7:Src/def.c     **** void Config_Init(void) {
+  29              		.loc 1 7 24 view -0
   30              		.cfi_startproc
   31              		@ args = 0, pretend = 0, frame = 0
   32              		@ frame_needed = 0, uses_anonymous_args = 0
-   7:Src/def.c     ****     SystemConfig_t* flashConfig = (SystemConfig_t*)CONFIG_FLASH_ADDRESS;
-  33              		.loc 1 7 5 view .LVU1
+   8:Src/def.c     ****     SystemConfig_t* flashConfig = (SystemConfig_t*)CONFIG_FLASH_ADDRESS;
+  33              		.loc 1 8 5 view .LVU1
   34              	.LVL0:
-   8:Src/def.c     ****     
-   9:Src/def.c     ****     // flashta magic number flagı varsa veriyi flashtan çekiyoruz
-  10:Src/def.c     ****     if (flashConfig->magic_number == FLASH_FLAG) {
-  35              		.loc 1 10 5 view .LVU2
-  36              		.loc 1 10 20 is_stmt 0 view .LVU3
-  37 0000 154B     		ldr	r3, .L9
+   9:Src/def.c     ****     
+  10:Src/def.c     ****     // flashta magic number flagı varsa veriyi flashtan çekiyoruz
+  11:Src/def.c     ****     if (flashConfig->magic_number == FLASH_FLAG) {
+  35              		.loc 1 11 5 view .LVU2
+  36              		.loc 1 11 20 is_stmt 0 view .LVU3
+  37 0000 164B     		ldr	r3, .L9
   38 0002 1A69     		ldr	r2, [r3, #16]
-  39              		.loc 1 10 8 view .LVU4
-  40 0004 154B     		ldr	r3, .L9+4
+  39              		.loc 1 11 8 view .LVU4
+  40 0004 164B     		ldr	r3, .L9+4
   41 0006 9A42     		cmp	r2, r3
-  42 0008 18D0     		beq	.L8
-  11:Src/def.c     ****         memcpy(&sysConfig, flashConfig, sizeof(SystemConfig_t));
-  12:Src/def.c     ****     } else {
-  13:Src/def.c     ****         // yoksa varsayılanlar
-  14:Src/def.c     ****         sysConfig.ebyte_address = 0x0000;
-  43              		.loc 1 14 9 is_stmt 1 view .LVU5
-  44              		.loc 1 14 33 is_stmt 0 view .LVU6
-ARM GAS  /tmp/ccfaZK5s.s 			page 2
+  42 0008 19D0     		beq	.L8
+  12:Src/def.c     ****         memcpy(&sysConfig, flashConfig, sizeof(SystemConfig_t));
+  13:Src/def.c     ****     } else {
+  14:Src/def.c     ****         // yoksa varsayılanlar
+  15:Src/def.c     ****         sysConfig.ebyte_address = 0x0000;
+  43              		.loc 1 15 9 is_stmt 1 view .LVU5
+ARM GAS  /tmp/ccbNQlAS.s 			page 2
 
 
-  45 000a 154B     		ldr	r3, .L9+8
+  44              		.loc 1 15 33 is_stmt 0 view .LVU6
+  45 000a 164B     		ldr	r3, .L9+8
   46 000c 0022     		movs	r2, #0
   47 000e 1A80     		strh	r2, [r3]	@ movhi
-  15:Src/def.c     ****         sysConfig.ebyte_net_id = 0x00;
-  48              		.loc 1 15 9 is_stmt 1 view .LVU7
-  49              		.loc 1 15 32 is_stmt 0 view .LVU8
+  16:Src/def.c     ****         sysConfig.ebyte_net_id = 0x00;
+  48              		.loc 1 16 9 is_stmt 1 view .LVU7
+  49              		.loc 1 16 32 is_stmt 0 view .LVU8
   50 0010 4FF00001 		mov	r1, #0	@ movhi
   51 0014 9970     		strb	r1, [r3, #2]
-  16:Src/def.c     ****         sysConfig.ebyte_channel = 0x0F;
-  52              		.loc 1 16 9 is_stmt 1 view .LVU9
-  53              		.loc 1 16 33 is_stmt 0 view .LVU10
+  17:Src/def.c     ****         sysConfig.ebyte_channel = 0x0F;
+  52              		.loc 1 17 9 is_stmt 1 view .LVU9
+  53              		.loc 1 17 33 is_stmt 0 view .LVU10
   54 0016 0F21     		movs	r1, #15
   55 0018 D970     		strb	r1, [r3, #3]
-  17:Src/def.c     ****         sysConfig.ebyte_baud_rate = 0x03; 
-  56              		.loc 1 17 9 is_stmt 1 view .LVU11
-  57              		.loc 1 17 35 is_stmt 0 view .LVU12
+  18:Src/def.c     ****         sysConfig.ebyte_baud_rate = 0x03; 
+  56              		.loc 1 18 9 is_stmt 1 view .LVU11
+  57              		.loc 1 18 35 is_stmt 0 view .LVU12
   58 001a 0321     		movs	r1, #3
   59 001c 1971     		strb	r1, [r3, #4]
-  18:Src/def.c     ****         sysConfig.ebyte_air_data_rate = 0x02; 
-  60              		.loc 1 18 9 is_stmt 1 view .LVU13
-  61              		.loc 1 18 39 is_stmt 0 view .LVU14
+  19:Src/def.c     ****         sysConfig.ebyte_air_data_rate = 0x02; 
+  60              		.loc 1 19 9 is_stmt 1 view .LVU13
+  61              		.loc 1 19 39 is_stmt 0 view .LVU14
   62 001e 0221     		movs	r1, #2
   63 0020 5971     		strb	r1, [r3, #5]
-  19:Src/def.c     ****         sysConfig.ebyte_power = 0x00; 
-  64              		.loc 1 19 9 is_stmt 1 view .LVU15
-  65              		.loc 1 19 31 is_stmt 0 view .LVU16
+  20:Src/def.c     ****         sysConfig.ebyte_power = 0x00; 
+  64              		.loc 1 20 9 is_stmt 1 view .LVU15
+  65              		.loc 1 20 31 is_stmt 0 view .LVU16
   66 0022 9A71     		strb	r2, [r3, #6]
-  20:Src/def.c     ****         
-  21:Src/def.c     ****         sysConfig.lora_frequency = 433000000;
-  67              		.loc 1 21 9 is_stmt 1 view .LVU17
-  68              		.loc 1 21 34 is_stmt 0 view .LVU18
-  69 0024 0F4A     		ldr	r2, .L9+12
-  70 0026 9A60     		str	r2, [r3, #8]
-  22:Src/def.c     ****         sysConfig.lora_spreading_factor = 7;
-  71              		.loc 1 22 9 is_stmt 1 view .LVU19
-  72              		.loc 1 22 41 is_stmt 0 view .LVU20
-  73 0028 0722     		movs	r2, #7
-  74 002a 1A73     		strb	r2, [r3, #12]
-  23:Src/def.c     ****         sysConfig.lora_bandwidth = 7; 
-  75              		.loc 1 23 9 is_stmt 1 view .LVU21
-  76              		.loc 1 23 34 is_stmt 0 view .LVU22
-  77 002c 5A73     		strb	r2, [r3, #13]
-  24:Src/def.c     ****         sysConfig.lora_coding_rate = 1; 
-  78              		.loc 1 24 9 is_stmt 1 view .LVU23
-  79              		.loc 1 24 36 is_stmt 0 view .LVU24
-  80 002e 0122     		movs	r2, #1
-  81 0030 9A73     		strb	r2, [r3, #14]
-  25:Src/def.c     ****         sysConfig.lora_power = 17; 
-  82              		.loc 1 25 9 is_stmt 1 view .LVU25
-  83              		.loc 1 25 30 is_stmt 0 view .LVU26
-  84 0032 1122     		movs	r2, #17
-  85 0034 DA73     		strb	r2, [r3, #15]
-  26:Src/def.c     ****         sysConfig.magic_number = FLASH_FLAG;
-  86              		.loc 1 26 9 is_stmt 1 view .LVU27
-  87              		.loc 1 26 32 is_stmt 0 view .LVU28
-  88 0036 094A     		ldr	r2, .L9+4
-  89 0038 1A61     		str	r2, [r3, #16]
-ARM GAS  /tmp/ccfaZK5s.s 			page 3
+  21:Src/def.c     ****         
+  22:Src/def.c     ****         sysConfig.lora_frequency = 433; // Doğrudan 433 MHz
+  67              		.loc 1 22 9 is_stmt 1 view .LVU17
+  68              		.loc 1 22 34 is_stmt 0 view .LVU18
+  69 0024 40F2B112 		movw	r2, #433
+  70 0028 9A60     		str	r2, [r3, #8]
+  23:Src/def.c     ****         sysConfig.lora_spreading_factor = 7;
+  71              		.loc 1 23 9 is_stmt 1 view .LVU19
+  72              		.loc 1 23 41 is_stmt 0 view .LVU20
+  73 002a 0722     		movs	r2, #7
+  74 002c 1A73     		strb	r2, [r3, #12]
+  24:Src/def.c     ****         sysConfig.lora_bandwidth = 7;         // 125KHz
+  75              		.loc 1 24 9 is_stmt 1 view .LVU21
+  76              		.loc 1 24 34 is_stmt 0 view .LVU22
+  77 002e 5A73     		strb	r2, [r3, #13]
+  25:Src/def.c     ****         sysConfig.lora_coding_rate = 1; 
+  78              		.loc 1 25 9 is_stmt 1 view .LVU23
+  79              		.loc 1 25 36 is_stmt 0 view .LVU24
+  80 0030 0122     		movs	r2, #1
+  81 0032 9A73     		strb	r2, [r3, #14]
+  26:Src/def.c     ****         sysConfig.lora_power = POWER_17db; 
+  82              		.loc 1 26 9 is_stmt 1 view .LVU25
+  83              		.loc 1 26 30 is_stmt 0 view .LVU26
+  84 0034 FC22     		movs	r2, #252
+  85 0036 DA73     		strb	r2, [r3, #15]
+  27:Src/def.c     ****         sysConfig.magic_number = FLASH_FLAG;
+  86              		.loc 1 27 9 is_stmt 1 view .LVU27
+  87              		.loc 1 27 32 is_stmt 0 view .LVU28
+  88 0038 094A     		ldr	r2, .L9+4
+ARM GAS  /tmp/ccbNQlAS.s 			page 3
 
 
-  90 003a 7047     		bx	lr
+  89 003a 1A61     		str	r2, [r3, #16]
+  90 003c 7047     		bx	lr
   91              	.L8:
-   6:Src/def.c     ****     SystemConfig_t* flashConfig = (SystemConfig_t*)CONFIG_FLASH_ADDRESS;
-  92              		.loc 1 6 24 view .LVU29
-  93 003c 00B5     		push	{lr}
+   7:Src/def.c     ****     SystemConfig_t* flashConfig = (SystemConfig_t*)CONFIG_FLASH_ADDRESS;
+  92              		.loc 1 7 24 view .LVU29
+  93 003e 00B5     		push	{lr}
   94              	.LCFI0:
   95              		.cfi_def_cfa_offset 4
   96              		.cfi_offset 14, -4
-  11:Src/def.c     ****     } else {
-  97              		.loc 1 11 9 is_stmt 1 view .LVU30
-  98 003e DFF820C0 		ldr	ip, .L9+8
-  99 0042 DFF814E0 		ldr	lr, .L9
- 100 0046 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
- 101 004a ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
- 102 004e DEF80030 		ldr	r3, [lr]
- 103 0052 CCF80030 		str	r3, [ip]
-  27:Src/def.c     ****     }
-  28:Src/def.c     **** }
- 104              		.loc 1 28 1 is_stmt 0 view .LVU31
- 105 0056 00BD     		pop	{pc}
+  12:Src/def.c     ****     } else {
+  97              		.loc 1 12 9 is_stmt 1 view .LVU30
+  98 0040 DFF820C0 		ldr	ip, .L9+8
+  99 0044 DFF814E0 		ldr	lr, .L9
+ 100 0048 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 101 004c ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 102 0050 DEF80030 		ldr	r3, [lr]
+ 103 0054 CCF80030 		str	r3, [ip]
+  28:Src/def.c     ****     }
+  29:Src/def.c     **** }
+ 104              		.loc 1 29 1 is_stmt 0 view .LVU31
+ 105 0058 00BD     		pop	{pc}
  106              	.L10:
- 107              		.align	2
+ 107 005a 00BF     		.align	2
  108              	.L9:
- 109 0058 00000608 		.word	134610944
- 110 005c DDCCBBAA 		.word	-1430532899
- 111 0060 00000000 		.word	sysConfig
- 112 0064 400ECF19 		.word	433000000
- 113              		.cfi_endproc
- 114              	.LFE134:
- 116              		.section	.text.Config_Save,"ax",%progbits
- 117              		.align	1
- 118              		.global	Config_Save
- 119              		.syntax unified
- 120              		.thumb
- 121              		.thumb_func
- 123              	Config_Save:
- 124              	.LFB135:
-  29:Src/def.c     **** 
-  30:Src/def.c     **** void Config_Save(void) {
- 125              		.loc 1 30 24 is_stmt 1 view -0
- 126              		.cfi_startproc
- 127              		@ args = 0, pretend = 0, frame = 24
- 128              		@ frame_needed = 0, uses_anonymous_args = 0
- 129 0000 10B5     		push	{r4, lr}
- 130              	.LCFI1:
- 131              		.cfi_def_cfa_offset 8
- 132              		.cfi_offset 4, -8
- 133              		.cfi_offset 14, -4
- 134 0002 86B0     		sub	sp, sp, #24
- 135              	.LCFI2:
- 136              		.cfi_def_cfa_offset 32
-  31:Src/def.c     ****     HAL_FLASH_Unlock();
- 137              		.loc 1 31 5 view .LVU33
- 138 0004 FFF7FEFF 		bl	HAL_FLASH_Unlock
- 139              	.LVL1:
-  32:Src/def.c     ****     FLASH_EraseInitTypeDef eraseStruct;
- 140              		.loc 1 32 5 view .LVU34
-ARM GAS  /tmp/ccfaZK5s.s 			page 4
+ 109 005c 00000608 		.word	134610944
+ 110 0060 3612CDAB 		.word	-1412623818
+ 111 0064 00000000 		.word	sysConfig
+ 112              		.cfi_endproc
+ 113              	.LFE134:
+ 115              		.section	.text.Config_Save,"ax",%progbits
+ 116              		.align	1
+ 117              		.global	Config_Save
+ 118              		.syntax unified
+ 119              		.thumb
+ 120              		.thumb_func
+ 122              	Config_Save:
+ 123              	.LFB135:
+  30:Src/def.c     **** 
+  31:Src/def.c     **** void Config_Save(void) {
+ 124              		.loc 1 31 24 is_stmt 1 view -0
+ 125              		.cfi_startproc
+ 126              		@ args = 0, pretend = 0, frame = 24
+ 127              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128 0000 10B5     		push	{r4, lr}
+ 129              	.LCFI1:
+ 130              		.cfi_def_cfa_offset 8
+ 131              		.cfi_offset 4, -8
+ 132              		.cfi_offset 14, -4
+ 133 0002 86B0     		sub	sp, sp, #24
+ 134              	.LCFI2:
+ 135              		.cfi_def_cfa_offset 32
+  32:Src/def.c     ****     HAL_FLASH_Unlock();
+ 136              		.loc 1 32 5 view .LVU33
+ 137 0004 FFF7FEFF 		bl	HAL_FLASH_Unlock
+ 138              	.LVL1:
+  33:Src/def.c     ****     FLASH_EraseInitTypeDef eraseStruct;
+ 139              		.loc 1 33 5 view .LVU34
+ARM GAS  /tmp/ccbNQlAS.s 			page 4
 
 
-  33:Src/def.c     ****     uint32_t sectorError;
- 141              		.loc 1 33 5 view .LVU35
-  34:Src/def.c     ****     
-  35:Src/def.c     ****     // yazmadan önce sector 7deki çöpleri sil
-  36:Src/def.c     ****     eraseStruct.TypeErase = FLASH_TYPEERASE_SECTORS;
- 142              		.loc 1 36 5 view .LVU36
- 143              		.loc 1 36 27 is_stmt 0 view .LVU37
- 144 0008 0024     		movs	r4, #0
- 145 000a 0194     		str	r4, [sp, #4]
-  37:Src/def.c     ****     eraseStruct.VoltageRange = FLASH_VOLTAGE_RANGE_3;
- 146              		.loc 1 37 5 is_stmt 1 view .LVU38
- 147              		.loc 1 37 30 is_stmt 0 view .LVU39
- 148 000c 0223     		movs	r3, #2
- 149 000e 0593     		str	r3, [sp, #20]
-  38:Src/def.c     ****     eraseStruct.Sector = FLASH_SECTOR_7;
- 150              		.loc 1 38 5 is_stmt 1 view .LVU40
- 151              		.loc 1 38 24 is_stmt 0 view .LVU41
- 152 0010 0723     		movs	r3, #7
- 153 0012 0393     		str	r3, [sp, #12]
-  39:Src/def.c     ****     eraseStruct.NbSectors = 1;
- 154              		.loc 1 39 5 is_stmt 1 view .LVU42
- 155              		.loc 1 39 27 is_stmt 0 view .LVU43
- 156 0014 0123     		movs	r3, #1
- 157 0016 0493     		str	r3, [sp, #16]
-  40:Src/def.c     ****     
-  41:Src/def.c     ****     HAL_FLASHEx_Erase(&eraseStruct, &sectorError);
- 158              		.loc 1 41 5 is_stmt 1 view .LVU44
- 159 0018 6946     		mov	r1, sp
- 160 001a 01A8     		add	r0, sp, #4
- 161 001c FFF7FEFF 		bl	HAL_FLASHEx_Erase
- 162              	.LVL2:
-  42:Src/def.c     ****     
-  43:Src/def.c     ****     // structı bölüp yazdırıypruz
-  44:Src/def.c     ****     uint32_t* pData = (uint32_t*)&sysConfig;
- 163              		.loc 1 44 5 view .LVU45
-  45:Src/def.c     ****     uint32_t numWords = (sizeof(SystemConfig_t) + 3) / 4;
- 164              		.loc 1 45 5 view .LVU46
-  46:Src/def.c     ****     
-  47:Src/def.c     ****     for (uint32_t i = 0; i < numWords; i++) {
- 165              		.loc 1 47 5 view .LVU47
- 166              	.LBB2:
- 167              		.loc 1 47 10 view .LVU48
- 168              		.loc 1 47 5 is_stmt 0 view .LVU49
- 169 0020 0CE0     		b	.L12
- 170              	.LVL3:
- 171              	.L13:
+  34:Src/def.c     ****     uint32_t sectorError;
+ 140              		.loc 1 34 5 view .LVU35
+  35:Src/def.c     ****     
+  36:Src/def.c     ****     // yazmadan önce sector 7deki çöpleri sil
+  37:Src/def.c     ****     eraseStruct.TypeErase = FLASH_TYPEERASE_SECTORS;
+ 141              		.loc 1 37 5 view .LVU36
+ 142              		.loc 1 37 27 is_stmt 0 view .LVU37
+ 143 0008 0024     		movs	r4, #0
+ 144 000a 0194     		str	r4, [sp, #4]
+  38:Src/def.c     ****     eraseStruct.VoltageRange = FLASH_VOLTAGE_RANGE_3;
+ 145              		.loc 1 38 5 is_stmt 1 view .LVU38
+ 146              		.loc 1 38 30 is_stmt 0 view .LVU39
+ 147 000c 0223     		movs	r3, #2
+ 148 000e 0593     		str	r3, [sp, #20]
+  39:Src/def.c     ****     eraseStruct.Sector = FLASH_SECTOR_7;
+ 149              		.loc 1 39 5 is_stmt 1 view .LVU40
+ 150              		.loc 1 39 24 is_stmt 0 view .LVU41
+ 151 0010 0723     		movs	r3, #7
+ 152 0012 0393     		str	r3, [sp, #12]
+  40:Src/def.c     ****     eraseStruct.NbSectors = 1;
+ 153              		.loc 1 40 5 is_stmt 1 view .LVU42
+ 154              		.loc 1 40 27 is_stmt 0 view .LVU43
+ 155 0014 0123     		movs	r3, #1
+ 156 0016 0493     		str	r3, [sp, #16]
+  41:Src/def.c     ****     
+  42:Src/def.c     ****     HAL_FLASHEx_Erase(&eraseStruct, &sectorError);
+ 157              		.loc 1 42 5 is_stmt 1 view .LVU44
+ 158 0018 6946     		mov	r1, sp
+ 159 001a 01A8     		add	r0, sp, #4
+ 160 001c FFF7FEFF 		bl	HAL_FLASHEx_Erase
+ 161              	.LVL2:
+  43:Src/def.c     ****     
+  44:Src/def.c     ****     // structı bölüp yazdırıypruz
+  45:Src/def.c     ****     uint32_t* pData = (uint32_t*)&sysConfig;
+ 162              		.loc 1 45 5 view .LVU45
+  46:Src/def.c     ****     uint32_t numWords = (sizeof(SystemConfig_t) + 3) / 4;
+ 163              		.loc 1 46 5 view .LVU46
+  47:Src/def.c     ****     
+  48:Src/def.c     ****     for (uint32_t i = 0; i < numWords; i++) {
+ 164              		.loc 1 48 5 view .LVU47
+ 165              	.LBB2:
+ 166              		.loc 1 48 10 view .LVU48
+ 167              		.loc 1 48 5 is_stmt 0 view .LVU49
+ 168 0020 0CE0     		b	.L12
+ 169              	.LVL3:
+ 170              	.L13:
+  49:Src/def.c     ****         HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, CONFIG_FLASH_ADDRESS + (i*4), pData[i]);
+ 171              		.loc 1 49 9 is_stmt 1 view .LVU50
+ 172              		.loc 1 49 72 is_stmt 0 view .LVU51
+ 173 0022 04F10071 		add	r1, r4, #33554432
+ 174 0026 01F5C031 		add	r1, r1, #98304
+ 175              		.loc 1 49 9 view .LVU52
+ 176 002a 074B     		ldr	r3, .L15
+ 177 002c 53F82420 		ldr	r2, [r3, r4, lsl #2]
+ 178 0030 0023     		movs	r3, #0
+ 179 0032 8900     		lsls	r1, r1, #2
+ 180 0034 0220     		movs	r0, #2
+ARM GAS  /tmp/ccbNQlAS.s 			page 5
+
+
+ 181 0036 FFF7FEFF 		bl	HAL_FLASH_Program
+ 182              	.LVL4:
   48:Src/def.c     ****         HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, CONFIG_FLASH_ADDRESS + (i*4), pData[i]);
- 172              		.loc 1 48 9 is_stmt 1 view .LVU50
- 173              		.loc 1 48 72 is_stmt 0 view .LVU51
- 174 0022 04F10071 		add	r1, r4, #33554432
- 175 0026 01F5C031 		add	r1, r1, #98304
- 176              		.loc 1 48 9 view .LVU52
- 177 002a 074B     		ldr	r3, .L15
- 178 002c 53F82420 		ldr	r2, [r3, r4, lsl #2]
- 179 0030 0023     		movs	r3, #0
- 180 0032 8900     		lsls	r1, r1, #2
- 181 0034 0220     		movs	r0, #2
-ARM GAS  /tmp/ccfaZK5s.s 			page 5
-
-
- 182 0036 FFF7FEFF 		bl	HAL_FLASH_Program
- 183              	.LVL4:
-  47:Src/def.c     ****         HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, CONFIG_FLASH_ADDRESS + (i*4), pData[i]);
- 184              		.loc 1 47 41 is_stmt 1 discriminator 1 view .LVU53
- 185 003a 0134     		adds	r4, r4, #1
- 186              	.LVL5:
- 187              	.L12:
-  47:Src/def.c     ****         HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, CONFIG_FLASH_ADDRESS + (i*4), pData[i]);
- 188              		.loc 1 47 28 discriminator 2 view .LVU54
- 189 003c 042C     		cmp	r4, #4
- 190 003e F0D9     		bls	.L13
- 191              	.LBE2:
-  49:Src/def.c     ****     }
-  50:Src/def.c     ****     
-  51:Src/def.c     ****     HAL_FLASH_Lock();
- 192              		.loc 1 51 5 view .LVU55
- 193 0040 FFF7FEFF 		bl	HAL_FLASH_Lock
- 194              	.LVL6:
-  52:Src/def.c     **** }
- 195              		.loc 1 52 1 is_stmt 0 view .LVU56
- 196 0044 06B0     		add	sp, sp, #24
- 197              	.LCFI3:
- 198              		.cfi_def_cfa_offset 8
- 199              		@ sp needed
- 200 0046 10BD     		pop	{r4, pc}
- 201              	.LVL7:
- 202              	.L16:
- 203              		.loc 1 52 1 view .LVU57
- 204              		.align	2
- 205              	.L15:
- 206 0048 00000000 		.word	sysConfig
- 207              		.cfi_endproc
- 208              	.LFE135:
- 210              		.global	sysConfig
- 211              		.section	.bss.sysConfig,"aw",%nobits
- 212              		.align	2
- 215              	sysConfig:
- 216 0000 00000000 		.space	20
- 216      00000000 
- 216      00000000 
- 216      00000000 
- 216      00000000 
- 217              		.text
- 218              	.Letext0:
- 219              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
- 220              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
- 221              		.file 4 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
- 222              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h"
- 223              		.file 6 "Inc/def.h"
- 224              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h"
- 225              		.file 8 "/usr/arm-none-eabi/include/string.h"
-ARM GAS  /tmp/ccfaZK5s.s 			page 6
+ 183              		.loc 1 48 41 is_stmt 1 discriminator 1 view .LVU53
+ 184 003a 0134     		adds	r4, r4, #1
+ 185              	.LVL5:
+ 186              	.L12:
+  48:Src/def.c     ****         HAL_FLASH_Program(FLASH_TYPEPROGRAM_WORD, CONFIG_FLASH_ADDRESS + (i*4), pData[i]);
+ 187              		.loc 1 48 28 discriminator 2 view .LVU54
+ 188 003c 042C     		cmp	r4, #4
+ 189 003e F0D9     		bls	.L13
+ 190              	.LBE2:
+  50:Src/def.c     ****     }
+  51:Src/def.c     ****     
+  52:Src/def.c     ****     HAL_FLASH_Lock();
+ 191              		.loc 1 52 5 view .LVU55
+ 192 0040 FFF7FEFF 		bl	HAL_FLASH_Lock
+ 193              	.LVL6:
+  53:Src/def.c     **** }
+ 194              		.loc 1 53 1 is_stmt 0 view .LVU56
+ 195 0044 06B0     		add	sp, sp, #24
+ 196              	.LCFI3:
+ 197              		.cfi_def_cfa_offset 8
+ 198              		@ sp needed
+ 199 0046 10BD     		pop	{r4, pc}
+ 200              	.LVL7:
+ 201              	.L16:
+ 202              		.loc 1 53 1 view .LVU57
+ 203              		.align	2
+ 204              	.L15:
+ 205 0048 00000000 		.word	sysConfig
+ 206              		.cfi_endproc
+ 207              	.LFE135:
+ 209              		.global	sysConfig
+ 210              		.section	.bss.sysConfig,"aw",%nobits
+ 211              		.align	2
+ 214              	sysConfig:
+ 215 0000 00000000 		.space	20
+ 215      00000000 
+ 215      00000000 
+ 215      00000000 
+ 215      00000000 
+ 216              		.text
+ 217              	.Letext0:
+ 218              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 219              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 220              		.file 4 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 221              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h"
+ 222              		.file 6 "Inc/def.h"
+ 223              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h"
+ 224              		.file 8 "/usr/arm-none-eabi/include/string.h"
+ARM GAS  /tmp/ccbNQlAS.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 def.c
-     /tmp/ccfaZK5s.s:21     .text.Config_Init:00000000 $t
-     /tmp/ccfaZK5s.s:27     .text.Config_Init:00000000 Config_Init
-     /tmp/ccfaZK5s.s:109    .text.Config_Init:00000058 $d
-     /tmp/ccfaZK5s.s:215    .bss.sysConfig:00000000 sysConfig
-     /tmp/ccfaZK5s.s:117    .text.Config_Save:00000000 $t
-     /tmp/ccfaZK5s.s:123    .text.Config_Save:00000000 Config_Save
-     /tmp/ccfaZK5s.s:206    .text.Config_Save:00000048 $d
-     /tmp/ccfaZK5s.s:212    .bss.sysConfig:00000000 $d
+     /tmp/ccbNQlAS.s:21     .text.Config_Init:00000000 $t
+     /tmp/ccbNQlAS.s:27     .text.Config_Init:00000000 Config_Init
+     /tmp/ccbNQlAS.s:109    .text.Config_Init:0000005c $d
+     /tmp/ccbNQlAS.s:214    .bss.sysConfig:00000000 sysConfig
+     /tmp/ccbNQlAS.s:116    .text.Config_Save:00000000 $t
+     /tmp/ccbNQlAS.s:122    .text.Config_Save:00000000 Config_Save
+     /tmp/ccbNQlAS.s:205    .text.Config_Save:00000048 $d
+     /tmp/ccbNQlAS.s:211    .bss.sysConfig:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_FLASH_Unlock

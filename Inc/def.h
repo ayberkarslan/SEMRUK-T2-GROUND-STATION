@@ -6,7 +6,7 @@
 
 //sector 7ye yazdırıyoruz 128kb
 #define CONFIG_FLASH_ADDRESS    0x08060000 
-#define FLASH_FLAG     0xAABBCCDD // zaten yazılmış ayar var mı yok mu kontrol flagi
+#define FLASH_FLAG     0xABCD1236 // 433 MHz ayarlarına geri dönüş için flag yenilendi
 
 /* lora ve ebyte configleri*/
 typedef struct {

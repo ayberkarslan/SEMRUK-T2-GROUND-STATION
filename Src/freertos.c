@@ -52,7 +52,8 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-
+   char live_tlc_buffer[300];  // TLC verisini izlemek için
+   char live_fyuk_buffer[300]; // FYUK verisini izlemek için
 /* USER CODE END Variables */
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -187,7 +188,7 @@ void StartTelemetryTask(void *argument)
       rfm98_dev.dio0_pin = GPIO_PIN_4;
       
       // sysConfigden gelen ayarlar
-      rfm98_dev.frequency = sysConfig.lora_frequency;
+      rfm98_dev.frequency = (float)sysConfig.lora_frequency;
       rfm98_dev.spreading_factor = sysConfig.lora_spreading_factor;
       rfm98_dev.bandwidth = sysConfig.lora_bandwidth;
       rfm98_dev.power = sysConfig.lora_power;
@@ -209,11 +210,11 @@ void StartTelemetryTask(void *argument)
             // spiden veriyi çekiyoruz 56bytelik
             if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 
             {
-                // verileri alıp crc hesaplayacak 
+                // verileri alıp crc hesaplayacak ve usbBuffer içine ASCII olarak yazacak
                 if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
                 {
                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
-                    // usbyte fırlat
+                    // usbyte ASCII string'i fırlat
                     CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
                     osDelay(1);
                     osMutexRelease(usbMutexHandle); // kilidi aç
@@ -289,6 +290,7 @@ void StartEbyteTask(void *argument)
 
                   if (FYUK_ProcessPacket(rxBuffer, length, usbBuffer))
                   {
+                    strcpy(live_fyuk_buffer, usbBuffer);
 
                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
                     CDC_Transmit_FS((uint8_t*)usbBuffer,(uint16_t)strlen(usbBuffer));
