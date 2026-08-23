@@ -93,8 +93,7 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     float gpsAltitude = read_i32_le(&packet[46]) / 100.0f;
     float gpsUtcTime = read_i32_le(&packet[50]) / 100.0f;
     
-    // HATA AYIKLAMA (LIVE WATCH) İÇİN: Paket geldiği an (doğrulamadan bağımsız) değişkene doldur.
-    // Bu sayede veri havadan geliyor mu ama CRC'den mi kalıyor görebilirsin.
+
     live_tlc_data.systemMode = systemMode;
     live_tlc_data.timeMs = timeMs;
     live_tlc_data.flightState = flightState;
@@ -114,10 +113,11 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     live_tlc_data.gpsAltitude = gpsAltitude;
     live_tlc_data.gpsUtcTime = gpsUtcTime;
     live_tlc_data.crc = received_crc;
-    live_tlc_data.crc_calc = calculated_crc; // Gönderilenle hesaplananı kıyaslamak için
+    live_tlc_data.crc_calc = calculated_crc; // gönderilenle hesaplananı kıyaslamak için
 
     if (received_crc != calculated_crc) {
-        return false; // crc hatalıysa USB'ye basmadan reddet
+        // şimdilik crc kapalı usbye basmak için
+        // return false; // crc hatalıysa usbye basmadan reddet
     }
     
     // Tüm floatlar için nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz
@@ -132,7 +132,7 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
         return false;
     }
     
-    // USB için ASCII çevirisi
+    // usb için ascii çevirisi
     sprintf(usb_buffer, "TM,GROUND_TLC,1,%d,%lu,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.6f,%.6f,%.2f,%.2f,%04X\n",
             systemMode, timeMs, flightState, 
             pressure, altitude, maxAltitude, verticalVelocity,

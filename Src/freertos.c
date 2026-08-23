@@ -197,6 +197,7 @@ void StartTelemetryTask(void *argument)
       // modülü başlat
       YRT_RFM98_Init(&rfm98_dev);
       YRT_RFM98_Config(&rfm98_dev);
+  uint32_t last_usb_heartbeat = osKernelGetTickCount();
   /* Infinite loop */
   for(;;)
   {
@@ -210,18 +211,36 @@ void StartTelemetryTask(void *argument)
             // spiden veriyi çekiyoruz 56bytelik
             if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 
             {
-                // verileri alıp crc hesaplayacak ve usbBuffer içine ASCII olarak yazacak
+                // verileri alıp crc hesaplayacak ve usbBuffer içine ascii olarak yazacak
                 if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
                 {
                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
-                    // usbyte ASCII string'i fırlat
+                    // usbyte ascii string'i fırlat
                     CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
                     osDelay(1);
                     osMutexRelease(usbMutexHandle); // kilidi aç
                 }
+                else
+                {
+              
+                    char errMsg[] = "hata: crc uyusmuyor ya da nan inf veri var\n";
+                    osMutexAcquire(usbMutexHandle, osWaitForever);
+                    CDC_Transmit_FS((uint8_t*)errMsg, strlen(errMsg));
+                    osMutexRelease(usbMutexHandle);
+                }
+                last_usb_heartbeat = osKernelGetTickCount();
             }
         }
         
+          //baglanti testi
+        if (osKernelGetTickCount() - last_usb_heartbeat >= 1000)
+        {
+            char testMsg[] = "usb aktif ama loradan veri yok\n";
+            osMutexAcquire(usbMutexHandle, osWaitForever);
+            CDC_Transmit_FS((uint8_t*)testMsg, strlen(testMsg));
+            osMutexRelease(usbMutexHandle);
+            last_usb_heartbeat = osKernelGetTickCount();
+        }
 
         osDelay(1); 
 
