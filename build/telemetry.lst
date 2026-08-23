@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccA623Rn.s 			page 1
+ARM GAS  /tmp/cctgJhm2.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   42 0006 62F30703 		bfi	r3, r2, #0, #8
   43              	.LVL2:
   15:Src/telemetry.c ****     val.u8[1] = ptr[1];
-ARM GAS  /tmp/ccA623Rn.s 			page 2
+ARM GAS  /tmp/cctgJhm2.s 			page 2
 
 
   44              		.loc 1 15 5 is_stmt 1 view .LVU6
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   92              		.loc 1 23 15 view .LVU24
   93 0012 62F31740 		bfi	r0, r2, #16, #8
   24:Src/telemetry.c ****     val.u8[3] = ptr[3];
-ARM GAS  /tmp/ccA623Rn.s 			page 3
+ARM GAS  /tmp/cctgJhm2.s 			page 3
 
 
   94              		.loc 1 24 5 is_stmt 1 view .LVU25
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  141 0012 7047     		bx	lr
  142              		.cfi_endproc
  143              	.LFE139:
-ARM GAS  /tmp/ccA623Rn.s 			page 4
+ARM GAS  /tmp/cctgJhm2.s 			page 4
 
 
  145              		.section	.text.read_u32_le,"ax",%progbits
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  191              		.cfi_endproc
  192              	.LFE140:
  194              		.section	.text.crc16_modbus,"ax",%progbits
-ARM GAS  /tmp/ccA623Rn.s 			page 5
+ARM GAS  /tmp/cctgJhm2.s 			page 5
 
 
  195              		.align	1
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  235              		.loc 1 50 34 is_stmt 1 discriminator 1 view .LVU70
  236 0010 013B     		subs	r3, r3, #1
  237              	.LVL23:
-ARM GAS  /tmp/ccA623Rn.s 			page 6
+ARM GAS  /tmp/cctgJhm2.s 			page 6
 
 
  238              	.L7:
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   50:Src/telemetry.c ****             if ((crc & 0x0001) != 0) {
  276              		.loc 1 50 18 is_stmt 0 view .LVU87
  277 0036 0823     		movs	r3, #8
-ARM GAS  /tmp/ccA623Rn.s 			page 7
+ARM GAS  /tmp/cctgJhm2.s 			page 7
 
 
   50:Src/telemetry.c ****             if ((crc & 0x0001) != 0) {
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  313 0000 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
  314              		.loc 1 65 8 view .LVU95
  315 0002 AA2B     		cmp	r3, #170
-ARM GAS  /tmp/ccA623Rn.s 			page 8
+ARM GAS  /tmp/cctgJhm2.s 			page 8
 
 
  316 0004 40F03782 		bne	.L48
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   72:Src/telemetry.c ****     
   73:Src/telemetry.c ****     uint8_t systemMode = packet[2];
   74:Src/telemetry.c ****     uint32_t timeMs = read_u32_le(&packet[3]);
-ARM GAS  /tmp/ccA623Rn.s 			page 9
+ARM GAS  /tmp/cctgJhm2.s 			page 9
 
 
   75:Src/telemetry.c ****     uint8_t flightState = packet[7];
@@ -502,61 +502,60 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   93:Src/telemetry.c ****     float gpsAltitude = read_i32_le(&packet[46]) / 100.0f;
   94:Src/telemetry.c ****     float gpsUtcTime = read_i32_le(&packet[50]) / 100.0f;
   95:Src/telemetry.c ****     
-  96:Src/telemetry.c ****     // HATA AYIKLAMA (LIVE WATCH) İÇİN: Paket geldiği an (doğrulamadan bağımsız) değişken
-  97:Src/telemetry.c ****     // Bu sayede veri havadan geliyor mu ama CRC'den mi kalıyor görebilirsin.
-  98:Src/telemetry.c ****     live_tlc_data.systemMode = systemMode;
-  99:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
- 100:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
- 101:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
- 102:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
- 103:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
- 104:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
- 105:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
- 106:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
- 107:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
- 108:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
- 109:Src/telemetry.c ****     live_tlc_data.roll = roll;
- 110:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
- 111:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
- 112:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
- 113:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
- 114:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
- 115:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
- 116:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
- 117:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // Gönderilenle hesaplananı kıyaslamak için
- 118:Src/telemetry.c **** 
- 119:Src/telemetry.c ****     if (received_crc != calculated_crc) {
- 120:Src/telemetry.c ****         // HATA AYIKLAMA: Şimdilik CRC'yi es geçiyoruz (Arayüz testlerin durmasın diye)
- 121:Src/telemetry.c ****         // return false; // crc hatalıysa USB'ye basmadan reddet
- 122:Src/telemetry.c ****     }
- 123:Src/telemetry.c ****     
- 124:Src/telemetry.c ****     // Tüm floatlar için nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz
- 125:Src/telemetry.c ****     if (isnan(pressure) || isinf(pressure) || isnan(altitude) || isinf(altitude) ||
- 126:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 127:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 128:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 129:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 130:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 131:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
-ARM GAS  /tmp/ccA623Rn.s 			page 10
+  96:Src/telemetry.c **** 
+  97:Src/telemetry.c ****     live_tlc_data.systemMode = systemMode;
+  98:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
+  99:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
+ 100:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
+ 101:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
+ 102:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
+ 103:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
+ 104:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
+ 105:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
+ 106:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
+ 107:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
+ 108:Src/telemetry.c ****     live_tlc_data.roll = roll;
+ 109:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
+ 110:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
+ 111:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
+ 112:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
+ 113:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
+ 114:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
+ 115:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
+ 116:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // gönderilenle hesaplananı kıyaslamak için
+ 117:Src/telemetry.c **** 
+ 118:Src/telemetry.c ****     if (received_crc != calculated_crc) {
+ 119:Src/telemetry.c ****         // şimdilik crc kapalı usbye basmak için
+ 120:Src/telemetry.c ****         // return false; // crc hatalıysa usbye basmadan reddet
+ 121:Src/telemetry.c ****     }
+ 122:Src/telemetry.c ****     
+ 123:Src/telemetry.c ****     // Tüm floatlar için nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz
+ 124:Src/telemetry.c ****     if (isnan(pressure) || isinf(pressure) || isnan(altitude) || isinf(altitude) ||
+ 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ARM GAS  /tmp/cctgJhm2.s 			page 10
 
 
- 132:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 133:Src/telemetry.c ****         return false;
- 134:Src/telemetry.c ****     }
- 135:Src/telemetry.c ****     
- 136:Src/telemetry.c ****     // USB için ASCII çevirisi
- 137:Src/telemetry.c ****     sprintf(usb_buffer, "TM,GROUND_TLC,1,%d,%lu,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2
- 138:Src/telemetry.c ****             systemMode, timeMs, flightState, 
- 139:Src/telemetry.c ****             pressure, altitude, maxAltitude, verticalVelocity,
- 140:Src/telemetry.c ****             accelX, accelY, accelZ, accelAbs,
- 141:Src/telemetry.c ****             roll, pitch, yaw,
- 142:Src/telemetry.c ****             gpsLatitude, gpsLongitude, gpsAltitude, gpsUtcTime,
- 143:Src/telemetry.c ****             received_crc);
- 144:Src/telemetry.c ****             
- 145:Src/telemetry.c ****     return true; 
- 146:Src/telemetry.c **** }
- 363              		.loc 1 146 1 view .LVU100
+ 132:Src/telemetry.c ****         return false;
+ 133:Src/telemetry.c ****     }
+ 134:Src/telemetry.c ****     
+ 135:Src/telemetry.c ****     // usb için ascii çevirisi
+ 136:Src/telemetry.c ****     sprintf(usb_buffer, "TM,GROUND_TLC,1,%d,%lu,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2
+ 137:Src/telemetry.c ****             systemMode, timeMs, flightState, 
+ 138:Src/telemetry.c ****             pressure, altitude, maxAltitude, verticalVelocity,
+ 139:Src/telemetry.c ****             accelX, accelY, accelZ, accelAbs,
+ 140:Src/telemetry.c ****             roll, pitch, yaw,
+ 141:Src/telemetry.c ****             gpsLatitude, gpsLongitude, gpsAltitude, gpsUtcTime,
+ 142:Src/telemetry.c ****             received_crc);
+ 143:Src/telemetry.c ****             
+ 144:Src/telemetry.c ****     return true; 
+ 145:Src/telemetry.c **** }
+ 363              		.loc 1 145 1 view .LVU100
  364 001e 22B0     		add	sp, sp, #136
  365              	.LCFI4:
  366              		.cfi_remember_state
@@ -598,10 +597,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  399              	.LVL34:
   70:Src/telemetry.c ****     uint16_t calculated_crc = crc16_modbus(packet, 54);
  400              		.loc 1 70 29 view .LVU104
-ARM GAS  /tmp/ccA623Rn.s 			page 11
-
-
  401 002e 8146     		mov	r9, r0
+ARM GAS  /tmp/cctgJhm2.s 			page 11
+
+
  402              	.LVL35:
   71:Src/telemetry.c ****     
  403              		.loc 1 71 5 is_stmt 1 view .LVU105
@@ -658,10 +657,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   78:Src/telemetry.c ****     float maxAltitude = read_i32_le(&packet[16]) / 100.0f;
  441              		.loc 1 78 22 is_stmt 0 view .LVU119
  442 005e 04F10C00 		add	r0, r4, #12
-ARM GAS  /tmp/ccA623Rn.s 			page 12
-
-
  443 0062 FFF7FEFF 		bl	read_i32_le
+ARM GAS  /tmp/cctgJhm2.s 			page 12
+
+
  444              	.LVL45:
  445 0066 07EE900A 		vmov	s15, r0	@ int
   78:Src/telemetry.c ****     float maxAltitude = read_i32_le(&packet[16]) / 100.0f;
@@ -718,10 +717,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  483              	.LVL52:
   83:Src/telemetry.c ****     float accelZ = read_i16_le(&packet[28]) / 100.0f;
  484              		.loc 1 83 5 is_stmt 1 view .LVU134
-ARM GAS  /tmp/ccA623Rn.s 			page 13
-
-
   83:Src/telemetry.c ****     float accelZ = read_i16_le(&packet[28]) / 100.0f;
+ARM GAS  /tmp/cctgJhm2.s 			page 13
+
+
  485              		.loc 1 83 20 is_stmt 0 view .LVU135
  486 00ae 04F11A00 		add	r0, r4, #26
  487 00b2 FFF7FEFF 		bl	read_i16_le
@@ -778,10 +777,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
   87:Src/telemetry.c ****     float pitch = read_i16_le(&packet[34]) / 100.0f;
  525              		.loc 1 87 11 discriminator 1 view .LVU149
  526 00fa 87EE88DA 		vdiv.f32	s26, s15, s16
-ARM GAS  /tmp/ccA623Rn.s 			page 14
-
-
  527              	.LVL60:
+ARM GAS  /tmp/cctgJhm2.s 			page 14
+
+
   88:Src/telemetry.c ****     float yaw = read_i16_le(&packet[36]) / 100.0f;
  528              		.loc 1 88 5 is_stmt 1 view .LVU150
   88:Src/telemetry.c ****     float yaw = read_i16_le(&packet[36]) / 100.0f;
@@ -838,10 +837,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  567 0146 07EE900A 		vmov	s15, r0	@ int
   92:Src/telemetry.c ****     float gpsAltitude = read_i32_le(&packet[46]) / 100.0f;
  568              		.loc 1 92 51 discriminator 1 view .LVU164
-ARM GAS  /tmp/ccA623Rn.s 			page 15
-
-
  569 014a F8EEE77A 		vcvt.f32.s32	s15, s15
+ARM GAS  /tmp/cctgJhm2.s 			page 15
+
+
   92:Src/telemetry.c ****     float gpsAltitude = read_i32_le(&packet[46]) / 100.0f;
  570              		.loc 1 92 11 discriminator 1 view .LVU165
  571 014e 87EE8AAA 		vdiv.f32	s20, s15, s20
@@ -876,367 +875,367 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  592              		.loc 1 94 11 discriminator 1 view .LVU173
  593 0176 87EE887A 		vdiv.f32	s14, s15, s16
  594              	.LVL72:
-  98:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
- 595              		.loc 1 98 5 is_stmt 1 view .LVU174
-  98:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
- 596              		.loc 1 98 30 is_stmt 0 view .LVU175
+  97:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
+ 595              		.loc 1 97 5 is_stmt 1 view .LVU174
+  97:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
+ 596              		.loc 1 97 30 is_stmt 0 view .LVU175
  597 017a 8A4B     		ldr	r3, .L51+8
  598 017c 2C46     		mov	r4, r5
  599              	.LVL73:
-  98:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
- 600              		.loc 1 98 30 view .LVU176
+  97:Src/telemetry.c ****     live_tlc_data.timeMs = timeMs;
+ 600              		.loc 1 97 30 view .LVU176
  601 017e 1D70     		strb	r5, [r3]
-  99:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
- 602              		.loc 1 99 5 is_stmt 1 view .LVU177
-  99:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
- 603              		.loc 1 99 26 is_stmt 0 view .LVU178
+  98:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
+ 602              		.loc 1 98 5 is_stmt 1 view .LVU177
+  98:Src/telemetry.c ****     live_tlc_data.flightState = flightState;
+ 603              		.loc 1 98 26 is_stmt 0 view .LVU178
  604 0180 5F60     		str	r7, [r3, #4]
- 100:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
- 605              		.loc 1 100 5 is_stmt 1 view .LVU179
- 100:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
- 606              		.loc 1 100 31 is_stmt 0 view .LVU180
+  99:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
+ 605              		.loc 1 99 5 is_stmt 1 view .LVU179
+  99:Src/telemetry.c ****     live_tlc_data.pressure = pressure;
+ 606              		.loc 1 99 31 is_stmt 0 view .LVU180
  607 0182 1E72     		strb	r6, [r3, #8]
- 101:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
- 608              		.loc 1 101 5 is_stmt 1 view .LVU181
-ARM GAS  /tmp/ccA623Rn.s 			page 16
+ 100:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
+ 608              		.loc 1 100 5 is_stmt 1 view .LVU181
+ 100:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
+ARM GAS  /tmp/cctgJhm2.s 			page 16
 
 
- 101:Src/telemetry.c ****     live_tlc_data.altitude = altitude;
- 609              		.loc 1 101 28 is_stmt 0 view .LVU182
+ 609              		.loc 1 100 28 is_stmt 0 view .LVU182
  610 0184 C3ED039A 		vstr.32	s19, [r3, #12]
- 102:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
- 611              		.loc 1 102 5 is_stmt 1 view .LVU183
- 102:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
- 612              		.loc 1 102 28 is_stmt 0 view .LVU184
+ 101:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
+ 611              		.loc 1 101 5 is_stmt 1 view .LVU183
+ 101:Src/telemetry.c ****     live_tlc_data.maxAltitude = maxAltitude;
+ 612              		.loc 1 101 28 is_stmt 0 view .LVU184
  613 0188 C3ED048A 		vstr.32	s17, [r3, #16]
- 103:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
- 614              		.loc 1 103 5 is_stmt 1 view .LVU185
- 103:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
- 615              		.loc 1 103 31 is_stmt 0 view .LVU186
+ 102:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
+ 614              		.loc 1 102 5 is_stmt 1 view .LVU185
+ 102:Src/telemetry.c ****     live_tlc_data.verticalVelocity = verticalVelocity;
+ 615              		.loc 1 102 31 is_stmt 0 view .LVU186
  616 018c 83ED059A 		vstr.32	s18, [r3, #20]
- 104:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
- 617              		.loc 1 104 5 is_stmt 1 view .LVU187
- 104:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
- 618              		.loc 1 104 36 is_stmt 0 view .LVU188
+ 103:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
+ 617              		.loc 1 103 5 is_stmt 1 view .LVU187
+ 103:Src/telemetry.c ****     live_tlc_data.accelX = accelX;
+ 618              		.loc 1 103 36 is_stmt 0 view .LVU188
  619 0190 C3ED06AA 		vstr.32	s21, [r3, #24]
- 105:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
- 620              		.loc 1 105 5 is_stmt 1 view .LVU189
- 105:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
- 621              		.loc 1 105 26 is_stmt 0 view .LVU190
+ 104:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
+ 620              		.loc 1 104 5 is_stmt 1 view .LVU189
+ 104:Src/telemetry.c ****     live_tlc_data.accelY = accelY;
+ 621              		.loc 1 104 26 is_stmt 0 view .LVU190
  622 0194 83ED07BA 		vstr.32	s22, [r3, #28]
- 106:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
- 623              		.loc 1 106 5 is_stmt 1 view .LVU191
- 106:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
- 624              		.loc 1 106 26 is_stmt 0 view .LVU192
+ 105:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
+ 623              		.loc 1 105 5 is_stmt 1 view .LVU191
+ 105:Src/telemetry.c ****     live_tlc_data.accelZ = accelZ;
+ 624              		.loc 1 105 26 is_stmt 0 view .LVU192
  625 0198 C3ED08BA 		vstr.32	s23, [r3, #32]
- 107:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
- 626              		.loc 1 107 5 is_stmt 1 view .LVU193
- 107:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
- 627              		.loc 1 107 26 is_stmt 0 view .LVU194
+ 106:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
+ 626              		.loc 1 106 5 is_stmt 1 view .LVU193
+ 106:Src/telemetry.c ****     live_tlc_data.accelAbs = accelAbs;
+ 627              		.loc 1 106 26 is_stmt 0 view .LVU194
  628 019c 83ED09CA 		vstr.32	s24, [r3, #36]
- 108:Src/telemetry.c ****     live_tlc_data.roll = roll;
- 629              		.loc 1 108 5 is_stmt 1 view .LVU195
- 108:Src/telemetry.c ****     live_tlc_data.roll = roll;
- 630              		.loc 1 108 28 is_stmt 0 view .LVU196
+ 107:Src/telemetry.c ****     live_tlc_data.roll = roll;
+ 629              		.loc 1 107 5 is_stmt 1 view .LVU195
+ 107:Src/telemetry.c ****     live_tlc_data.roll = roll;
+ 630              		.loc 1 107 28 is_stmt 0 view .LVU196
  631 01a0 C3ED0ACA 		vstr.32	s25, [r3, #40]
- 109:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
- 632              		.loc 1 109 5 is_stmt 1 view .LVU197
- 109:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
- 633              		.loc 1 109 24 is_stmt 0 view .LVU198
+ 108:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
+ 632              		.loc 1 108 5 is_stmt 1 view .LVU197
+ 108:Src/telemetry.c ****     live_tlc_data.pitch = pitch;
+ 633              		.loc 1 108 24 is_stmt 0 view .LVU198
  634 01a4 83ED0BDA 		vstr.32	s26, [r3, #44]
- 110:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
- 635              		.loc 1 110 5 is_stmt 1 view .LVU199
- 110:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
- 636              		.loc 1 110 25 is_stmt 0 view .LVU200
+ 109:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
+ 635              		.loc 1 109 5 is_stmt 1 view .LVU199
+ 109:Src/telemetry.c ****     live_tlc_data.yaw = yaw;
+ 636              		.loc 1 109 25 is_stmt 0 view .LVU200
  637 01a8 C3ED0CDA 		vstr.32	s27, [r3, #48]
- 111:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
- 638              		.loc 1 111 5 is_stmt 1 view .LVU201
- 111:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
- 639              		.loc 1 111 23 is_stmt 0 view .LVU202
+ 110:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
+ 638              		.loc 1 110 5 is_stmt 1 view .LVU201
+ 110:Src/telemetry.c ****     live_tlc_data.gpsLatitude = gpsLatitude;
+ 639              		.loc 1 110 23 is_stmt 0 view .LVU202
  640 01ac F0EE4E4A 		vmov.f32	s9, s28
  641 01b0 83ED0DEA 		vstr.32	s28, [r3, #52]
- 112:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
- 642              		.loc 1 112 5 is_stmt 1 view .LVU203
- 112:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
-ARM GAS  /tmp/ccA623Rn.s 			page 17
+ 111:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
+ 642              		.loc 1 111 5 is_stmt 1 view .LVU203
+ 111:Src/telemetry.c ****     live_tlc_data.gpsLongitude = gpsLongitude;
+ 643              		.loc 1 111 31 is_stmt 0 view .LVU204
+ARM GAS  /tmp/cctgJhm2.s 			page 17
 
 
- 643              		.loc 1 112 31 is_stmt 0 view .LVU204
  644 01b4 B0EE6E4A 		vmov.f32	s8, s29
  645 01b8 C3ED0EEA 		vstr.32	s29, [r3, #56]
- 113:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
- 646              		.loc 1 113 5 is_stmt 1 view .LVU205
- 113:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
- 647              		.loc 1 113 32 is_stmt 0 view .LVU206
+ 112:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
+ 646              		.loc 1 112 5 is_stmt 1 view .LVU205
+ 112:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
+ 647              		.loc 1 112 32 is_stmt 0 view .LVU206
  648 01bc B0EE4AEA 		vmov.f32	s28, s20
  649              	.LVL74:
- 113:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
- 650              		.loc 1 113 32 view .LVU207
+ 112:Src/telemetry.c ****     live_tlc_data.gpsAltitude = gpsAltitude;
+ 650              		.loc 1 112 32 view .LVU207
  651 01c0 83ED0FAA 		vstr.32	s20, [r3, #60]
- 114:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
- 652              		.loc 1 114 5 is_stmt 1 view .LVU208
- 114:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
- 653              		.loc 1 114 31 is_stmt 0 view .LVU209
+ 113:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
+ 652              		.loc 1 113 5 is_stmt 1 view .LVU208
+ 113:Src/telemetry.c ****     live_tlc_data.gpsUtcTime = gpsUtcTime;
+ 653              		.loc 1 113 31 is_stmt 0 view .LVU209
  654 01c4 83ED10FA 		vstr.32	s30, [r3, #64]
- 115:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
- 655              		.loc 1 115 5 is_stmt 1 view .LVU210
- 115:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
- 656              		.loc 1 115 30 is_stmt 0 view .LVU211
+ 114:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
+ 655              		.loc 1 114 5 is_stmt 1 view .LVU210
+ 114:Src/telemetry.c ****     live_tlc_data.crc = received_crc;
+ 656              		.loc 1 114 30 is_stmt 0 view .LVU211
  657 01c8 83ED117A 		vstr.32	s14, [r3, #68]
- 116:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // Gönderilenle hesaplananı kıyaslamak için
- 658              		.loc 1 116 5 is_stmt 1 view .LVU212
- 116:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // Gönderilenle hesaplananı kıyaslamak için
- 659              		.loc 1 116 23 is_stmt 0 view .LVU213
+ 115:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // gönderilenle hesaplananı kıyaslamak için
+ 658              		.loc 1 115 5 is_stmt 1 view .LVU212
+ 115:Src/telemetry.c ****     live_tlc_data.crc_calc = calculated_crc; // gönderilenle hesaplananı kıyaslamak için
+ 659              		.loc 1 115 23 is_stmt 0 view .LVU213
  660 01cc A3F84890 		strh	r9, [r3, #72]	@ movhi
- 117:Src/telemetry.c **** 
- 661              		.loc 1 117 5 is_stmt 1 view .LVU214
- 117:Src/telemetry.c **** 
- 662              		.loc 1 117 28 is_stmt 0 view .LVU215
+ 116:Src/telemetry.c **** 
+ 661              		.loc 1 116 5 is_stmt 1 view .LVU214
+ 116:Src/telemetry.c **** 
+ 662              		.loc 1 116 28 is_stmt 0 view .LVU215
  663 01d0 A3F84A80 		strh	r8, [r3, #74]	@ movhi
- 119:Src/telemetry.c ****         // HATA AYIKLAMA: Şimdilik CRC'yi es geçiyoruz (Arayüz testlerin durmasın diye)
- 664              		.loc 1 119 5 is_stmt 1 view .LVU216
- 122:Src/telemetry.c ****     
- 665              		.loc 1 122 5 view .LVU217
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 666              		.loc 1 125 5 view .LVU218
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 667              		.loc 1 125 8 is_stmt 0 view .LVU219
+ 118:Src/telemetry.c ****         // şimdilik crc kapalı usbye basmak için
+ 664              		.loc 1 118 5 is_stmt 1 view .LVU216
+ 121:Src/telemetry.c ****     
+ 665              		.loc 1 121 5 view .LVU217
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 666              		.loc 1 124 5 view .LVU218
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 667              		.loc 1 124 8 is_stmt 0 view .LVU219
  668 01d4 F4EE699A 		vcmp.f32	s19, s19
  669 01d8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  670 01dc BFF51EAF 		bvs	.L16
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 671              		.loc 1 125 44 discriminator 2 view .LVU220
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 671              		.loc 1 124 44 discriminator 2 view .LVU220
  672 01e0 B0EE688A 		vmov.f32	s16, s17
  673 01e4 F4EE688A 		vcmp.f32	s17, s17
  674 01e8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  675 01ec BFF516AF 		bvs	.L16
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 676              		.loc 1 125 66 discriminator 3 view .LVU221
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 676              		.loc 1 124 66 discriminator 3 view .LVU221
  677 01f0 F0EEE87A 		vabs.f32	s15, s17
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 678              		.loc 1 125 63 discriminator 3 view .LVU222
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 678              		.loc 1 124 63 discriminator 3 view .LVU222
  679 01f4 DFED6C6A 		vldr.32	s13, .L51+12
  680 01f8 F4EE667A 		vcmp.f32	s15, s13
  681 01fc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
-ARM GAS  /tmp/ccA623Rn.s 			page 18
-
-
  682 0200 3FF70CAF 		bgt	.L16
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 683              		.loc 1 125 82 discriminator 4 view .LVU223
+ARM GAS  /tmp/cctgJhm2.s 			page 18
+
+
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 683              		.loc 1 124 82 discriminator 4 view .LVU223
  684 0204 F0EE498A 		vmov.f32	s17, s18
  685              	.LVL75:
- 125:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
- 686              		.loc 1 125 82 discriminator 4 view .LVU224
+ 124:Src/telemetry.c ****         isnan(maxAltitude) || isinf(maxAltitude) || isnan(verticalVelocity) || isinf(verticalVeloci
+ 686              		.loc 1 124 82 discriminator 4 view .LVU224
  687 0208 B4EE499A 		vcmp.f32	s18, s18
  688 020c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  689 0210 BFF504AF 		bvs	.L16
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 690              		.loc 1 126 31 view .LVU225
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 690              		.loc 1 125 31 view .LVU225
  691 0214 F0EEC97A 		vabs.f32	s15, s18
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 692              		.loc 1 126 28 view .LVU226
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 692              		.loc 1 125 28 view .LVU226
  693 0218 F4EE667A 		vcmp.f32	s15, s13
  694 021c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  695 0220 3FF7FCAE 		bgt	.L16
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 696              		.loc 1 126 50 discriminator 1 view .LVU227
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 696              		.loc 1 125 50 discriminator 1 view .LVU227
  697 0224 B0EE6A9A 		vmov.f32	s18, s21
  698              	.LVL76:
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 699              		.loc 1 126 50 discriminator 1 view .LVU228
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 699              		.loc 1 125 50 discriminator 1 view .LVU228
  700 0228 F4EE6AAA 		vcmp.f32	s21, s21
  701 022c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  702 0230 BFF5F4AE 		bvs	.L16
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 703              		.loc 1 126 80 discriminator 2 view .LVU229
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 703              		.loc 1 125 80 discriminator 2 view .LVU229
  704 0234 F0EEEA7A 		vabs.f32	s15, s21
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 705              		.loc 1 126 77 discriminator 2 view .LVU230
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 705              		.loc 1 125 77 discriminator 2 view .LVU230
  706 0238 F4EE667A 		vcmp.f32	s15, s13
  707 023c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  708 0240 3FF7ECAE 		bgt	.L16
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 709              		.loc 1 126 104 discriminator 3 view .LVU231
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 709              		.loc 1 125 104 discriminator 3 view .LVU231
  710 0244 B0EE4BAA 		vmov.f32	s20, s22
  711              	.LVL77:
- 126:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
- 712              		.loc 1 126 104 discriminator 3 view .LVU232
+ 125:Src/telemetry.c ****         isnan(accelX) || isinf(accelX) || isnan(accelY) || isinf(accelY) ||
+ 712              		.loc 1 125 104 discriminator 3 view .LVU232
  713 0248 B4EE4BBA 		vcmp.f32	s22, s22
  714 024c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  715 0250 BFF5E4AE 		bvs	.L16
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 716              		.loc 1 127 26 view .LVU233
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 716              		.loc 1 126 26 view .LVU233
  717 0254 F0EECB7A 		vabs.f32	s15, s22
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 718              		.loc 1 127 23 view .LVU234
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 718              		.loc 1 126 23 view .LVU234
  719 0258 F4EE667A 		vcmp.f32	s15, s13
  720 025c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  721 0260 3FF7DCAE 		bgt	.L16
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 722              		.loc 1 127 40 discriminator 1 view .LVU235
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 722              		.loc 1 126 40 discriminator 1 view .LVU235
  723 0264 F0EE6BAA 		vmov.f32	s21, s23
  724              	.LVL78:
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
-ARM GAS  /tmp/ccA623Rn.s 			page 19
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 725              		.loc 1 126 40 discriminator 1 view .LVU236
+ARM GAS  /tmp/cctgJhm2.s 			page 19
 
 
- 725              		.loc 1 127 40 discriminator 1 view .LVU236
  726 0268 F4EE6BBA 		vcmp.f32	s23, s23
  727 026c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  728 0270 BFF5D4AE 		bvs	.L16
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 729              		.loc 1 127 60 discriminator 2 view .LVU237
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 729              		.loc 1 126 60 discriminator 2 view .LVU237
  730 0274 F0EEEB7A 		vabs.f32	s15, s23
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 731              		.loc 1 127 57 discriminator 2 view .LVU238
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 731              		.loc 1 126 57 discriminator 2 view .LVU238
  732 0278 F4EE667A 		vcmp.f32	s15, s13
  733 027c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  734 0280 3FF7CCAE 		bgt	.L16
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 735              		.loc 1 127 74 discriminator 3 view .LVU239
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 735              		.loc 1 126 74 discriminator 3 view .LVU239
  736 0284 B0EE4CBA 		vmov.f32	s22, s24
  737              	.LVL79:
- 127:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
- 738              		.loc 1 127 74 discriminator 3 view .LVU240
+ 126:Src/telemetry.c ****         isnan(accelZ) || isinf(accelZ) || isnan(accelAbs) || isinf(accelAbs) ||
+ 738              		.loc 1 126 74 discriminator 3 view .LVU240
  739 0288 B4EE4CCA 		vcmp.f32	s24, s24
  740 028c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  741 0290 BFF5C4AE 		bvs	.L16
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 742              		.loc 1 128 26 view .LVU241
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 742              		.loc 1 127 26 view .LVU241
  743 0294 F0EECC7A 		vabs.f32	s15, s24
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 744              		.loc 1 128 23 view .LVU242
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 744              		.loc 1 127 23 view .LVU242
  745 0298 F4EE667A 		vcmp.f32	s15, s13
  746 029c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  747 02a0 3FF7BCAE 		bgt	.L16
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 748              		.loc 1 128 40 discriminator 1 view .LVU243
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 748              		.loc 1 127 40 discriminator 1 view .LVU243
  749 02a4 F0EE6CBA 		vmov.f32	s23, s25
  750              	.LVL80:
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 751              		.loc 1 128 40 discriminator 1 view .LVU244
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 751              		.loc 1 127 40 discriminator 1 view .LVU244
  752 02a8 F4EE6CCA 		vcmp.f32	s25, s25
  753 02ac F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  754 02b0 BFF5B4AE 		bvs	.L16
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 755              		.loc 1 128 62 discriminator 2 view .LVU245
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 755              		.loc 1 127 62 discriminator 2 view .LVU245
  756 02b4 F0EEEC7A 		vabs.f32	s15, s25
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 757              		.loc 1 128 59 discriminator 2 view .LVU246
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 757              		.loc 1 127 59 discriminator 2 view .LVU246
  758 02b8 F4EE667A 		vcmp.f32	s15, s13
  759 02bc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  760 02c0 3FF7ACAE 		bgt	.L16
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 761              		.loc 1 128 78 discriminator 3 view .LVU247
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 761              		.loc 1 127 78 discriminator 3 view .LVU247
  762 02c4 B0EE4DCA 		vmov.f32	s24, s26
  763              	.LVL81:
- 128:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
- 764              		.loc 1 128 78 discriminator 3 view .LVU248
+ 127:Src/telemetry.c ****         isnan(roll) || isinf(roll) || isnan(pitch) || isinf(pitch) ||
+ 764              		.loc 1 127 78 discriminator 3 view .LVU248
  765 02c8 B4EE4DDA 		vcmp.f32	s26, s26
  766 02cc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  767 02d0 BFF5A4AE 		bvs	.L16
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 768              		.loc 1 129 24 view .LVU249
-ARM GAS  /tmp/ccA623Rn.s 			page 20
-
-
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 768              		.loc 1 128 24 view .LVU249
  769 02d4 F0EECD7A 		vabs.f32	s15, s26
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 770              		.loc 1 129 21 view .LVU250
+ARM GAS  /tmp/cctgJhm2.s 			page 20
+
+
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 770              		.loc 1 128 21 view .LVU250
  771 02d8 F4EE667A 		vcmp.f32	s15, s13
  772 02dc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  773 02e0 3FF79CAE 		bgt	.L16
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 774              		.loc 1 129 36 discriminator 1 view .LVU251
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 774              		.loc 1 128 36 discriminator 1 view .LVU251
  775 02e4 F0EE6DCA 		vmov.f32	s25, s27
  776              	.LVL82:
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 777              		.loc 1 129 36 discriminator 1 view .LVU252
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 777              		.loc 1 128 36 discriminator 1 view .LVU252
  778 02e8 F4EE6DDA 		vcmp.f32	s27, s27
  779 02ec F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  780 02f0 BFF594AE 		bvs	.L16
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 781              		.loc 1 129 55 discriminator 2 view .LVU253
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 781              		.loc 1 128 55 discriminator 2 view .LVU253
  782 02f4 F0EEED7A 		vabs.f32	s15, s27
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 783              		.loc 1 129 52 discriminator 2 view .LVU254
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 783              		.loc 1 128 52 discriminator 2 view .LVU254
  784 02f8 F4EE667A 		vcmp.f32	s15, s13
  785 02fc F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  786 0300 3FF78CAE 		bgt	.L16
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 787              		.loc 1 129 68 discriminator 3 view .LVU255
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 787              		.loc 1 128 68 discriminator 3 view .LVU255
  788 0304 B0EE64DA 		vmov.f32	s26, s9
  789              	.LVL83:
- 129:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
- 790              		.loc 1 129 68 discriminator 3 view .LVU256
+ 128:Src/telemetry.c ****         isnan(yaw) || isinf(yaw) || isnan(gpsLatitude) || isinf(gpsLatitude) ||
+ 790              		.loc 1 128 68 discriminator 3 view .LVU256
  791 0308 F4EE644A 		vcmp.f32	s9, s9
  792 030c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  793 0310 BFF584AE 		bvs	.L16
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 794              		.loc 1 130 23 view .LVU257
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 794              		.loc 1 129 23 view .LVU257
  795 0314 F0EEE47A 		vabs.f32	s15, s9
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 796              		.loc 1 130 20 view .LVU258
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 796              		.loc 1 129 20 view .LVU258
  797 0318 F4EE667A 		vcmp.f32	s15, s13
  798 031c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  799 0320 3FF77CAE 		bgt	.L16
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 800              		.loc 1 130 34 discriminator 1 view .LVU259
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 800              		.loc 1 129 34 discriminator 1 view .LVU259
  801 0324 F0EE44DA 		vmov.f32	s27, s8
  802              	.LVL84:
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 803              		.loc 1 130 34 discriminator 1 view .LVU260
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 803              		.loc 1 129 34 discriminator 1 view .LVU260
  804 0328 B4EE444A 		vcmp.f32	s8, s8
  805 032c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  806 0330 BFF574AE 		bvs	.L16
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 807              		.loc 1 130 59 discriminator 2 view .LVU261
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 807              		.loc 1 129 59 discriminator 2 view .LVU261
  808 0334 F0EEC47A 		vabs.f32	s15, s8
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 809              		.loc 1 130 56 discriminator 2 view .LVU262
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ 809              		.loc 1 129 56 discriminator 2 view .LVU262
  810 0338 F4EE667A 		vcmp.f32	s15, s13
  811 033c F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  812 0340 3FF76CAE 		bgt	.L16
-ARM GAS  /tmp/ccA623Rn.s 			page 21
+ 129:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
+ARM GAS  /tmp/cctgJhm2.s 			page 21
 
 
- 130:Src/telemetry.c ****         isnan(gpsLongitude) || isinf(gpsLongitude) || isnan(gpsAltitude) || isinf(gpsAltitude) ||
- 813              		.loc 1 130 78 discriminator 3 view .LVU263
+ 813              		.loc 1 129 78 discriminator 3 view .LVU263
  814 0344 B4EE4EEA 		vcmp.f32	s28, s28
  815 0348 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  816 034c BFF566AE 		bvs	.L16
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 817              		.loc 1 131 32 view .LVU264
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 817              		.loc 1 130 32 view .LVU264
  818 0350 F0EECE7A 		vabs.f32	s15, s28
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 819              		.loc 1 131 29 view .LVU265
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 819              		.loc 1 130 29 view .LVU265
  820 0354 F4EE667A 		vcmp.f32	s15, s13
  821 0358 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  822 035c 3FF75EAE 		bgt	.L16
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 823              		.loc 1 131 52 discriminator 1 view .LVU266
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 823              		.loc 1 130 52 discriminator 1 view .LVU266
  824 0360 B4EE4FFA 		vcmp.f32	s30, s30
  825 0364 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  826 0368 BFF558AE 		bvs	.L16
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 827              		.loc 1 131 77 discriminator 2 view .LVU267
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 827              		.loc 1 130 77 discriminator 2 view .LVU267
  828 036c F0EECF7A 		vabs.f32	s15, s30
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 829              		.loc 1 131 74 discriminator 2 view .LVU268
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 829              		.loc 1 130 74 discriminator 2 view .LVU268
  830 0370 F4EE667A 		vcmp.f32	s15, s13
  831 0374 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  832 0378 3FF750AE 		bgt	.L16
- 131:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
- 833              		.loc 1 131 96 discriminator 3 view .LVU269
+ 130:Src/telemetry.c ****         isnan(gpsUtcTime) || isinf(gpsUtcTime)) {
+ 833              		.loc 1 130 96 discriminator 3 view .LVU269
  834 037c B4EE477A 		vcmp.f32	s14, s14
  835 0380 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  836 0384 BFF54AAE 		bvs	.L16
- 132:Src/telemetry.c ****         return false;
- 837              		.loc 1 132 30 view .LVU270
+ 131:Src/telemetry.c ****         return false;
+ 837              		.loc 1 131 30 view .LVU270
  838 0388 F0EEC77A 		vabs.f32	s15, s14
- 132:Src/telemetry.c ****         return false;
- 839              		.loc 1 132 27 view .LVU271
+ 131:Src/telemetry.c ****         return false;
+ 839              		.loc 1 131 27 view .LVU271
  840 038c F4EE667A 		vcmp.f32	s15, s13
  841 0390 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
  842 0394 3FF742AE 		bgt	.L16
@@ -1249,19 +1248,19 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  849 03a4 00000000 		.word	live_tlc_data
  850 03a8 FFFF7F7F 		.word	2139095039
  851              	.L52:
- 137:Src/telemetry.c ****             systemMode, timeMs, flightState, 
- 852              		.loc 1 137 5 is_stmt 1 view .LVU272
+ 136:Src/telemetry.c ****             systemMode, timeMs, flightState, 
+ 852              		.loc 1 136 5 is_stmt 1 view .LVU272
  853 03ac CDF88090 		str	r9, [sp, #128]
  854 03b0 17EE100A 		vmov	r0, s14
  855 03b4 FFF7FEFF 		bl	__aeabi_f2d
  856              	.LVL85:
- 137:Src/telemetry.c ****             systemMode, timeMs, flightState, 
- 857              		.loc 1 137 5 is_stmt 0 view .LVU273
+ 136:Src/telemetry.c ****             systemMode, timeMs, flightState, 
+ 857              		.loc 1 136 5 is_stmt 0 view .LVU273
  858 03b8 CDE91E01 		strd	r0, [sp, #120]
-ARM GAS  /tmp/ccA623Rn.s 			page 22
-
-
  859 03bc 1FEE100A 		vmov	r0, s30
+ARM GAS  /tmp/cctgJhm2.s 			page 22
+
+
  860 03c0 FFF7FEFF 		bl	__aeabi_f2d
  861              	.LVL86:
  862 03c4 CDE91C01 		strd	r0, [sp, #112]
@@ -1318,19 +1317,19 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  913              	.LVL99:
  914 0460 CDE90201 		strd	r0, [sp, #8]
  915 0464 0096     		str	r6, [sp]
-ARM GAS  /tmp/ccA623Rn.s 			page 23
-
-
  916 0466 3B46     		mov	r3, r7
+ARM GAS  /tmp/cctgJhm2.s 			page 23
+
+
  917 0468 2246     		mov	r2, r4
  918 046a 0449     		ldr	r1, .L54
  919 046c 5046     		mov	r0, r10
  920 046e FFF7FEFF 		bl	sprintf
  921              	.LVL100:
- 145:Src/telemetry.c **** }
- 922              		.loc 1 145 5 is_stmt 1 view .LVU274
- 145:Src/telemetry.c **** }
- 923              		.loc 1 145 12 is_stmt 0 view .LVU275
+ 144:Src/telemetry.c **** }
+ 922              		.loc 1 144 5 is_stmt 1 view .LVU274
+ 144:Src/telemetry.c **** }
+ 923              		.loc 1 144 12 is_stmt 0 view .LVU275
  924 0472 0120     		movs	r0, #1
  925 0474 D3E5     		b	.L18
  926              	.LVL101:
@@ -1365,7 +1364,7 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  954              		.loc 1 66 16 view .LVU276
  955 0476 0020     		movs	r0, #0
  956              	.LVL102:
- 957              		.loc 1 146 1 view .LVU277
+ 957              		.loc 1 145 1 view .LVU277
  958 0478 7047     		bx	lr
  959              	.L55:
  960 047a 00BF     		.align	2
@@ -1378,10 +1377,10 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  968              	.LC1:
  969 0000 4659554B 		.ascii	"FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f"
  969      5F544D2C 
-ARM GAS  /tmp/ccA623Rn.s 			page 24
-
-
  969      47524F55 
+ARM GAS  /tmp/cctgJhm2.s 			page 24
+
+
  969      4E445F46 
  969      59554B2C 
  970 0033 2C252E32 		.ascii	",%.2f,%.2f,%.2f,%.2f,%.2f,%.6f,%.6f,%.2f,%lu,%d,%d,"
@@ -1400,86 +1399,86 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  979              	FYUK_ProcessPacket:
  980              	.LVL103:
  981              	.LFB143:
+ 146:Src/telemetry.c **** 
  147:Src/telemetry.c **** 
- 148:Src/telemetry.c **** 
- 149:Src/telemetry.c ****     //EBYTE Paketleme
- 150:Src/telemetry.c ****     bool FYUK_ProcessPacket(uint8_t *rxBuffer, uint8_t length, char *usbBuffer)
- 151:Src/telemetry.c ****     {
- 982              		.loc 1 151 5 is_stmt 1 view -0
+ 148:Src/telemetry.c ****     //EBYTE Paketleme
+ 149:Src/telemetry.c ****     bool FYUK_ProcessPacket(uint8_t *rxBuffer, uint8_t length, char *usbBuffer)
+ 150:Src/telemetry.c ****     {
+ 982              		.loc 1 150 5 is_stmt 1 view -0
  983              		.cfi_startproc
  984              		@ args = 0, pretend = 0, frame = 56
  985              		@ frame_needed = 0, uses_anonymous_args = 0
- 152:Src/telemetry.c ****         // boyut kontrolü
- 153:Src/telemetry.c ****         if (length < 60) return false;
- 986              		.loc 1 153 9 view .LVU279
- 987              		.loc 1 153 12 is_stmt 0 view .LVU280
+ 151:Src/telemetry.c ****         // boyut kontrolü
+ 152:Src/telemetry.c ****         if (length < 60) return false;
+ 986              		.loc 1 152 9 view .LVU279
+ 987              		.loc 1 152 12 is_stmt 0 view .LVU280
  988 0000 3B29     		cmp	r1, #59
  989 0002 01D8     		bhi	.L63
- 990              		.loc 1 153 33 discriminator 1 view .LVU281
+ 990              		.loc 1 152 33 discriminator 1 view .LVU281
  991 0004 0020     		movs	r0, #0
  992              	.LVL104:
- 154:Src/telemetry.c ****     
- 155:Src/telemetry.c ****         int index = 0; 
- 156:Src/telemetry.c ****         
- 157:Src/telemetry.c ****       
- 158:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
- 159:Src/telemetry.c ****         
- 160:Src/telemetry.c ****         uint32_t sequence;
- 161:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
- 162:Src/telemetry.c ****         
- 163:Src/telemetry.c ****         uint32_t timeMs;
- 164:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
- 165:Src/telemetry.c ****         
- 166:Src/telemetry.c ****         int32_t hx711Raw;
- 167:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
- 168:Src/telemetry.c ****         
- 169:Src/telemetry.c ****         int32_t hx711Offset;
- 170:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
- 171:Src/telemetry.c ****         
- 172:Src/telemetry.c ****         float loadKg;
- 173:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
-ARM GAS  /tmp/ccA623Rn.s 			page 25
+ 153:Src/telemetry.c ****     
+ 154:Src/telemetry.c ****         int index = 0; 
+ 155:Src/telemetry.c ****         
+ 156:Src/telemetry.c ****       
+ 157:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
+ 158:Src/telemetry.c ****         
+ 159:Src/telemetry.c ****         uint32_t sequence;
+ 160:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
+ 161:Src/telemetry.c ****         
+ 162:Src/telemetry.c ****         uint32_t timeMs;
+ 163:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
+ 164:Src/telemetry.c ****         
+ 165:Src/telemetry.c ****         int32_t hx711Raw;
+ 166:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
+ 167:Src/telemetry.c ****         
+ 168:Src/telemetry.c ****         int32_t hx711Offset;
+ 169:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
+ 170:Src/telemetry.c ****         
+ 171:Src/telemetry.c ****         float loadKg;
+ 172:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
+ 173:Src/telemetry.c ****         
+ARM GAS  /tmp/cctgJhm2.s 			page 25
 
 
- 174:Src/telemetry.c ****         
- 175:Src/telemetry.c ****         float accelXG, accelYG, accelZG;
- 176:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
- 177:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
- 178:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
- 179:Src/telemetry.c ****         
- 180:Src/telemetry.c ****         float gyroXDps, gyroYDps, gyroZDps;
- 181:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
- 182:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
- 183:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
- 184:Src/telemetry.c ****         
- 185:Src/telemetry.c ****         float latitude, longitude, gpsAltitudeM;
- 186:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
- 187:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
- 188:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
- 189:Src/telemetry.c ****         
- 190:Src/telemetry.c ****         uint32_t gpsUtc;
- 191:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
- 192:Src/telemetry.c ****         
- 193:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
- 194:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
- 195:Src/telemetry.c ****         
- 196:Src/telemetry.c ****         // crc kontrol
- 197:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
- 198:Src/telemetry.c ****     
- 199:Src/telemetry.c ****         // asciiye çevirme
- 200:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
- 201:Src/telemetry.c ****             flags, sequence, timeMs, hx711Raw, hx711Offset, loadKg, accelXG, 
- 202:Src/telemetry.c ****             accelYG, accelZG, gyroXDps, gyroYDps, gyroZDps, latitude, longitude,
- 203:Src/telemetry.c ****              gpsAltitudeM, gpsUtc, satellites, fix, crc16);
- 204:Src/telemetry.c ****                 
- 205:Src/telemetry.c ****         return true;
- 206:Src/telemetry.c ****     }...
- 993              		.loc 1 206 5 view .LVU282
+ 174:Src/telemetry.c ****         float accelXG, accelYG, accelZG;
+ 175:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
+ 176:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
+ 177:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
+ 178:Src/telemetry.c ****         
+ 179:Src/telemetry.c ****         float gyroXDps, gyroYDps, gyroZDps;
+ 180:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
+ 181:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
+ 182:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
+ 183:Src/telemetry.c ****         
+ 184:Src/telemetry.c ****         float latitude, longitude, gpsAltitudeM;
+ 185:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
+ 186:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
+ 187:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
+ 188:Src/telemetry.c ****         
+ 189:Src/telemetry.c ****         uint32_t gpsUtc;
+ 190:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
+ 191:Src/telemetry.c ****         
+ 192:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
+ 193:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
+ 194:Src/telemetry.c ****         
+ 195:Src/telemetry.c ****         // crc kontrol
+ 196:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
+ 197:Src/telemetry.c ****     
+ 198:Src/telemetry.c ****         // asciiye çevirme
+ 199:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
+ 200:Src/telemetry.c ****             flags, sequence, timeMs, hx711Raw, hx711Offset, loadKg, accelXG, 
+ 201:Src/telemetry.c ****             accelYG, accelZG, gyroXDps, gyroYDps, gyroZDps, latitude, longitude,
+ 202:Src/telemetry.c ****              gpsAltitudeM, gpsUtc, satellites, fix, crc16);
+ 203:Src/telemetry.c ****                 
+ 204:Src/telemetry.c ****         return true;
+ 205:Src/telemetry.c ****     }...
+ 993              		.loc 1 205 5 view .LVU282
  994 0006 7047     		bx	lr
  995              	.LVL105:
  996              	.L63:
- 151:Src/telemetry.c ****     {
- 997              		.loc 1 151 5 view .LVU283
+ 150:Src/telemetry.c ****     {
+ 997              		.loc 1 150 5 view .LVU283
  998 0008 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
  999              	.LCFI8:
  1000              		.cfi_def_cfa_offset 24
@@ -1493,181 +1492,181 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  1008              	.LCFI9:
  1009              		.cfi_def_cfa_offset 192
  1010 000e 9046     		mov	r8, r2
- 155:Src/telemetry.c ****         int index = 0; 
- 1011              		.loc 1 155 9 is_stmt 1 view .LVU284
- 158:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
- 1012              		.loc 1 158 9 view .LVU285
+ 154:Src/telemetry.c ****         int index = 0; 
+ 1011              		.loc 1 154 9 is_stmt 1 view .LVU284
+ 157:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
+ 1012              		.loc 1 157 9 view .LVU285
  1013              	.LVL106:
-ARM GAS  /tmp/ccA623Rn.s 			page 26
+ 157:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
+ARM GAS  /tmp/cctgJhm2.s 			page 26
 
 
- 158:Src/telemetry.c ****         uint8_t flags = rxBuffer[index++];
- 1014              		.loc 1 158 17 is_stmt 0 view .LVU286
+ 1014              		.loc 1 157 17 is_stmt 0 view .LVU286
  1015 0010 0478     		ldrb	r4, [r0]	@ zero_extendqisi2
  1016              	.LVL107:
- 160:Src/telemetry.c ****         uint32_t sequence;
- 1017              		.loc 1 160 9 is_stmt 1 view .LVU287
- 161:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
- 1018              		.loc 1 161 9 view .LVU288
+ 159:Src/telemetry.c ****         uint32_t sequence;
+ 1017              		.loc 1 159 9 is_stmt 1 view .LVU287
+ 160:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
+ 1018              		.loc 1 160 9 view .LVU288
  1019 0012 D0F80150 		ldr	r5, [r0, #1]	@ unaligned
  1020              	.LVL108:
- 161:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
- 1021              		.loc 1 161 49 view .LVU289
- 163:Src/telemetry.c ****         uint32_t timeMs;
- 1022              		.loc 1 163 9 view .LVU290
- 164:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
- 1023              		.loc 1 164 9 view .LVU291
+ 160:Src/telemetry.c ****         memcpy(&sequence, &rxBuffer[index], 4); index += 4;
+ 1021              		.loc 1 160 49 view .LVU289
+ 162:Src/telemetry.c ****         uint32_t timeMs;
+ 1022              		.loc 1 162 9 view .LVU290
+ 163:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
+ 1023              		.loc 1 163 9 view .LVU291
  1024 0016 D0F80560 		ldr	r6, [r0, #5]	@ unaligned
  1025              	.LVL109:
- 164:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
- 1026              		.loc 1 164 47 view .LVU292
- 166:Src/telemetry.c ****         int32_t hx711Raw;
- 1027              		.loc 1 166 9 view .LVU293
- 167:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
- 1028              		.loc 1 167 9 view .LVU294
+ 163:Src/telemetry.c ****         memcpy(&timeMs, &rxBuffer[index], 4); index += 4;
+ 1026              		.loc 1 163 47 view .LVU292
+ 165:Src/telemetry.c ****         int32_t hx711Raw;
+ 1027              		.loc 1 165 9 view .LVU293
+ 166:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
+ 1028              		.loc 1 166 9 view .LVU294
  1029 001a D0F80970 		ldr	r7, [r0, #9]	@ unaligned
  1030              	.LVL110:
- 167:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
- 1031              		.loc 1 167 49 view .LVU295
- 169:Src/telemetry.c ****         int32_t hx711Offset;
- 1032              		.loc 1 169 9 view .LVU296
- 170:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
- 1033              		.loc 1 170 9 view .LVU297
+ 166:Src/telemetry.c ****         memcpy(&hx711Raw, &rxBuffer[index], 4); index += 4;
+ 1031              		.loc 1 166 49 view .LVU295
+ 168:Src/telemetry.c ****         int32_t hx711Offset;
+ 1032              		.loc 1 168 9 view .LVU296
+ 169:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
+ 1033              		.loc 1 169 9 view .LVU297
  1034 001e D0F80D30 		ldr	r3, [r0, #13]	@ unaligned
  1035 0022 1E93     		str	r3, [sp, #120]
  1036              	.LVL111:
- 170:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
- 1037              		.loc 1 170 52 view .LVU298
- 172:Src/telemetry.c ****         float loadKg;
- 1038              		.loc 1 172 9 view .LVU299
- 173:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
- 1039              		.loc 1 173 9 view .LVU300
+ 169:Src/telemetry.c ****         memcpy(&hx711Offset, &rxBuffer[index], 4); index += 4;
+ 1037              		.loc 1 169 52 view .LVU298
+ 171:Src/telemetry.c ****         float loadKg;
+ 1038              		.loc 1 171 9 view .LVU299
+ 172:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
+ 1039              		.loc 1 172 9 view .LVU300
  1040 0024 D0F81110 		ldr	r1, [r0, #17]	@ unaligned
  1041              	.LVL112:
- 173:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
- 1042              		.loc 1 173 9 is_stmt 0 view .LVU301
+ 172:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
+ 1042              		.loc 1 172 9 is_stmt 0 view .LVU301
  1043 0028 1F91     		str	r1, [sp, #124]
- 173:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
- 1044              		.loc 1 173 47 is_stmt 1 view .LVU302
+ 172:Src/telemetry.c ****         memcpy(&loadKg, &rxBuffer[index], 4); index += 4;
+ 1044              		.loc 1 172 47 is_stmt 1 view .LVU302
  1045              	.LVL113:
- 175:Src/telemetry.c ****         float accelXG, accelYG, accelZG;
- 1046              		.loc 1 175 9 view .LVU303
- 176:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
- 1047              		.loc 1 176 9 view .LVU304
+ 174:Src/telemetry.c ****         float accelXG, accelYG, accelZG;
+ 1046              		.loc 1 174 9 view .LVU303
+ 175:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
+ 1047              		.loc 1 175 9 view .LVU304
  1048 002a D0F81510 		ldr	r1, [r0, #21]	@ unaligned
  1049 002e 2091     		str	r1, [sp, #128]
- 176:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
- 1050              		.loc 1 176 48 view .LVU305
-ARM GAS  /tmp/ccA623Rn.s 			page 27
-
-
+ 175:Src/telemetry.c ****         memcpy(&accelXG, &rxBuffer[index], 4); index += 4;
+ 1050              		.loc 1 175 48 view .LVU305
  1051              	.LVL114:
- 177:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
- 1052              		.loc 1 177 9 view .LVU306
+ARM GAS  /tmp/cctgJhm2.s 			page 27
+
+
+ 176:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
+ 1052              		.loc 1 176 9 view .LVU306
  1053 0030 D0F81930 		ldr	r3, [r0, #25]	@ unaligned
  1054              	.LVL115:
- 177:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
- 1055              		.loc 1 177 9 is_stmt 0 view .LVU307
+ 176:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
+ 1055              		.loc 1 176 9 is_stmt 0 view .LVU307
  1056 0034 2193     		str	r3, [sp, #132]
- 177:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
- 1057              		.loc 1 177 48 is_stmt 1 view .LVU308
+ 176:Src/telemetry.c ****         memcpy(&accelYG, &rxBuffer[index], 4); index += 4;
+ 1057              		.loc 1 176 48 is_stmt 1 view .LVU308
  1058              	.LVL116:
- 178:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
- 1059              		.loc 1 178 9 view .LVU309
+ 177:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
+ 1059              		.loc 1 177 9 view .LVU309
  1060 0036 D0F81D10 		ldr	r1, [r0, #29]	@ unaligned
  1061 003a 2291     		str	r1, [sp, #136]
- 178:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
- 1062              		.loc 1 178 48 view .LVU310
+ 177:Src/telemetry.c ****         memcpy(&accelZG, &rxBuffer[index], 4); index += 4;
+ 1062              		.loc 1 177 48 view .LVU310
  1063              	.LVL117:
- 180:Src/telemetry.c ****         float gyroXDps, gyroYDps, gyroZDps;
- 1064              		.loc 1 180 9 view .LVU311
- 181:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
- 1065              		.loc 1 181 9 view .LVU312
+ 179:Src/telemetry.c ****         float gyroXDps, gyroYDps, gyroZDps;
+ 1064              		.loc 1 179 9 view .LVU311
+ 180:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
+ 1065              		.loc 1 180 9 view .LVU312
  1066 003c D0F82120 		ldr	r2, [r0, #33]	@ unaligned
  1067              	.LVL118:
- 181:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
- 1068              		.loc 1 181 9 is_stmt 0 view .LVU313
+ 180:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
+ 1068              		.loc 1 180 9 is_stmt 0 view .LVU313
  1069 0040 2392     		str	r2, [sp, #140]
- 181:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
- 1070              		.loc 1 181 49 is_stmt 1 view .LVU314
+ 180:Src/telemetry.c ****         memcpy(&gyroXDps, &rxBuffer[index], 4); index += 4;
+ 1070              		.loc 1 180 49 is_stmt 1 view .LVU314
  1071              	.LVL119:
- 182:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
- 1072              		.loc 1 182 9 view .LVU315
+ 181:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
+ 1072              		.loc 1 181 9 view .LVU315
  1073 0042 D0F82530 		ldr	r3, [r0, #37]	@ unaligned
  1074 0046 2493     		str	r3, [sp, #144]
- 182:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
- 1075              		.loc 1 182 49 view .LVU316
+ 181:Src/telemetry.c ****         memcpy(&gyroYDps, &rxBuffer[index], 4); index += 4;
+ 1075              		.loc 1 181 49 view .LVU316
  1076              	.LVL120:
- 183:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
- 1077              		.loc 1 183 9 view .LVU317
+ 182:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
+ 1077              		.loc 1 182 9 view .LVU317
  1078 0048 D0F82910 		ldr	r1, [r0, #41]	@ unaligned
  1079 004c 2591     		str	r1, [sp, #148]
- 183:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
- 1080              		.loc 1 183 49 view .LVU318
+ 182:Src/telemetry.c ****         memcpy(&gyroZDps, &rxBuffer[index], 4); index += 4;
+ 1080              		.loc 1 182 49 view .LVU318
  1081              	.LVL121:
- 185:Src/telemetry.c ****         float latitude, longitude, gpsAltitudeM;
- 1082              		.loc 1 185 9 view .LVU319
- 186:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
- 1083              		.loc 1 186 9 view .LVU320
+ 184:Src/telemetry.c ****         float latitude, longitude, gpsAltitudeM;
+ 1082              		.loc 1 184 9 view .LVU319
+ 185:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
+ 1083              		.loc 1 185 9 view .LVU320
  1084 004e D0F82D20 		ldr	r2, [r0, #45]	@ unaligned
  1085 0052 2692     		str	r2, [sp, #152]
- 186:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
- 1086              		.loc 1 186 49 view .LVU321
+ 185:Src/telemetry.c ****         memcpy(&latitude, &rxBuffer[index], 4); index += 4;
+ 1086              		.loc 1 185 49 view .LVU321
  1087              	.LVL122:
- 187:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
- 1088              		.loc 1 187 9 view .LVU322
+ 186:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
+ 1088              		.loc 1 186 9 view .LVU322
  1089 0054 D0F83130 		ldr	r3, [r0, #49]	@ unaligned
  1090 0058 2793     		str	r3, [sp, #156]
-ARM GAS  /tmp/ccA623Rn.s 			page 28
+ 186:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
+ARM GAS  /tmp/cctgJhm2.s 			page 28
 
 
- 187:Src/telemetry.c ****         memcpy(&longitude, &rxBuffer[index], 4); index += 4;
- 1091              		.loc 1 187 50 view .LVU323
+ 1091              		.loc 1 186 50 view .LVU323
  1092              	.LVL123:
- 188:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
- 1093              		.loc 1 188 9 view .LVU324
+ 187:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
+ 1093              		.loc 1 187 9 view .LVU324
  1094 005a D0F83510 		ldr	r1, [r0, #53]	@ unaligned
  1095 005e 2891     		str	r1, [sp, #160]
- 188:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
- 1096              		.loc 1 188 53 view .LVU325
+ 187:Src/telemetry.c ****         memcpy(&gpsAltitudeM, &rxBuffer[index], 4); index += 4;
+ 1096              		.loc 1 187 53 view .LVU325
  1097              	.LVL124:
- 190:Src/telemetry.c ****         uint32_t gpsUtc;
- 1098              		.loc 1 190 9 view .LVU326
- 191:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
- 1099              		.loc 1 191 9 view .LVU327
+ 189:Src/telemetry.c ****         uint32_t gpsUtc;
+ 1098              		.loc 1 189 9 view .LVU326
+ 190:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
+ 1099              		.loc 1 190 9 view .LVU327
  1100 0060 D0F83920 		ldr	r2, [r0, #57]	@ unaligned
  1101 0064 2992     		str	r2, [sp, #164]
  1102              	.LVL125:
- 191:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
- 1103              		.loc 1 191 47 view .LVU328
- 193:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
- 1104              		.loc 1 193 9 view .LVU329
- 193:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
- 1105              		.loc 1 193 17 is_stmt 0 view .LVU330
+ 190:Src/telemetry.c ****         memcpy(&gpsUtc, &rxBuffer[index], 4); index += 4;
+ 1103              		.loc 1 190 47 view .LVU328
+ 192:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
+ 1104              		.loc 1 192 9 view .LVU329
+ 192:Src/telemetry.c ****         uint8_t satellites = rxBuffer[index++];
+ 1105              		.loc 1 192 17 is_stmt 0 view .LVU330
  1106 0066 90F83D30 		ldrb	r3, [r0, #61]	@ zero_extendqisi2
  1107 006a 1C93     		str	r3, [sp, #112]
  1108              	.LVL126:
- 194:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
- 1109              		.loc 1 194 9 is_stmt 1 view .LVU331
- 194:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
- 1110              		.loc 1 194 17 is_stmt 0 view .LVU332
+ 193:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
+ 1109              		.loc 1 193 9 is_stmt 1 view .LVU331
+ 193:Src/telemetry.c ****         uint8_t fix = rxBuffer[index++];
+ 1110              		.loc 1 193 17 is_stmt 0 view .LVU332
  1111 006c 90F83E10 		ldrb	r1, [r0, #62]	@ zero_extendqisi2
  1112 0070 1D91     		str	r1, [sp, #116]
  1113              	.LVL127:
- 197:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
- 1114              		.loc 1 197 9 is_stmt 1 view .LVU333
- 197:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
- 1115              		.loc 1 197 26 is_stmt 0 view .LVU334
+ 196:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
+ 1114              		.loc 1 196 9 is_stmt 1 view .LVU333
+ 196:Src/telemetry.c ****         uint16_t crc16 = YRT_CRC_Calculate(rxBuffer, index);
+ 1115              		.loc 1 196 26 is_stmt 0 view .LVU334
  1116 0072 3F21     		movs	r1, #63
  1117 0074 FFF7FEFF 		bl	YRT_CRC_Calculate
  1118              	.LVL128:
- 200:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
- 1119              		.loc 1 200 9 is_stmt 1 view .LVU335
+ 199:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
+ 1119              		.loc 1 199 9 is_stmt 1 view .LVU335
  1120 0078 1B90     		str	r0, [sp, #108]
  1121 007a 1D98     		ldr	r0, [sp, #116]
  1122              	.LVL129:
- 200:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
- 1123              		.loc 1 200 9 is_stmt 0 view .LVU336
+ 199:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
+ 1123              		.loc 1 199 9 is_stmt 0 view .LVU336
  1124 007c 1A90     		str	r0, [sp, #104]
  1125 007e 1C98     		ldr	r0, [sp, #112]
  1126 0080 1990     		str	r0, [sp, #100]
@@ -1676,12 +1675,12 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  1129 0086 2898     		ldr	r0, [sp, #160]	@ float
  1130 0088 FFF7FEFF 		bl	__aeabi_f2d
  1131              	.LVL130:
- 200:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
- 1132              		.loc 1 200 9 view .LVU337
-ARM GAS  /tmp/ccA623Rn.s 			page 29
-
-
+ 199:Src/telemetry.c ****         sprintf(usbBuffer, "FYUK_TM,GROUND_FYUK,1,%d,%lu,%lu,%ld,%ld,%.2f, %.2f,%.2f,%.2f,%.2f,%.2f
+ 1132              		.loc 1 199 9 view .LVU337
  1133 008c CDE91601 		strd	r0, [sp, #88]
+ARM GAS  /tmp/cctgJhm2.s 			page 29
+
+
  1134 0090 2798     		ldr	r0, [sp, #156]	@ float
  1135 0092 FFF7FEFF 		bl	__aeabi_f2d
  1136              	.LVL131:
@@ -1728,23 +1727,23 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  1177 00f8 4046     		mov	r0, r8
  1178 00fa FFF7FEFF 		bl	sprintf
  1179              	.LVL140:
- 205:Src/telemetry.c ****         return true;
- 1180              		.loc 1 205 9 is_stmt 1 view .LVU338
- 205:Src/telemetry.c ****         return true;
- 1181              		.loc 1 205 16 is_stmt 0 view .LVU339
+ 204:Src/telemetry.c ****         return true;
+ 1180              		.loc 1 204 9 is_stmt 1 view .LVU338
+ 204:Src/telemetry.c ****         return true;
+ 1181              		.loc 1 204 16 is_stmt 0 view .LVU339
  1182 00fe 0120     		movs	r0, #1
- 1183              		.loc 1 206 5 view .LVU340
+ 1183              		.loc 1 205 5 view .LVU340
  1184 0100 2AB0     		add	sp, sp, #168
  1185              	.LCFI10:
  1186              		.cfi_def_cfa_offset 24
  1187              		@ sp needed
-ARM GAS  /tmp/ccA623Rn.s 			page 30
-
-
  1188 0102 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ARM GAS  /tmp/cctgJhm2.s 			page 30
+
+
  1189              	.LVL141:
  1190              	.L65:
- 1191              		.loc 1 206 5 view .LVU341
+ 1191              		.loc 1 205 5 view .LVU341
  1192 0106 00BF     		.align	2
  1193              	.L64:
  1194 0108 00000000 		.word	.LC1
@@ -1767,33 +1766,33 @@ ARM GAS  /tmp/ccA623Rn.s 			page 1
  1210              		.file 5 "Inc/yrt_def.h"
  1211              		.file 6 "Inc/yrt_api.h"
  1212              		.file 7 "/usr/arm-none-eabi/include/stdio.h"
-ARM GAS  /tmp/ccA623Rn.s 			page 31
+ARM GAS  /tmp/cctgJhm2.s 			page 31
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 telemetry.c
-     /tmp/ccA623Rn.s:21     .text.read_i16_le:00000000 $t
-     /tmp/ccA623Rn.s:26     .text.read_i16_le:00000000 read_i16_le
-     /tmp/ccA623Rn.s:59     .text.read_i32_le:00000000 $t
-     /tmp/ccA623Rn.s:64     .text.read_i32_le:00000000 read_i32_le
-     /tmp/ccA623Rn.s:108    .text.read_u16_le:00000000 $t
-     /tmp/ccA623Rn.s:113    .text.read_u16_le:00000000 read_u16_le
-     /tmp/ccA623Rn.s:146    .text.read_u32_le:00000000 $t
-     /tmp/ccA623Rn.s:151    .text.read_u32_le:00000000 read_u32_le
-     /tmp/ccA623Rn.s:195    .text.crc16_modbus:00000000 $t
-     /tmp/ccA623Rn.s:200    .text.crc16_modbus:00000000 crc16_modbus
-     /tmp/ccA623Rn.s:292    .rodata.Telemetry_ProcessPacket.str1.4:00000000 $d
-     /tmp/ccA623Rn.s:298    .text.Telemetry_ProcessPacket:00000000 $t
-     /tmp/ccA623Rn.s:304    .text.Telemetry_ProcessPacket:00000000 Telemetry_ProcessPacket
-     /tmp/ccA623Rn.s:847    .text.Telemetry_ProcessPacket:0000039c $d
-     /tmp/ccA623Rn.s:1203   .bss.live_tlc_data:00000000 live_tlc_data
-     /tmp/ccA623Rn.s:853    .text.Telemetry_ProcessPacket:000003ac $t
-     /tmp/ccA623Rn.s:962    .text.Telemetry_ProcessPacket:0000047c $d
-     /tmp/ccA623Rn.s:967    .rodata.FYUK_ProcessPacket.str1.4:00000000 $d
-     /tmp/ccA623Rn.s:973    .text.FYUK_ProcessPacket:00000000 $t
-     /tmp/ccA623Rn.s:979    .text.FYUK_ProcessPacket:00000000 FYUK_ProcessPacket
-     /tmp/ccA623Rn.s:1194   .text.FYUK_ProcessPacket:00000108 $d
-     /tmp/ccA623Rn.s:1200   .bss.live_tlc_data:00000000 $d
+     /tmp/cctgJhm2.s:21     .text.read_i16_le:00000000 $t
+     /tmp/cctgJhm2.s:26     .text.read_i16_le:00000000 read_i16_le
+     /tmp/cctgJhm2.s:59     .text.read_i32_le:00000000 $t
+     /tmp/cctgJhm2.s:64     .text.read_i32_le:00000000 read_i32_le
+     /tmp/cctgJhm2.s:108    .text.read_u16_le:00000000 $t
+     /tmp/cctgJhm2.s:113    .text.read_u16_le:00000000 read_u16_le
+     /tmp/cctgJhm2.s:146    .text.read_u32_le:00000000 $t
+     /tmp/cctgJhm2.s:151    .text.read_u32_le:00000000 read_u32_le
+     /tmp/cctgJhm2.s:195    .text.crc16_modbus:00000000 $t
+     /tmp/cctgJhm2.s:200    .text.crc16_modbus:00000000 crc16_modbus
+     /tmp/cctgJhm2.s:292    .rodata.Telemetry_ProcessPacket.str1.4:00000000 $d
+     /tmp/cctgJhm2.s:298    .text.Telemetry_ProcessPacket:00000000 $t
+     /tmp/cctgJhm2.s:304    .text.Telemetry_ProcessPacket:00000000 Telemetry_ProcessPacket
+     /tmp/cctgJhm2.s:847    .text.Telemetry_ProcessPacket:0000039c $d
+     /tmp/cctgJhm2.s:1203   .bss.live_tlc_data:00000000 live_tlc_data
+     /tmp/cctgJhm2.s:853    .text.Telemetry_ProcessPacket:000003ac $t
+     /tmp/cctgJhm2.s:962    .text.Telemetry_ProcessPacket:0000047c $d
+     /tmp/cctgJhm2.s:967    .rodata.FYUK_ProcessPacket.str1.4:00000000 $d
+     /tmp/cctgJhm2.s:973    .text.FYUK_ProcessPacket:00000000 $t
+     /tmp/cctgJhm2.s:979    .text.FYUK_ProcessPacket:00000000 FYUK_ProcessPacket
+     /tmp/cctgJhm2.s:1194   .text.FYUK_ProcessPacket:00000108 $d
+     /tmp/cctgJhm2.s:1200   .bss.live_tlc_data:00000000 $d
 
 UNDEFINED SYMBOLS
 __aeabi_f2d
