@@ -19,8 +19,8 @@ void Config_Init(void) {
         sysConfig.ebyte_air_data_rate = 0x02; 
         sysConfig.ebyte_power = 0x00; 
         
-        sysConfig.lora_frequency = 433; // Doğrudan 433 MHz
-        sysConfig.lora_spreading_factor = 7;
+        sysConfig.lora_frequency = 440; // 433 MHz
+        sysConfig.lora_spreading_factor = SF_7;
         sysConfig.lora_bandwidth = 7;         // 125KHz
         sysConfig.lora_coding_rate = 1; 
         sysConfig.lora_power = POWER_17db; 

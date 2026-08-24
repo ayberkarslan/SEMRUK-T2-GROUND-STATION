@@ -121,11 +121,7 @@ void LoRa_readReg(LoRa *_LoRa, uint8_t *address, uint16_t r_length,
 {
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
     HAL_SPI_Transmit(_LoRa->hSPIx, address, r_length, TRANSMIT_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     HAL_SPI_Receive(_LoRa->hSPIx, output, w_length, RECEIVE_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);
 }
 
@@ -151,11 +147,7 @@ void LoRa_writeReg(LoRa *_LoRa, uint8_t *address, uint16_t a_length,
 {
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
     HAL_SPI_Transmit(_LoRa->hSPIx, address, a_length, TRANSMIT_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     HAL_SPI_Transmit(_LoRa->hSPIx, values, v_length, TRANSMIT_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);
 }
 
@@ -369,12 +361,8 @@ void LoRa_BurstWrite(LoRa *_LoRa, uint8_t address, uint8_t *value,
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_RESET);
     // say module thai I want to write in RegFiFo
     HAL_SPI_Transmit(_LoRa->hSPIx, &addr, 1, TRANSMIT_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     // Write data in FiFo
     HAL_SPI_Transmit(_LoRa->hSPIx, value, length, TRANSMIT_TIMEOUT);
-    while (HAL_SPI_GetState(_LoRa->hSPIx) != HAL_SPI_STATE_READY)
-        ;
     // NSS = 0
     // osDelay(5);
     HAL_GPIO_WritePin(_LoRa->CS_port, _LoRa->CS_pin, GPIO_PIN_SET);

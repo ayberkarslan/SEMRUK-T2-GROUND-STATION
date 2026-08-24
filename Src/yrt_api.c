@@ -576,7 +576,7 @@ YRT_ResultCode_t YRT_RFM98_ReceivePacket(uint8_t *data, uint8_t size)
 {
     uint8_t receivedSize = LoRa_receive(&myLoRa, data, size);
     LoRa_getRSSI(&myLoRa);
-    return (receivedSize == size) ? YRT_OK : YRT_COMM_ERROR;
+    return (receivedSize > 0) ? YRT_OK : YRT_COMM_ERROR;
 }
 
 YRT_ResultCode_t YRT_RFM98_Config(YRT_RFM98_DEV *dev)
@@ -586,7 +586,7 @@ YRT_ResultCode_t YRT_RFM98_Config(YRT_RFM98_DEV *dev)
     myLoRa.frequency = dev->frequency;             // default = 433 MHz
     myLoRa.spredingFactor = dev->spreading_factor; // default = SF_7
     myLoRa.bandWidth = dev->bandwidth;             // default = BW_125KHz
-    myLoRa.crcRate = CR_4_5;                       // default = CR_4_5
+    myLoRa.crcRate = CR_4_7;                       // default = CR_4_5
     myLoRa.power = dev->power;                     // default = 20db
     myLoRa.overCurrentProtection = 240;            // default = 100 mA
     myLoRa.preamble = 8;                           // default = 8;

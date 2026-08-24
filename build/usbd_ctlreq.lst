@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc4sTrxZ.s 			page 1
+ARM GAS  /tmp/ccXfcXxR.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   28:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   * @{
   29:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   */
   30:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 2
+ARM GAS  /tmp/ccXfcXxR.s 			page 2
 
 
   31:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   85:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** static uint8_t USBD_GetLen(uint8_t *buf);
   86:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
   87:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** /**
-ARM GAS  /tmp/cc4sTrxZ.s 			page 3
+ARM GAS  /tmp/ccXfcXxR.s 			page 3
 
 
   88:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   * @}
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  142:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         case USB_REQ_CLEAR_FEATURE:
  143:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           USBD_ClrFeature(pdev, req);
  144:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           break;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 4
+ARM GAS  /tmp/ccXfcXxR.s 			page 4
 
 
  145:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  199:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  200:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             }
  201:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             else
-ARM GAS  /tmp/cc4sTrxZ.s 			page 5
+ARM GAS  /tmp/ccXfcXxR.s 			page 5
 
 
  202:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             {
@@ -298,7 +298,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  256:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         pdev->classId = idx;
  257:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         /* Call the class data out function to manage the request */
  258:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         if (pdev->pClass[idx]->Setup != NULL)
-ARM GAS  /tmp/cc4sTrxZ.s 			page 6
+ARM GAS  /tmp/ccXfcXxR.s 			page 6
 
 
  259:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         {
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  313:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                 USBD_CtlError(pdev, req);
  314:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  315:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               break;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 7
+ARM GAS  /tmp/ccXfcXxR.s 			page 7
 
 
  316:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  370:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                 }
  371:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  372:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               else
-ARM GAS  /tmp/cc4sTrxZ.s 			page 8
+ARM GAS  /tmp/ccXfcXxR.s 			page 8
 
 
  373:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               {
@@ -478,7 +478,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  427:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   */
  428:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** static void USBD_GetDescriptor(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req)
  429:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 9
+ARM GAS  /tmp/ccXfcXxR.s 			page 9
 
 
  430:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   uint16_t len = 0U;
@@ -538,7 +538,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  484:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     case USB_DESC_TYPE_STRING:
  485:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       switch ((uint8_t)(req->wValue))
  486:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 10
+ARM GAS  /tmp/ccXfcXxR.s 			page 10
 
 
  487:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         case USBD_IDX_LANGID_STR:
@@ -598,7 +598,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  541:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
  542:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             USBD_CtlError(pdev, req);
  543:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             err++;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 11
+ARM GAS  /tmp/ccXfcXxR.s 			page 11
 
 
  544:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           }
@@ -658,7 +658,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  598:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           break;
  599:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       }
  600:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       break;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 12
+ARM GAS  /tmp/ccXfcXxR.s 			page 12
 
 
  601:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -718,7 +718,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  655:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
  656:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   if (req->wLength != 0U)
  657:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 13
+ARM GAS  /tmp/ccXfcXxR.s 			page 13
 
 
  658:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     if (len != 0U)
@@ -778,7 +778,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  712:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     USBD_CtlError(pdev, req);
  713:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   }
  714:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 14
+ARM GAS  /tmp/ccXfcXxR.s 			page 14
 
 
  715:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -838,7 +838,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  769:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     case USBD_STATE_CONFIGURED:
  770:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       if (cfgidx == 0U)
  771:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 15
+ARM GAS  /tmp/ccXfcXxR.s 			page 15
 
 
  772:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         pdev->dev_state = USBD_STATE_ADDRESSED;
@@ -898,7 +898,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  826:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   }
  827:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   else
  828:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 16
+ARM GAS  /tmp/ccXfcXxR.s 			page 16
 
 
  829:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     switch (pdev->dev_state)
@@ -958,7 +958,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  883:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       USBD_CtlError(pdev, req);
  884:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       break;
  885:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 17
+ARM GAS  /tmp/ccXfcXxR.s 			page 17
 
 
  886:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** }
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  940:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** }
  941:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
  942:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 18
+ARM GAS  /tmp/ccXfcXxR.s 			page 18
 
 
  943:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** /**
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  997:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** {
  998:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   uint8_t idx = 0U;
  999:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   uint8_t *pdesc;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 19
+ARM GAS  /tmp/ccXfcXxR.s 			page 19
 
 
 1000:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   44 0004 02E0     		b	.L2
   45              	.LVL3:
   46              	.L3:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 20
+ARM GAS  /tmp/ccXfcXxR.s 			page 20
 
 
 1038:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   89 0000 0B78     		ldrb	r3, [r1]	@ zero_extendqisi2
  954:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
   90              		.loc 1 954 18 view .LVU21
-ARM GAS  /tmp/cc4sTrxZ.s 			page 21
+ARM GAS  /tmp/ccXfcXxR.s 			page 21
 
 
   91 0002 0370     		strb	r3, [r0]
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   35:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   * @brief general defines for the usb device library file
   36:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   * @{
   37:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   */
-ARM GAS  /tmp/cc4sTrxZ.s 			page 22
+ARM GAS  /tmp/ccXfcXxR.s 			page 22
 
 
   38:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
   92:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
   93:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define  USB_LEN_DEV_QUALIFIER_DESC                     0x0AU
   94:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define  USB_LEN_DEV_DESC                               0x12U
-ARM GAS  /tmp/cc4sTrxZ.s 			page 23
+ARM GAS  /tmp/ccXfcXxR.s 			page 23
 
 
   95:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define  USB_LEN_CFG_DESC                               0x09U
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  149:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
  150:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define USB_CONF_DESC_SIZE                              0x09U
  151:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define USB_IF_DESC_SIZE                                0x09U
-ARM GAS  /tmp/cc4sTrxZ.s 			page 24
+ARM GAS  /tmp/ccXfcXxR.s 			page 24
 
 
  152:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #define USB_EP_DESC_SIZE                                0x07U
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  206:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** typedef struct
  207:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** {
  208:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t   bLength;
-ARM GAS  /tmp/cc4sTrxZ.s 			page 25
+ARM GAS  /tmp/ccXfcXxR.s 			page 25
 
 
  209:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t   bDescriptorType;
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  263:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t  *(*GetDeviceQualifierDescriptor)(uint16_t *length);
  264:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #if (USBD_SUPPORT_USER_STRING_DESC == 1U)
  265:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t  *(*GetUsrStrDescriptor)(struct _USBD_HandleTypeDef *pdev, uint8_t index,  uint16_t *leng
-ARM GAS  /tmp/cc4sTrxZ.s 			page 26
+ARM GAS  /tmp/ccXfcXxR.s 			page 26
 
 
  266:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** #endif /* USBD_SUPPORT_USER_STRING_DESC  */
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  320:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   CLASS_TYPE_NONE    = 0,
  321:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   CLASS_TYPE_HID     = 1,
  322:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   CLASS_TYPE_CDC     = 2,
-ARM GAS  /tmp/cc4sTrxZ.s 			page 27
+ARM GAS  /tmp/ccXfcXxR.s 			page 27
 
 
  323:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   CLASS_TYPE_MSC     = 3,
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  377:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint32_t                dev_remote_wakeup;
  378:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t                 ConfIdx;
  379:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 28
+ARM GAS  /tmp/ccXfcXxR.s 			page 28
 
 
  380:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   USBD_SetupReqTypedef    request;
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  109              		.loc 2 429 3 view .LVU31
  430:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   uint8_t *_pbuff = addr;
  110              		.loc 2 430 3 view .LVU32
-ARM GAS  /tmp/cc4sTrxZ.s 			page 29
+ARM GAS  /tmp/ccXfcXxR.s 			page 29
 
 
  431:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  433:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h ****   _Byte2 = *(uint8_t *)_pbuff;
  146              		.loc 2 433 3 is_stmt 1 view .LVU53
  434:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 30
+ARM GAS  /tmp/ccXfcXxR.s 			page 30
 
 
  147              		.loc 2 434 3 view .LVU54
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  436:Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h **** 
  183              		.loc 2 436 12 is_stmt 0 view .LVU75
  184 0020 43EA0223 		orr	r3, r3, r2, lsl #8
-ARM GAS  /tmp/cc4sTrxZ.s 			page 31
+ARM GAS  /tmp/ccXfcXxR.s 			page 31
 
 
  185              		.loc 2 438 3 is_stmt 1 view .LVU76
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  231 000e FFF7FEFF 		bl	USBD_LL_StallEP
  232              	.LVL25:
  985:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 32
+ARM GAS  /tmp/ccXfcXxR.s 			page 32
 
 
  233              		.loc 1 985 1 view .LVU88
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  278 0014 0E2B     		cmp	r3, #14
  279 0016 00F2BB80 		bhi	.L8
  280 001a DFE803F0 		tbb	[pc, r3]
-ARM GAS  /tmp/cc4sTrxZ.s 			page 33
+ARM GAS  /tmp/ccXfcXxR.s 			page 33
 
 
  281              	.LVL28:
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  324              		.loc 1 651 3 view .LVU110
  325 0046 A6E0     		b	.L7
  326              	.LVL33:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 34
+ARM GAS  /tmp/ccXfcXxR.s 			page 34
 
 
  327              	.L15:
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  363              		.loc 1 661 13 is_stmt 0 view .LVU128
  364 0072 0146     		mov	r1, r0
  365 0074 2846     		mov	r0, r5
-ARM GAS  /tmp/cc4sTrxZ.s 			page 35
+ARM GAS  /tmp/ccXfcXxR.s 			page 35
 
 
  366              	.LVL36:
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  403              		.loc 1 478 18 view .LVU145
  404 0098 0DF10600 		add	r0, sp, #6
  405              	.LVL42:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 36
+ARM GAS  /tmp/ccXfcXxR.s 			page 36
 
 
  478:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         }
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  447 00c4 C7E7     		b	.L17
  448              	.LVL47:
  449              	.L28:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 37
+ARM GAS  /tmp/ccXfcXxR.s 			page 37
 
 
  494:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****             err++;
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  488              		.loc 1 512 19 is_stmt 0 view .LVU174
  489 00e8 D0F8B432 		ldr	r3, [r0, #692]
  512:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 38
+ARM GAS  /tmp/ccXfcXxR.s 			page 38
 
 
  490              		.loc 1 512 26 view .LVU175
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  529              	.LVL61:
  651:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
  530              		.loc 1 651 3 is_stmt 1 view .LVU191
-ARM GAS  /tmp/cc4sTrxZ.s 			page 39
+ARM GAS  /tmp/ccXfcXxR.s 			page 39
 
 
  531 0112 A0E7     		b	.L17
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  548:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
  571              		.loc 1 548 11 view .LVU206
  548:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 40
+ARM GAS  /tmp/ccXfcXxR.s 			page 40
 
 
  572              		.loc 1 548 19 is_stmt 0 view .LVU207
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  611 0158 037C     		ldrb	r3, [r0, #16]	@ zero_extendqisi2
  603:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       {
  612              		.loc 1 603 10 view .LVU223
-ARM GAS  /tmp/cc4sTrxZ.s 			page 41
+ARM GAS  /tmp/ccXfcXxR.s 			page 41
 
 
  613 015a 33B9     		cbnz	r3, .L34
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  634:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         }
  651              		.loc 1 634 18 view .LVU240
  652 0180 9847     		blx	r3
-ARM GAS  /tmp/cc4sTrxZ.s 			page 42
+ARM GAS  /tmp/ccXfcXxR.s 			page 42
 
 
  653              	.LVL83:
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  694              	.LVL89:
  665:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     }
  695              		.loc 1 665 7 is_stmt 0 view .LVU254
-ARM GAS  /tmp/cc4sTrxZ.s 			page 43
+ARM GAS  /tmp/ccXfcXxR.s 			page 43
 
 
  696 019e FFF7FEFF 		bl	USBD_CtlError
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  686:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
  742              		.loc 1 686 27 discriminator 1 view .LVU265
  743 000a F3B9     		cbnz	r3, .L42
-ARM GAS  /tmp/cc4sTrxZ.s 			page 44
+ARM GAS  /tmp/ccXfcXxR.s 			page 44
 
 
  686:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  780              		.loc 1 702 25 is_stmt 0 view .LVU283
  781 0034 0223     		movs	r3, #2
  782 0036 84F89C32 		strb	r3, [r4, #668]
-ARM GAS  /tmp/cc4sTrxZ.s 			page 45
+ARM GAS  /tmp/ccXfcXxR.s 			page 45
 
 
  783 003a 09E0     		b	.L41
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  829              		.cfi_def_cfa_offset 16
  830              		.cfi_offset 4, -16
  831              		.cfi_offset 5, -12
-ARM GAS  /tmp/cc4sTrxZ.s 			page 46
+ARM GAS  /tmp/ccXfcXxR.s 			page 46
 
 
  832              		.cfi_offset 6, -8
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  870              		.loc 1 808 7 view .LVU309
  871              	.L62:
  733:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 47
+ARM GAS  /tmp/ccXfcXxR.s 			page 47
 
 
  872              		.loc 1 733 12 is_stmt 0 view .LVU310
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  911 004c FFF7FEFF 		bl	USBD_CtlError
  912              	.LVL115:
  748:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 48
+ARM GAS  /tmp/ccXfcXxR.s 			page 48
 
 
  913              		.loc 1 748 11 is_stmt 1 view .LVU326
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  952 0072 8B42     		cmp	r3, r1
  953 0074 26D0     		beq	.L59
  780:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 49
+ARM GAS  /tmp/ccXfcXxR.s 			page 49
 
 
  954              		.loc 1 780 9 is_stmt 1 view .LVU342
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  772:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         pdev->dev_config = cfgidx;
  994              		.loc 1 772 25 is_stmt 0 view .LVU357
  995 00a4 0222     		movs	r2, #2
-ARM GAS  /tmp/cc4sTrxZ.s 			page 50
+ARM GAS  /tmp/ccXfcXxR.s 			page 50
 
 
  996 00a6 80F89C22 		strb	r2, [r0, #668]
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1037              		.cfi_endproc
  1038              	.LFE143:
  1040              		.section	.text.USBD_GetConfig,"ax",%progbits
-ARM GAS  /tmp/cc4sTrxZ.s 			page 51
+ARM GAS  /tmp/ccXfcXxR.s 			page 51
 
 
  1041              		.align	1
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1084              	.L77:
  825:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   }
  1085              		.loc 1 825 5 view .LVU383
-ARM GAS  /tmp/cc4sTrxZ.s 			page 52
+ARM GAS  /tmp/ccXfcXxR.s 			page 52
 
 
  1086 001e FFF7FEFF 		bl	USBD_CtlError
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1130              		.cfi_startproc
  1131              		@ args = 0, pretend = 0, frame = 0
  1132              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/cc4sTrxZ.s 			page 53
+ARM GAS  /tmp/ccXfcXxR.s 			page 53
 
 
  856:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   switch (pdev->dev_state)
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  879:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       break;
  1171              		.loc 1 879 13 view .LVU412
  1172 0026 FFF7FEFF 		bl	USBD_CtlSendData
-ARM GAS  /tmp/cc4sTrxZ.s 			page 54
+ARM GAS  /tmp/ccXfcXxR.s 			page 54
 
 
  1173              	.LVL149:
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  898:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
  1218              		.loc 1 898 6 view .LVU424
  1219 0004 012B     		cmp	r3, #1
-ARM GAS  /tmp/cc4sTrxZ.s 			page 55
+ARM GAS  /tmp/ccXfcXxR.s 			page 55
 
 
  1220 0006 04D0     		beq	.L91
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1258              	.LFE146:
  1260              		.section	.text.USBD_ClrFeature,"ax",%progbits
  1261              		.align	1
-ARM GAS  /tmp/cc4sTrxZ.s 			page 56
+ARM GAS  /tmp/ccXfcXxR.s 			page 56
 
 
  1262              		.syntax unified
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1304 001a FFF7FEFF 		bl	USBD_CtlSendStatus
  1305              	.LVL163:
  932:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 57
+ARM GAS  /tmp/ccXfcXxR.s 			page 57
 
 
  1306              		.loc 1 932 15 view .LVU454
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  153:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       break;
  1353              		.loc 1 153 7 is_stmt 1 view .LVU464
  1354 0012 FFF7FEFF 		bl	USBD_CtlError
-ARM GAS  /tmp/cc4sTrxZ.s 			page 58
+ARM GAS  /tmp/ccXfcXxR.s 			page 58
 
 
  1355              	.LVL168:
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1394 003a 12       		.byte	(.L111-.L105)/2
  1395 003b 19       		.byte	(.L110-.L105)/2
  1396 003c 1C       		.byte	(.L103-.L105)/2
-ARM GAS  /tmp/cc4sTrxZ.s 			page 59
+ARM GAS  /tmp/ccXfcXxR.s 			page 59
 
 
  1397 003d 16       		.byte	(.L109-.L105)/2
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1440              	.LVL182:
  136:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
  1441              		.loc 1 136 11 view .LVU491
-ARM GAS  /tmp/cc4sTrxZ.s 			page 60
+ARM GAS  /tmp/ccXfcXxR.s 			page 60
 
 
  106:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1488              		.cfi_offset 4, -16
  1489              		.cfi_offset 5, -12
  1490              		.cfi_offset 6, -8
-ARM GAS  /tmp/cc4sTrxZ.s 			page 61
+ARM GAS  /tmp/ccXfcXxR.s 			page 61
 
 
  1491              		.cfi_offset 14, -4
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  183:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
  1531              		.loc 1 183 15 is_stmt 0 view .LVU516
  1532 002c 2179     		ldrb	r1, [r4, #4]	@ zero_extendqisi2
-ARM GAS  /tmp/cc4sTrxZ.s 			page 62
+ARM GAS  /tmp/ccXfcXxR.s 			page 62
 
 
  1533              	.LVL194:
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  193:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  1572              		.loc 1 193 17 is_stmt 1 view .LVU532
  193:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
-ARM GAS  /tmp/cc4sTrxZ.s 			page 63
+ARM GAS  /tmp/ccXfcXxR.s 			page 63
 
 
  1573              		.loc 1 193 61 is_stmt 0 view .LVU533
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1615              	.LVL209:
  220:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****       }
  1616              		.loc 1 220 11 is_stmt 1 view .LVU546
-ARM GAS  /tmp/cc4sTrxZ.s 			page 64
+ARM GAS  /tmp/ccXfcXxR.s 			page 64
 
 
  1617 0080 CBE7     		b	.L124
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1662 0010 04F06004 		and	r4, r4, #96
  248:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****   {
  1663              		.loc 1 248 3 view .LVU558
-ARM GAS  /tmp/cc4sTrxZ.s 			page 65
+ARM GAS  /tmp/ccXfcXxR.s 			page 65
 
 
  1664 0014 202C     		cmp	r4, #32
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1704 003a C6F8D442 		str	r4, [r6, #724]
  258:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         {
  1705              		.loc 1 258 9 is_stmt 1 view .LVU573
-ARM GAS  /tmp/cc4sTrxZ.s 			page 66
+ARM GAS  /tmp/ccXfcXxR.s 			page 66
 
 
  258:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****         {
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1746              		.loc 1 269 23 is_stmt 0 view .LVU587
  1747 006a 90F89C32 		ldrb	r3, [r0, #668]	@ zero_extendqisi2
  269:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 67
+ARM GAS  /tmp/ccXfcXxR.s 			page 67
 
 
  1748              		.loc 1 269 11 view .LVU588
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1789 0094 3046     		mov	r0, r6
  1790 0096 FFF7FEFF 		bl	USBD_LL_StallEP
  1791              	.LVL234:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 68
+ARM GAS  /tmp/ccXfcXxR.s 			page 68
 
 
  275:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1830 00b8 F7E7     		b	.L143
  1831              	.LVL241:
  1832              	.L134:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 69
+ARM GAS  /tmp/ccXfcXxR.s 			page 69
 
 
  303:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****           {
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  309:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  1873              		.loc 1 309 23 is_stmt 0 view .LVU632
  1874 00e2 8021     		movs	r1, #128
-ARM GAS  /tmp/cc4sTrxZ.s 			page 70
+ARM GAS  /tmp/ccXfcXxR.s 			page 70
 
 
  1875 00e4 3046     		mov	r0, r6
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1914              		.loc 1 330 33 view .LVU647
  1915 010e C6F8D432 		str	r3, [r6, #724]
  332:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                   {
-ARM GAS  /tmp/cc4sTrxZ.s 			page 71
+ARM GAS  /tmp/ccXfcXxR.s 			page 71
 
 
  1916              		.loc 1 332 19 is_stmt 1 view .LVU648
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1956 013a 23D0     		beq	.L151
  401:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               break;
  1957              		.loc 1 401 15 is_stmt 1 view .LVU663
-ARM GAS  /tmp/cc4sTrxZ.s 			page 72
+ARM GAS  /tmp/ccXfcXxR.s 			page 72
 
 
  1958 013c FFF7FEFF 		bl	USBD_CtlError
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  1998 0166 03EB8303 		add	r3, r3, r3, lsl #2
  1999 016a 9900     		lsls	r1, r3, #2
  2000              	.LVL268:
-ARM GAS  /tmp/cc4sTrxZ.s 			page 73
+ARM GAS  /tmp/ccXfcXxR.s 			page 73
 
 
  355:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                     &pdev->ep_out[ep_addr & 0x7FU];
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  381:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                     &pdev->ep_out[ep_addr & 0x7FU];
  2041              		.loc 1 381 15 is_stmt 1 view .LVU692
  381:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                     &pdev->ep_out[ep_addr & 0x7FU];
-ARM GAS  /tmp/cc4sTrxZ.s 			page 74
+ARM GAS  /tmp/ccXfcXxR.s 			page 74
 
 
  2042              		.loc 1 381 82 is_stmt 0 view .LVU693
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2083 01ce 02EB8202 		add	r2, r2, r2, lsl #2
  2084 01d2 00EB8202 		add	r2, r0, r2, lsl #2
  2085 01d6 92F82340 		ldrb	r4, [r2, #35]	@ zero_extendqisi2
-ARM GAS  /tmp/cc4sTrxZ.s 			page 75
+ARM GAS  /tmp/ccXfcXxR.s 			page 75
 
 
  366:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****                 {
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2127              		.loc 1 390 17 is_stmt 1 view .LVU719
  390:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****               }
  2128              		.loc 1 390 29 is_stmt 0 view .LVU720
-ARM GAS  /tmp/cc4sTrxZ.s 			page 76
+ARM GAS  /tmp/ccXfcXxR.s 			page 76
 
 
  2129 020a 0123     		movs	r3, #1
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2175              		.loc 1 1006 3 is_stmt 1 view .LVU730
  2176              	.LVL288:
 1007:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c **** 
-ARM GAS  /tmp/cc4sTrxZ.s 			page 77
+ARM GAS  /tmp/ccXfcXxR.s 			page 77
 
 
  2177              		.loc 1 1007 3 view .LVU731
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2215              		.loc 1 1016 5 is_stmt 1 view .LVU747
 1016:Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c ****     pdesc++;
  2216              		.loc 1 1016 18 is_stmt 0 view .LVU748
-ARM GAS  /tmp/cc4sTrxZ.s 			page 78
+ARM GAS  /tmp/ccXfcXxR.s 			page 78
 
 
  2217 002c EA54     		strb	r2, [r5, r3]
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2261              	cfgidx.0:
  2262 0000 00       		.space	1
  2263              		.text
-ARM GAS  /tmp/cc4sTrxZ.s 			page 79
+ARM GAS  /tmp/ccXfcXxR.s 			page 79
 
 
  2264              	.Letext0:
@@ -4686,49 +4686,49 @@ ARM GAS  /tmp/cc4sTrxZ.s 			page 1
  2266              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
  2267              		.file 5 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h"
  2268              		.file 6 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h"
-ARM GAS  /tmp/cc4sTrxZ.s 			page 80
+ARM GAS  /tmp/ccXfcXxR.s 			page 80
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usbd_ctlreq.c
-     /tmp/cc4sTrxZ.s:21     .text.USBD_GetLen:00000000 $t
-     /tmp/cc4sTrxZ.s:26     .text.USBD_GetLen:00000000 USBD_GetLen
-     /tmp/cc4sTrxZ.s:72     .text.USBD_ParseSetupRequest:00000000 $t
-     /tmp/cc4sTrxZ.s:78     .text.USBD_ParseSetupRequest:00000000 USBD_ParseSetupRequest
-     /tmp/cc4sTrxZ.s:199    .text.USBD_CtlError:00000000 $t
-     /tmp/cc4sTrxZ.s:205    .text.USBD_CtlError:00000000 USBD_CtlError
-     /tmp/cc4sTrxZ.s:240    .text.USBD_GetDescriptor:00000000 $t
-     /tmp/cc4sTrxZ.s:245    .text.USBD_GetDescriptor:00000000 USBD_GetDescriptor
-     /tmp/cc4sTrxZ.s:283    .text.USBD_GetDescriptor:0000001e $d
-     /tmp/cc4sTrxZ.s:423    .text.USBD_GetDescriptor:000000ae $d
-     /tmp/cc4sTrxZ.s:429    .text.USBD_GetDescriptor:000000b4 $t
-     /tmp/cc4sTrxZ.s:713    .text.USBD_SetAddress:00000000 $t
-     /tmp/cc4sTrxZ.s:718    .text.USBD_SetAddress:00000000 USBD_SetAddress
-     /tmp/cc4sTrxZ.s:814    .text.USBD_SetConfig:00000000 $t
-     /tmp/cc4sTrxZ.s:819    .text.USBD_SetConfig:00000000 USBD_SetConfig
-     /tmp/cc4sTrxZ.s:1036   .text.USBD_SetConfig:000000cc $d
-     /tmp/cc4sTrxZ.s:2261   .bss.cfgidx.0:00000000 cfgidx.0
-     /tmp/cc4sTrxZ.s:1041   .text.USBD_GetConfig:00000000 $t
-     /tmp/cc4sTrxZ.s:1046   .text.USBD_GetConfig:00000000 USBD_GetConfig
-     /tmp/cc4sTrxZ.s:1121   .text.USBD_GetStatus:00000000 $t
-     /tmp/cc4sTrxZ.s:1126   .text.USBD_GetStatus:00000000 USBD_GetStatus
-     /tmp/cc4sTrxZ.s:1197   .text.USBD_SetFeature:00000000 $t
-     /tmp/cc4sTrxZ.s:1202   .text.USBD_SetFeature:00000000 USBD_SetFeature
-     /tmp/cc4sTrxZ.s:1261   .text.USBD_ClrFeature:00000000 $t
-     /tmp/cc4sTrxZ.s:1266   .text.USBD_ClrFeature:00000000 USBD_ClrFeature
-     /tmp/cc4sTrxZ.s:1320   .text.USBD_StdDevReq:00000000 $t
-     /tmp/cc4sTrxZ.s:1326   .text.USBD_StdDevReq:00000000 USBD_StdDevReq
-     /tmp/cc4sTrxZ.s:1394   .text.USBD_StdDevReq:0000003a $d
-     /tmp/cc4sTrxZ.s:1404   .text.USBD_StdDevReq:00000044 $t
-     /tmp/cc4sTrxZ.s:1471   .text.USBD_StdItfReq:00000000 $t
-     /tmp/cc4sTrxZ.s:1477   .text.USBD_StdItfReq:00000000 USBD_StdItfReq
-     /tmp/cc4sTrxZ.s:1622   .text.USBD_StdEPReq:00000000 $t
-     /tmp/cc4sTrxZ.s:1628   .text.USBD_StdEPReq:00000000 USBD_StdEPReq
-     /tmp/cc4sTrxZ.s:2146   .text.USBD_GetString:00000000 $t
-     /tmp/cc4sTrxZ.s:2152   .text.USBD_GetString:00000000 USBD_GetString
-     /tmp/cc4sTrxZ.s:2262   .bss.cfgidx.0:00000000 $d
-     /tmp/cc4sTrxZ.s:298    .text.USBD_GetDescriptor:0000002d $d
-     /tmp/cc4sTrxZ.s:298    .text.USBD_GetDescriptor:0000002e $t
+     /tmp/ccXfcXxR.s:21     .text.USBD_GetLen:00000000 $t
+     /tmp/ccXfcXxR.s:26     .text.USBD_GetLen:00000000 USBD_GetLen
+     /tmp/ccXfcXxR.s:72     .text.USBD_ParseSetupRequest:00000000 $t
+     /tmp/ccXfcXxR.s:78     .text.USBD_ParseSetupRequest:00000000 USBD_ParseSetupRequest
+     /tmp/ccXfcXxR.s:199    .text.USBD_CtlError:00000000 $t
+     /tmp/ccXfcXxR.s:205    .text.USBD_CtlError:00000000 USBD_CtlError
+     /tmp/ccXfcXxR.s:240    .text.USBD_GetDescriptor:00000000 $t
+     /tmp/ccXfcXxR.s:245    .text.USBD_GetDescriptor:00000000 USBD_GetDescriptor
+     /tmp/ccXfcXxR.s:283    .text.USBD_GetDescriptor:0000001e $d
+     /tmp/ccXfcXxR.s:423    .text.USBD_GetDescriptor:000000ae $d
+     /tmp/ccXfcXxR.s:429    .text.USBD_GetDescriptor:000000b4 $t
+     /tmp/ccXfcXxR.s:713    .text.USBD_SetAddress:00000000 $t
+     /tmp/ccXfcXxR.s:718    .text.USBD_SetAddress:00000000 USBD_SetAddress
+     /tmp/ccXfcXxR.s:814    .text.USBD_SetConfig:00000000 $t
+     /tmp/ccXfcXxR.s:819    .text.USBD_SetConfig:00000000 USBD_SetConfig
+     /tmp/ccXfcXxR.s:1036   .text.USBD_SetConfig:000000cc $d
+     /tmp/ccXfcXxR.s:2261   .bss.cfgidx.0:00000000 cfgidx.0
+     /tmp/ccXfcXxR.s:1041   .text.USBD_GetConfig:00000000 $t
+     /tmp/ccXfcXxR.s:1046   .text.USBD_GetConfig:00000000 USBD_GetConfig
+     /tmp/ccXfcXxR.s:1121   .text.USBD_GetStatus:00000000 $t
+     /tmp/ccXfcXxR.s:1126   .text.USBD_GetStatus:00000000 USBD_GetStatus
+     /tmp/ccXfcXxR.s:1197   .text.USBD_SetFeature:00000000 $t
+     /tmp/ccXfcXxR.s:1202   .text.USBD_SetFeature:00000000 USBD_SetFeature
+     /tmp/ccXfcXxR.s:1261   .text.USBD_ClrFeature:00000000 $t
+     /tmp/ccXfcXxR.s:1266   .text.USBD_ClrFeature:00000000 USBD_ClrFeature
+     /tmp/ccXfcXxR.s:1320   .text.USBD_StdDevReq:00000000 $t
+     /tmp/ccXfcXxR.s:1326   .text.USBD_StdDevReq:00000000 USBD_StdDevReq
+     /tmp/ccXfcXxR.s:1394   .text.USBD_StdDevReq:0000003a $d
+     /tmp/ccXfcXxR.s:1404   .text.USBD_StdDevReq:00000044 $t
+     /tmp/ccXfcXxR.s:1471   .text.USBD_StdItfReq:00000000 $t
+     /tmp/ccXfcXxR.s:1477   .text.USBD_StdItfReq:00000000 USBD_StdItfReq
+     /tmp/ccXfcXxR.s:1622   .text.USBD_StdEPReq:00000000 $t
+     /tmp/ccXfcXxR.s:1628   .text.USBD_StdEPReq:00000000 USBD_StdEPReq
+     /tmp/ccXfcXxR.s:2146   .text.USBD_GetString:00000000 $t
+     /tmp/ccXfcXxR.s:2152   .text.USBD_GetString:00000000 USBD_GetString
+     /tmp/ccXfcXxR.s:2262   .bss.cfgidx.0:00000000 $d
+     /tmp/ccXfcXxR.s:298    .text.USBD_GetDescriptor:0000002d $d
+     /tmp/ccXfcXxR.s:298    .text.USBD_GetDescriptor:0000002e $t
 
 UNDEFINED SYMBOLS
 USBD_LL_StallEP

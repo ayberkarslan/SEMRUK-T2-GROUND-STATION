@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccBbbZeb.s 			page 1
+ARM GAS  /tmp/cccQe34S.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
   28:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *          ===================================================================
   29:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *           This driver manages the "Universal Serial Bus Class Definitions for Communications De
   30:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *           Revision 1.2 November 16, 2007" and the sub-protocol specification of "Universal Seri
-ARM GAS  /tmp/ccBbbZeb.s 			page 2
+ARM GAS  /tmp/cccQe34S.s 			page 2
 
 
   31:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *           Communications Class Subclass Specification for PSTN Devices Revision 1.2 February 9,
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
   85:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @}
   86:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   */
   87:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
-ARM GAS  /tmp/ccBbbZeb.s 			page 3
+ARM GAS  /tmp/cccQe34S.s 			page 3
 
 
   88:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  142:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** {
  143:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USBD_CDC_Init,
  144:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USBD_CDC_DeInit,
-ARM GAS  /tmp/ccBbbZeb.s 			page 4
+ARM GAS  /tmp/cccQe34S.s 			page 4
 
 
  145:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USBD_CDC_Setup,
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  199:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  200:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   /* Header Functional Descriptor */
  201:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   0x05,                                       /* bLength: Endpoint Descriptor size */
-ARM GAS  /tmp/ccBbbZeb.s 			page 5
+ARM GAS  /tmp/cccQe34S.s 			page 5
 
 
  202:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   0x24,                                       /* bDescriptorType: CS_INTERFACE */
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  256:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  257:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   /* Endpoint IN Descriptor */
  258:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   0x07,                                       /* bLength: Endpoint Descriptor size */
-ARM GAS  /tmp/ccBbbZeb.s 			page 6
+ARM GAS  /tmp/cccQe34S.s 			page 6
 
 
  259:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USB_DESC_TYPE_ENDPOINT,                     /* bDescriptorType: Endpoint */
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  313:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  314:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     /* Open EP IN */
  315:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     (void)USBD_LL_OpenEP(pdev, CDCInEpAdd, USBD_EP_TYPE_BULK,
-ARM GAS  /tmp/ccBbbZeb.s 			page 7
+ARM GAS  /tmp/cccQe34S.s 			page 7
 
 
  316:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                          CDC_DATA_HS_IN_PACKET_SIZE);
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  370:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
  371:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   else
  372:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
-ARM GAS  /tmp/ccBbbZeb.s 			page 8
+ARM GAS  /tmp/cccQe34S.s 			page 8
 
 
  373:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     /* Prepare Out endpoint to receive next packet */
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  427:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *         Handle the CDC specific requests
  428:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @param  pdev: instance
  429:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @param  req: usb requests
-ARM GAS  /tmp/ccBbbZeb.s 			page 9
+ARM GAS  /tmp/cccQe34S.s 			page 9
 
 
  430:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @retval status
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  484:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****           {
  485:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****             USBD_CtlError(pdev, req);
  486:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****             ret = USBD_FAIL;
-ARM GAS  /tmp/ccBbbZeb.s 			page 10
+ARM GAS  /tmp/cccQe34S.s 			page 10
 
 
  487:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****           }
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  541:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   if (pdev->pClassDataCmsit[pdev->classId] == NULL)
  542:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  543:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     return (uint8_t)USBD_FAIL;
-ARM GAS  /tmp/ccBbbZeb.s 			page 11
+ARM GAS  /tmp/cccQe34S.s 			page 11
 
 
  544:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  598:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @brief  USBD_CDC_EP0_RxReady
  599:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   *         Handle EP0 Rx Ready event
  600:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @param  pdev: device instance
-ARM GAS  /tmp/ccBbbZeb.s 			page 12
+ARM GAS  /tmp/cccQe34S.s 			page 12
 
 
  601:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   * @retval status
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
   69              	.LVL3:
  615:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                      (uint8_t *)hcdc->data,
  616:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                      (uint16_t)hcdc->CmdLength);
-ARM GAS  /tmp/ccBbbZeb.s 			page 13
+ARM GAS  /tmp/cccQe34S.s 			page 13
 
 
  617:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     hcdc->CmdOpCode = 0xFFU;
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  641:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  642:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     pEpOutDesc->wMaxPacketSize = CDC_DATA_FS_MAX_PACKET_SIZE;
  643:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
-ARM GAS  /tmp/ccBbbZeb.s 			page 14
+ARM GAS  /tmp/cccQe34S.s 			page 14
 
 
  644:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  698:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  699:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     pEpCmdDesc->bInterval = CDC_FS_BINTERVAL;
  700:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
-ARM GAS  /tmp/ccBbbZeb.s 			page 15
+ARM GAS  /tmp/cccQe34S.s 			page 15
 
 
  701:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  129              	.LVL8:
  130              	.LFB146:
  692:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USBD_EpDescTypeDef *pEpCmdDesc = USBD_GetEpDesc(USBD_CDC_CfgDesc, CDC_CMD_EP);
-ARM GAS  /tmp/ccBbbZeb.s 			page 16
+ARM GAS  /tmp/cccQe34S.s 			page 16
 
 
  131              		.loc 1 692 1 is_stmt 1 view -0
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  697:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  175              		.loc 1 697 3 is_stmt 1 view .LVU39
  697:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
-ARM GAS  /tmp/ccBbbZeb.s 			page 17
+ARM GAS  /tmp/cccQe34S.s 			page 17
 
 
  176              		.loc 1 697 6 is_stmt 0 view .LVU40
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  714:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  215              		.loc 1 714 1 view .LVU56
  216              		.align	2
-ARM GAS  /tmp/ccBbbZeb.s 			page 18
+ARM GAS  /tmp/cccQe34S.s 			page 18
 
 
  217              	.L15:
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  265 0018 0446     		mov	r4, r0
  266              	.LVL25:
  633:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
-ARM GAS  /tmp/ccBbbZeb.s 			page 19
+ARM GAS  /tmp/cccQe34S.s 			page 19
 
 
  267              		.loc 1 633 3 is_stmt 1 view .LVU65
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  305 003c 4323     		movs	r3, #67
  306 003e 3B80     		strh	r3, [r7]	@ movhi
  651:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** }
-ARM GAS  /tmp/ccBbbZeb.s 			page 20
+ARM GAS  /tmp/cccQe34S.s 			page 20
 
 
  307              		.loc 1 651 3 is_stmt 1 view .LVU82
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  355 000e 0646     		mov	r6, r0
  356              	.LVL33:
  663:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   USBD_EpDescTypeDef *pEpInDesc = USBD_GetEpDesc(USBD_CDC_CfgDesc, CDC_IN_EP);
-ARM GAS  /tmp/ccBbbZeb.s 			page 21
+ARM GAS  /tmp/cccQe34S.s 			page 21
 
 
  357              		.loc 1 663 3 is_stmt 1 view .LVU91
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  678:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
  396              		.loc 1 678 5 is_stmt 1 view .LVU107
  678:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
-ARM GAS  /tmp/ccBbbZeb.s 			page 22
+ARM GAS  /tmp/cccQe34S.s 			page 22
 
 
  397              		.loc 1 678 31 is_stmt 0 view .LVU108
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  579:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  444              		.loc 1 579 86 is_stmt 0 view .LVU118
  445 0002 D0F8D432 		ldr	r3, [r0, #724]
-ARM GAS  /tmp/ccBbbZeb.s 			page 23
+ARM GAS  /tmp/cccQe34S.s 			page 23
 
 
  579:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  484              		.loc 1 583 12 view .LVU134
  485 0034 0320     		movs	r0, #3
  486              	.LVL47:
-ARM GAS  /tmp/ccBbbZeb.s 			page 24
+ARM GAS  /tmp/cccQe34S.s 			page 24
 
 
  583:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  548:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****       ((pdev->ep_in[epnum & 0xFU].total_length % hpcd->IN_ep[epnum & 0xFU].maxpacket) == 0U))
  530              		.loc 1 548 33 view .LVU148
  531 001a 03EB8302 		add	r2, r3, r3, lsl #2
-ARM GAS  /tmp/ccBbbZeb.s 			page 25
+ARM GAS  /tmp/cccQe34S.s 			page 25
 
 
  532 001e 00EB8202 		add	r2, r0, r2, lsl #2
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  563:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     }
  571              		.loc 1 563 8 view .LVU164
  572 0058 DCF80802 		ldr	r0, [ip, #520]
-ARM GAS  /tmp/ccBbbZeb.s 			page 26
+ARM GAS  /tmp/cccQe34S.s 			page 26
 
 
  573 005c 9847     		blx	r3
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  618              		.loc 1 434 1 is_stmt 1 view -0
  619              		.cfi_startproc
  620              		@ args = 0, pretend = 0, frame = 8
-ARM GAS  /tmp/ccBbbZeb.s 			page 27
+ARM GAS  /tmp/cccQe34S.s 			page 27
 
 
  621              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  446:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  661              		.loc 1 446 3 view .LVU190
  662 0024 11F06006 		ands	r6, r1, #96
-ARM GAS  /tmp/ccBbbZeb.s 			page 28
+ARM GAS  /tmp/cccQe34S.s 			page 28
 
 
  663 0028 31D0     		beq	.L46
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  701              	.L64:
  453:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                            (uint8_t *)hcdc->data,
  702              		.loc 1 453 11 is_stmt 1 view .LVU207
-ARM GAS  /tmp/ccBbbZeb.s 			page 29
+ARM GAS  /tmp/cccQe34S.s 			page 29
 
 
  453:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                            (uint8_t *)hcdc->data,
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  470:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                          (uint8_t *)req, 0U);
  744              		.loc 1 470 64 view .LVU221
  745 0082 9B68     		ldr	r3, [r3, #8]
-ARM GAS  /tmp/ccBbbZeb.s 			page 30
+ARM GAS  /tmp/cccQe34S.s 			page 30
 
 
  470:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                                                                          (uint8_t *)req, 0U);
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  790 00ac 2946     		mov	r1, r5
  791 00ae FFF7FEFF 		bl	USBD_CtlError
  792              	.LVL81:
-ARM GAS  /tmp/ccBbbZeb.s 			page 31
+ARM GAS  /tmp/cccQe34S.s 			page 31
 
 
  486:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****           }
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  833              	.L53:
  503:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****           {
  834              		.loc 1 503 11 is_stmt 1 view .LVU246
-ARM GAS  /tmp/ccBbbZeb.s 			page 32
+ARM GAS  /tmp/cccQe34S.s 			page 32
 
 
  503:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****           {
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  876              	.LFE140:
  878              		.section	.text.USBD_CDC_DeInit,"ax",%progbits
  879              		.align	1
-ARM GAS  /tmp/ccBbbZeb.s 			page 33
+ARM GAS  /tmp/cccQe34S.s 			page 33
 
 
  880              		.syntax unified
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  409:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   pdev->ep_in[CDCCmdEpAdd & 0xFU].is_used = 0U;
  922              		.loc 1 409 9 is_stmt 0 view .LVU273
  923 001c 8221     		movs	r1, #130
-ARM GAS  /tmp/ccBbbZeb.s 			page 34
+ARM GAS  /tmp/cccQe34S.s 			page 34
 
 
  924 001e 2046     		mov	r0, r4
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  961 0052 D4F8D432 		ldr	r3, [r4, #724]
  418:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     pdev->pClassData = NULL;
  962              		.loc 1 418 42 view .LVU291
-ARM GAS  /tmp/ccBbbZeb.s 			page 35
+ARM GAS  /tmp/cccQe34S.s 			page 35
 
 
  963 0056 B033     		adds	r3, r3, #176
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1007              	.LVL103:
  294:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
  1008              		.loc 1 294 3 is_stmt 1 view .LVU304
-ARM GAS  /tmp/ccBbbZeb.s 			page 36
+ARM GAS  /tmp/cccQe34S.s 			page 36
 
 
  294:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   {
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  321:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****                          CDC_DATA_HS_OUT_PACKET_SIZE);
  1047              		.loc 1 321 11 is_stmt 0 view .LVU321
  1048 0044 4FF40073 		mov	r3, #512
-ARM GAS  /tmp/ccBbbZeb.s 			page 37
+ARM GAS  /tmp/cccQe34S.s 			page 37
 
 
  1049 0048 0222     		movs	r2, #2
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1088 0080 9847     		blx	r3
  1089              	.LVL108:
  357:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   hcdc->RxState = 0U;
-ARM GAS  /tmp/ccBbbZeb.s 			page 38
+ARM GAS  /tmp/cccQe34S.s 			page 38
 
 
  1090              		.loc 1 357 3 is_stmt 1 view .LVU337
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1128              	.L75:
  297:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
  1129              		.loc 1 297 12 is_stmt 0 view .LVU354
-ARM GAS  /tmp/ccBbbZeb.s 			page 39
+ARM GAS  /tmp/cccQe34S.s 			page 39
 
 
  1130 00ae 0225     		movs	r5, #2
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1171              		.loc 1 378 10 view .LVU367
  1172 00e4 0025     		movs	r5, #0
  1173 00e6 DBE7     		b	.L72
-ARM GAS  /tmp/ccBbbZeb.s 			page 40
+ARM GAS  /tmp/cccQe34S.s 			page 40
 
 
  1174              		.cfi_endproc
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1211 0012 0320     		movs	r0, #3
  1212              	.LVL121:
  746:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** }
-ARM GAS  /tmp/ccBbbZeb.s 			page 41
+ARM GAS  /tmp/cccQe34S.s 			page 41
 
 
  1213              		.loc 1 746 1 view .LVU378
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  773:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  774:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   hcdc->TxBuffer = pbuff;
  1243              		.loc 1 774 3 is_stmt 1 view .LVU385
-ARM GAS  /tmp/ccBbbZeb.s 			page 42
+ARM GAS  /tmp/cccQe34S.s 			page 42
 
 
  1244              		.loc 1 774 18 is_stmt 0 view .LVU386
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1285 0006 50F82330 		ldr	r3, [r0, r3, lsl #2]
  1286              	.LVL128:
  789:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
-ARM GAS  /tmp/ccBbbZeb.s 			page 43
+ARM GAS  /tmp/cccQe34S.s 			page 43
 
 
  790:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   if (hcdc == NULL)
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  813:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** uint8_t USBD_CDC_TransmitPacket(USBD_HandleTypeDef *pdev)
  814:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** {
  1319              		.loc 1 814 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccBbbZeb.s 			page 44
+ARM GAS  /tmp/cccQe34S.s 			page 44
 
 
  1320              		.cfi_startproc
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  839:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     (void)USBD_LL_Transmit(pdev, CDCInEpAdd, hcdc->TxBuffer, hcdc->TxLength);
  840:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c **** 
  841:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****     ret = USBD_OK;
-ARM GAS  /tmp/ccBbbZeb.s 			page 45
+ARM GAS  /tmp/cccQe34S.s 			page 45
 
 
  842:Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c ****   }
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1388              		.thumb
  1389              		.thumb_func
  1391              	USBD_CDC_ReceivePacket:
-ARM GAS  /tmp/ccBbbZeb.s 			page 46
+ARM GAS  /tmp/cccQe34S.s 			page 46
 
 
  1392              	.LVL140:
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1421 0012 4FF40073 		mov	r3, #512
  1422 0016 D2F80422 		ldr	r2, [r2, #516]
  1423              	.LVL142:
-ARM GAS  /tmp/ccBbbZeb.s 			page 47
+ARM GAS  /tmp/cccQe34S.s 			page 47
 
 
  1424              		.loc 1 870 11 view .LVU444
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1460      05240100 
  1460      010424
  1461 001e 02020524 		.ascii	"\002\002\005$\006\000\001\007\005\202\003\010\000\020"
-ARM GAS  /tmp/ccBbbZeb.s 			page 48
+ARM GAS  /tmp/cccQe34S.s 			page 48
 
 
  1461      06000107 
@@ -2871,53 +2871,53 @@ ARM GAS  /tmp/ccBbbZeb.s 			page 1
  1503              		.file 13 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h"
  1504              		.file 14 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h"
  1505              		.file 15 "<built-in>"
-ARM GAS  /tmp/ccBbbZeb.s 			page 49
+ARM GAS  /tmp/cccQe34S.s 			page 49
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usbd_cdc.c
-     /tmp/ccBbbZeb.s:21     .text.USBD_CDC_EP0_RxReady:00000000 $t
-     /tmp/ccBbbZeb.s:26     .text.USBD_CDC_EP0_RxReady:00000000 USBD_CDC_EP0_RxReady
-     /tmp/ccBbbZeb.s:91     .text.USBD_CDC_GetDeviceQualifierDescriptor:00000000 $t
-     /tmp/ccBbbZeb.s:97     .text.USBD_CDC_GetDeviceQualifierDescriptor:00000000 USBD_CDC_GetDeviceQualifierDescriptor
-     /tmp/ccBbbZeb.s:118    .text.USBD_CDC_GetDeviceQualifierDescriptor:00000008 $d
-     /tmp/ccBbbZeb.s:1488   .data.USBD_CDC_DeviceQualifierDesc:00000000 USBD_CDC_DeviceQualifierDesc
-     /tmp/ccBbbZeb.s:123    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000000 $t
-     /tmp/ccBbbZeb.s:128    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000000 USBD_CDC_GetOtherSpeedCfgDesc
-     /tmp/ccBbbZeb.s:218    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000044 $d
-     /tmp/ccBbbZeb.s:1458   .data.USBD_CDC_CfgDesc:00000000 USBD_CDC_CfgDesc
-     /tmp/ccBbbZeb.s:223    .text.USBD_CDC_GetFSCfgDesc:00000000 $t
-     /tmp/ccBbbZeb.s:228    .text.USBD_CDC_GetFSCfgDesc:00000000 USBD_CDC_GetFSCfgDesc
-     /tmp/ccBbbZeb.s:318    .text.USBD_CDC_GetFSCfgDesc:00000044 $d
-     /tmp/ccBbbZeb.s:323    .text.USBD_CDC_GetHSCfgDesc:00000000 $t
-     /tmp/ccBbbZeb.s:328    .text.USBD_CDC_GetHSCfgDesc:00000000 USBD_CDC_GetHSCfgDesc
-     /tmp/ccBbbZeb.s:418    .text.USBD_CDC_GetHSCfgDesc:00000044 $d
-     /tmp/ccBbbZeb.s:423    .text.USBD_CDC_DataOut:00000000 $t
-     /tmp/ccBbbZeb.s:428    .text.USBD_CDC_DataOut:00000000 USBD_CDC_DataOut
-     /tmp/ccBbbZeb.s:493    .text.USBD_CDC_DataIn:00000000 $t
-     /tmp/ccBbbZeb.s:498    .text.USBD_CDC_DataIn:00000000 USBD_CDC_DataIn
-     /tmp/ccBbbZeb.s:610    .text.USBD_CDC_Setup:00000000 $t
-     /tmp/ccBbbZeb.s:615    .text.USBD_CDC_Setup:00000000 USBD_CDC_Setup
-     /tmp/ccBbbZeb.s:769    .text.USBD_CDC_Setup:00000098 $d
-     /tmp/ccBbbZeb.s:781    .text.USBD_CDC_Setup:000000a4 $t
-     /tmp/ccBbbZeb.s:879    .text.USBD_CDC_DeInit:00000000 $t
-     /tmp/ccBbbZeb.s:884    .text.USBD_CDC_DeInit:00000000 USBD_CDC_DeInit
-     /tmp/ccBbbZeb.s:978    .text.USBD_CDC_Init:00000000 $t
-     /tmp/ccBbbZeb.s:983    .text.USBD_CDC_Init:00000000 USBD_CDC_Init
-     /tmp/ccBbbZeb.s:1178   .text.USBD_CDC_RegisterInterface:00000000 $t
-     /tmp/ccBbbZeb.s:1184   .text.USBD_CDC_RegisterInterface:00000000 USBD_CDC_RegisterInterface
-     /tmp/ccBbbZeb.s:1219   .text.USBD_CDC_SetTxBuffer:00000000 $t
-     /tmp/ccBbbZeb.s:1225   .text.USBD_CDC_SetTxBuffer:00000000 USBD_CDC_SetTxBuffer
-     /tmp/ccBbbZeb.s:1266   .text.USBD_CDC_SetRxBuffer:00000000 $t
-     /tmp/ccBbbZeb.s:1272   .text.USBD_CDC_SetRxBuffer:00000000 USBD_CDC_SetRxBuffer
-     /tmp/ccBbbZeb.s:1310   .text.USBD_CDC_TransmitPacket:00000000 $t
-     /tmp/ccBbbZeb.s:1316   .text.USBD_CDC_TransmitPacket:00000000 USBD_CDC_TransmitPacket
-     /tmp/ccBbbZeb.s:1385   .text.USBD_CDC_ReceivePacket:00000000 $t
-     /tmp/ccBbbZeb.s:1391   .text.USBD_CDC_ReceivePacket:00000000 USBD_CDC_ReceivePacket
-     /tmp/ccBbbZeb.s:1455   .data.USBD_CDC_CfgDesc:00000000 $d
-     /tmp/ccBbbZeb.s:1469   .data.USBD_CDC:00000000 USBD_CDC
-     /tmp/ccBbbZeb.s:1466   .data.USBD_CDC:00000000 $d
-     /tmp/ccBbbZeb.s:1485   .data.USBD_CDC_DeviceQualifierDesc:00000000 $d
+     /tmp/cccQe34S.s:21     .text.USBD_CDC_EP0_RxReady:00000000 $t
+     /tmp/cccQe34S.s:26     .text.USBD_CDC_EP0_RxReady:00000000 USBD_CDC_EP0_RxReady
+     /tmp/cccQe34S.s:91     .text.USBD_CDC_GetDeviceQualifierDescriptor:00000000 $t
+     /tmp/cccQe34S.s:97     .text.USBD_CDC_GetDeviceQualifierDescriptor:00000000 USBD_CDC_GetDeviceQualifierDescriptor
+     /tmp/cccQe34S.s:118    .text.USBD_CDC_GetDeviceQualifierDescriptor:00000008 $d
+     /tmp/cccQe34S.s:1488   .data.USBD_CDC_DeviceQualifierDesc:00000000 USBD_CDC_DeviceQualifierDesc
+     /tmp/cccQe34S.s:123    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000000 $t
+     /tmp/cccQe34S.s:128    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000000 USBD_CDC_GetOtherSpeedCfgDesc
+     /tmp/cccQe34S.s:218    .text.USBD_CDC_GetOtherSpeedCfgDesc:00000044 $d
+     /tmp/cccQe34S.s:1458   .data.USBD_CDC_CfgDesc:00000000 USBD_CDC_CfgDesc
+     /tmp/cccQe34S.s:223    .text.USBD_CDC_GetFSCfgDesc:00000000 $t
+     /tmp/cccQe34S.s:228    .text.USBD_CDC_GetFSCfgDesc:00000000 USBD_CDC_GetFSCfgDesc
+     /tmp/cccQe34S.s:318    .text.USBD_CDC_GetFSCfgDesc:00000044 $d
+     /tmp/cccQe34S.s:323    .text.USBD_CDC_GetHSCfgDesc:00000000 $t
+     /tmp/cccQe34S.s:328    .text.USBD_CDC_GetHSCfgDesc:00000000 USBD_CDC_GetHSCfgDesc
+     /tmp/cccQe34S.s:418    .text.USBD_CDC_GetHSCfgDesc:00000044 $d
+     /tmp/cccQe34S.s:423    .text.USBD_CDC_DataOut:00000000 $t
+     /tmp/cccQe34S.s:428    .text.USBD_CDC_DataOut:00000000 USBD_CDC_DataOut
+     /tmp/cccQe34S.s:493    .text.USBD_CDC_DataIn:00000000 $t
+     /tmp/cccQe34S.s:498    .text.USBD_CDC_DataIn:00000000 USBD_CDC_DataIn
+     /tmp/cccQe34S.s:610    .text.USBD_CDC_Setup:00000000 $t
+     /tmp/cccQe34S.s:615    .text.USBD_CDC_Setup:00000000 USBD_CDC_Setup
+     /tmp/cccQe34S.s:769    .text.USBD_CDC_Setup:00000098 $d
+     /tmp/cccQe34S.s:781    .text.USBD_CDC_Setup:000000a4 $t
+     /tmp/cccQe34S.s:879    .text.USBD_CDC_DeInit:00000000 $t
+     /tmp/cccQe34S.s:884    .text.USBD_CDC_DeInit:00000000 USBD_CDC_DeInit
+     /tmp/cccQe34S.s:978    .text.USBD_CDC_Init:00000000 $t
+     /tmp/cccQe34S.s:983    .text.USBD_CDC_Init:00000000 USBD_CDC_Init
+     /tmp/cccQe34S.s:1178   .text.USBD_CDC_RegisterInterface:00000000 $t
+     /tmp/cccQe34S.s:1184   .text.USBD_CDC_RegisterInterface:00000000 USBD_CDC_RegisterInterface
+     /tmp/cccQe34S.s:1219   .text.USBD_CDC_SetTxBuffer:00000000 $t
+     /tmp/cccQe34S.s:1225   .text.USBD_CDC_SetTxBuffer:00000000 USBD_CDC_SetTxBuffer
+     /tmp/cccQe34S.s:1266   .text.USBD_CDC_SetRxBuffer:00000000 $t
+     /tmp/cccQe34S.s:1272   .text.USBD_CDC_SetRxBuffer:00000000 USBD_CDC_SetRxBuffer
+     /tmp/cccQe34S.s:1310   .text.USBD_CDC_TransmitPacket:00000000 $t
+     /tmp/cccQe34S.s:1316   .text.USBD_CDC_TransmitPacket:00000000 USBD_CDC_TransmitPacket
+     /tmp/cccQe34S.s:1385   .text.USBD_CDC_ReceivePacket:00000000 $t
+     /tmp/cccQe34S.s:1391   .text.USBD_CDC_ReceivePacket:00000000 USBD_CDC_ReceivePacket
+     /tmp/cccQe34S.s:1455   .data.USBD_CDC_CfgDesc:00000000 $d
+     /tmp/cccQe34S.s:1469   .data.USBD_CDC:00000000 USBD_CDC
+     /tmp/cccQe34S.s:1466   .data.USBD_CDC:00000000 $d
+     /tmp/cccQe34S.s:1485   .data.USBD_CDC_DeviceQualifierDesc:00000000 $d
 
 UNDEFINED SYMBOLS
 USBD_GetEpDesc
@@ -2931,7 +2931,7 @@ USBD_static_free
 USBD_static_malloc
 memset
 USBD_LL_OpenEP
-ARM GAS  /tmp/ccBbbZeb.s 			page 50
+ARM GAS  /tmp/cccQe34S.s 			page 50
 
 
 USBD_LL_PrepareReceive

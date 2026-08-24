@@ -67,7 +67,7 @@ osThreadId_t TelemetryTaskHandle;
 const osThreadAttr_t TelemetryTask_attributes = {
   .name = "TelemetryTask",
   .stack_size = 1024 * 4,
-  .priority = (osPriority_t) osPriorityNormal,
+  .priority = (osPriority_t) osPriorityAboveNormal7,
 };
 /* Definitions for EbyteTask */
 osThreadId_t EbyteTaskHandle;
@@ -206,7 +206,7 @@ void StartTelemetryTask(void *argument)
         if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET) 
         {
             uint8_t rxBuffer[56] = {0};
-            char usbBuffer[256] = {0};
+            char usbBuffer[1024] = {0};
 
             // spiden veriyi çekiyoruz 56bytelik
             if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 

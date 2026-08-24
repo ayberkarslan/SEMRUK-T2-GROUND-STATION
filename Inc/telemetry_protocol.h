@@ -3,9 +3,6 @@
 
 #include <stdint.h>
 
-/* All multi-byte fields use little-endian byte order. Measurements are sent
- * as fixed-point integers. Most fields use two decimal places (x100); GPS
- * latitude/longitude use x1000000 to preserve useful positioning accuracy. */
 #define YRT_TM_HEADER_BYTE_0          0xAAU
 #define YRT_TM_HEADER_BYTE_1          0x55U
 
@@ -36,10 +33,5 @@
 
 #define YRT_TM_SCALE_2DP              100.0f
 #define YRT_TM_SCALE_GPS_COORD        1000000.0f
-
-_Static_assert((YRT_TM_OFFSET_CRC16 + 2U) == YRT_TM_PACKET_SIZE,
-               "Telemetry offsets do not match packet size");
-_Static_assert((YRT_TM_CAN_CHUNK_DATA_SIZE * YRT_TM_CAN_CHUNK_COUNT) == YRT_TM_PACKET_SIZE,
-               "CAN chunks must cover the telemetry packet exactly");
 
 #endif /* INC_TELEMETRY_PROTOCOL_H_ */

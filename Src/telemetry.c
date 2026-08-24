@@ -114,10 +114,13 @@ bool Telemetry_ProcessPacket(const uint8_t* packet, char* usb_buffer) {
     live_tlc_data.gpsUtcTime = gpsUtcTime;
     live_tlc_data.crc = received_crc;
     live_tlc_data.crc_calc = calculated_crc; // gönderilenle hesaplananı kıyaslamak için
+    live_tlc_data.packet_counter++;
 
     if (received_crc != calculated_crc) {
+        sprintf(usb_buffer, "CRC ERR! Calc:%04X Recv:%04X B0:%02X B38:%02X B39:%02X B40:%02X B41:%02X B50:%02X\r\n", calculated_crc, received_crc, packet[0], packet[38], packet[39], packet[40], packet[41], packet[50]);
+       // return true;
         // şimdilik crc kapalı usbye basmak için
-        // return false; // crc hatalıysa usbye basmadan reddet
+        return false; // crc hatalıysa usbye basmadan reddet
     }
     
     // Tüm floatlar için nan ya da inf var mı kontrol ediyoruz göndermeyeceğiz

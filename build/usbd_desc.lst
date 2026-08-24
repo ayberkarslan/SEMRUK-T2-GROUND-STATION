@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccgas5sN.s 			page 1
+ARM GAS  /tmp/cceP0WNm.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
   27:Src/usbd_desc.c **** 
   28:Src/usbd_desc.c **** /* USER CODE END INCLUDE */
   29:Src/usbd_desc.c **** 
-ARM GAS  /tmp/ccgas5sN.s 			page 2
+ARM GAS  /tmp/cceP0WNm.s 			page 2
 
 
   30:Src/usbd_desc.c **** /* Private typedef -----------------------------------------------------------*/
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
   84:Src/usbd_desc.c **** 
   85:Src/usbd_desc.c **** /* USER CODE END 0 */
   86:Src/usbd_desc.c **** 
-ARM GAS  /tmp/ccgas5sN.s 			page 3
+ARM GAS  /tmp/cceP0WNm.s 			page 3
 
 
   87:Src/usbd_desc.c **** /** @defgroup USBD_DESC_Private_Macros USBD_DESC_Private_Macros
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  141:Src/usbd_desc.c **** , USBD_FS_ManufacturerStrDescriptor
  142:Src/usbd_desc.c **** , USBD_FS_ProductStrDescriptor
  143:Src/usbd_desc.c **** , USBD_FS_SerialStrDescriptor
-ARM GAS  /tmp/ccgas5sN.s 			page 4
+ARM GAS  /tmp/cceP0WNm.s 			page 4
 
 
  144:Src/usbd_desc.c **** , USBD_FS_ConfigStrDescriptor
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  198:Src/usbd_desc.c ****   USB_DEVICE_CAPABITY_TYPE,
  199:Src/usbd_desc.c ****   0x2,
  200:Src/usbd_desc.c ****   0x2,  /* LPM capability bit set*/
-ARM GAS  /tmp/ccgas5sN.s 			page 5
+ARM GAS  /tmp/cceP0WNm.s 			page 5
 
 
  201:Src/usbd_desc.c ****   0x0,
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  255:Src/usbd_desc.c ****   * @param  length : Pointer to data length variable
  256:Src/usbd_desc.c ****   * @retval Pointer to descriptor buffer
  257:Src/usbd_desc.c ****   */
-ARM GAS  /tmp/ccgas5sN.s 			page 6
+ARM GAS  /tmp/cceP0WNm.s 			page 6
 
 
  258:Src/usbd_desc.c **** uint8_t * USBD_FS_DeviceDescriptor(USBD_SpeedTypeDef speed, uint16_t *length)
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
   69              		.loc 1 274 3 view .LVU9
   70              		.loc 1 274 11 is_stmt 0 view .LVU10
   71 0000 0423     		movs	r3, #4
-ARM GAS  /tmp/ccgas5sN.s 			page 7
+ARM GAS  /tmp/cceP0WNm.s 			page 7
 
 
   72 0002 0B80     		strh	r3, [r1]	@ movhi
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  307:Src/usbd_desc.c ****   return USBD_StrDesc;
  308:Src/usbd_desc.c **** }
  309:Src/usbd_desc.c **** 
-ARM GAS  /tmp/ccgas5sN.s 			page 8
+ARM GAS  /tmp/cceP0WNm.s 			page 8
 
 
  310:Src/usbd_desc.c **** /**
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  364:Src/usbd_desc.c ****   }
  365:Src/usbd_desc.c ****   return USBD_StrDesc;
  366:Src/usbd_desc.c **** }
-ARM GAS  /tmp/ccgas5sN.s 			page 9
+ARM GAS  /tmp/cceP0WNm.s 			page 9
 
 
  367:Src/usbd_desc.c **** 
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  391:Src/usbd_desc.c ****   uint32_t deviceserial1;
  392:Src/usbd_desc.c ****   uint32_t deviceserial2;
  393:Src/usbd_desc.c **** 
-ARM GAS  /tmp/ccgas5sN.s 			page 10
+ARM GAS  /tmp/cceP0WNm.s 			page 10
 
 
  394:Src/usbd_desc.c ****   deviceserial0 = *(uint32_t *) DEVICE_ID1;
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  148              		.loc 1 426 43 is_stmt 0 view .LVU28
  149 000a 0CF1370C 		add	ip, ip, #55
  150              		.loc 1 426 21 view .LVU29
-ARM GAS  /tmp/ccgas5sN.s 			page 11
+ARM GAS  /tmp/cceP0WNm.s 			page 11
 
 
  151 000e 01F813C0 		strb	ip, [r1, r3, lsl #1]
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  189 0040 00BD     		pop	{pc}
  190              	.L18:
  191              	.LCFI1:
-ARM GAS  /tmp/ccgas5sN.s 			page 12
+ARM GAS  /tmp/cceP0WNm.s 			page 12
 
 
  192              		.cfi_def_cfa_offset 0
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  234 0012 7047     		bx	lr
  235              	.L26:
  389:Src/usbd_desc.c ****   uint32_t deviceserial0;
-ARM GAS  /tmp/ccgas5sN.s 			page 13
+ARM GAS  /tmp/cceP0WNm.s 			page 13
 
 
  236              		.loc 1 389 1 view .LVU61
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  285              	.LCFI3:
  286              		.cfi_def_cfa_offset 8
  287              		.cfi_offset 3, -8
-ARM GAS  /tmp/ccgas5sN.s 			page 14
+ARM GAS  /tmp/cceP0WNm.s 			page 14
 
 
  288              		.cfi_offset 14, -4
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  332 0002 0A46     		mov	r2, r1
  286:Src/usbd_desc.c ****   {
  333              		.loc 1 286 3 is_stmt 1 view .LVU77
-ARM GAS  /tmp/ccgas5sN.s 			page 15
+ARM GAS  /tmp/cceP0WNm.s 			page 15
 
 
  286:Src/usbd_desc.c ****   {
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  375              		.section	.text.USBD_FS_ManufacturerStrDescriptor,"ax",%progbits
  376              		.align	1
  377              		.global	USBD_FS_ManufacturerStrDescriptor
-ARM GAS  /tmp/ccgas5sN.s 			page 16
+ARM GAS  /tmp/cceP0WNm.s 			page 16
 
 
  378              		.syntax unified
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  424              		.align	1
  425              		.global	USBD_FS_ConfigStrDescriptor
  426              		.syntax unified
-ARM GAS  /tmp/ccgas5sN.s 			page 17
+ARM GAS  /tmp/cceP0WNm.s 			page 17
 
 
  427              		.thumb
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  470 0016 FFF7FEFF 		bl	USBD_GetString
  471              	.LVL40:
  344:Src/usbd_desc.c ****   }
-ARM GAS  /tmp/ccgas5sN.s 			page 18
+ARM GAS  /tmp/cceP0WNm.s 			page 18
 
 
  472              		.loc 1 344 5 view .LVU108
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  518              	.LVL44:
  519              	.L51:
  365:Src/usbd_desc.c **** }
-ARM GAS  /tmp/ccgas5sN.s 			page 19
+ARM GAS  /tmp/cceP0WNm.s 			page 19
 
 
  520              		.loc 1 365 3 is_stmt 1 view .LVU116
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  568              		.section	.data.USBD_FS_BOSDesc,"aw"
  569              		.align	2
  572              	USBD_FS_BOSDesc:
-ARM GAS  /tmp/ccgas5sN.s 			page 20
+ARM GAS  /tmp/cceP0WNm.s 			page 20
 
 
  573 0000 050F0C00 		.ascii	"\005\017\014\000\001\007\020\002\002\000\000\000"
@@ -1172,56 +1172,56 @@ ARM GAS  /tmp/ccgas5sN.s 			page 1
  600              		.file 4 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h"
  601              		.file 5 "Inc/usbd_desc.h"
  602              		.file 6 "Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h"
-ARM GAS  /tmp/ccgas5sN.s 			page 21
+ARM GAS  /tmp/cceP0WNm.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usbd_desc.c
-     /tmp/ccgas5sN.s:21     .text.USBD_FS_DeviceDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:27     .text.USBD_FS_DeviceDescriptor:00000000 USBD_FS_DeviceDescriptor
-     /tmp/ccgas5sN.s:49     .text.USBD_FS_DeviceDescriptor:00000008 $d
-     /tmp/ccgas5sN.s:579    .data.USBD_FS_DeviceDesc:00000000 USBD_FS_DeviceDesc
-     /tmp/ccgas5sN.s:54     .text.USBD_FS_LangIDStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:60     .text.USBD_FS_LangIDStrDescriptor:00000000 USBD_FS_LangIDStrDescriptor
-     /tmp/ccgas5sN.s:82     .text.USBD_FS_LangIDStrDescriptor:00000008 $d
-     /tmp/ccgas5sN.s:565    .data.USBD_LangIDDesc:00000000 USBD_LangIDDesc
-     /tmp/ccgas5sN.s:87     .text.USBD_FS_USR_BOSDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:93     .text.USBD_FS_USR_BOSDescriptor:00000000 USBD_FS_USR_BOSDescriptor
-     /tmp/ccgas5sN.s:115    .text.USBD_FS_USR_BOSDescriptor:00000008 $d
-     /tmp/ccgas5sN.s:572    .data.USBD_FS_BOSDesc:00000000 USBD_FS_BOSDesc
-     /tmp/ccgas5sN.s:120    .text.IntToUnicode:00000000 $t
-     /tmp/ccgas5sN.s:125    .text.IntToUnicode:00000000 IntToUnicode
-     /tmp/ccgas5sN.s:200    .text.Get_SerialNum:00000000 $t
-     /tmp/ccgas5sN.s:205    .text.Get_SerialNum:00000000 Get_SerialNum
-     /tmp/ccgas5sN.s:264    .text.Get_SerialNum:00000030 $d
-     /tmp/ccgas5sN.s:550    .data.USBD_StringSerial:00000000 USBD_StringSerial
-     /tmp/ccgas5sN.s:270    .text.USBD_FS_SerialStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:276    .text.USBD_FS_SerialStrDescriptor:00000000 USBD_FS_SerialStrDescriptor
-     /tmp/ccgas5sN.s:304    .text.USBD_FS_SerialStrDescriptor:00000010 $d
-     /tmp/ccgas5sN.s:309    .rodata.USBD_FS_ProductStrDescriptor.str1.4:00000000 $d
-     /tmp/ccgas5sN.s:313    .text.USBD_FS_ProductStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:319    .text.USBD_FS_ProductStrDescriptor:00000000 USBD_FS_ProductStrDescriptor
-     /tmp/ccgas5sN.s:366    .text.USBD_FS_ProductStrDescriptor:0000001c $d
-     /tmp/ccgas5sN.s:558    .bss.USBD_StrDesc:00000000 USBD_StrDesc
-     /tmp/ccgas5sN.s:372    .rodata.USBD_FS_ManufacturerStrDescriptor.str1.4:00000000 $d
-     /tmp/ccgas5sN.s:376    .text.USBD_FS_ManufacturerStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:382    .text.USBD_FS_ManufacturerStrDescriptor:00000000 USBD_FS_ManufacturerStrDescriptor
-     /tmp/ccgas5sN.s:414    .text.USBD_FS_ManufacturerStrDescriptor:00000014 $d
-     /tmp/ccgas5sN.s:420    .rodata.USBD_FS_ConfigStrDescriptor.str1.4:00000000 $d
-     /tmp/ccgas5sN.s:424    .text.USBD_FS_ConfigStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:430    .text.USBD_FS_ConfigStrDescriptor:00000000 USBD_FS_ConfigStrDescriptor
-     /tmp/ccgas5sN.s:477    .text.USBD_FS_ConfigStrDescriptor:0000001c $d
-     /tmp/ccgas5sN.s:483    .rodata.USBD_FS_InterfaceStrDescriptor.str1.4:00000000 $d
-     /tmp/ccgas5sN.s:487    .text.USBD_FS_InterfaceStrDescriptor:00000000 $t
-     /tmp/ccgas5sN.s:493    .text.USBD_FS_InterfaceStrDescriptor:00000000 USBD_FS_InterfaceStrDescriptor
-     /tmp/ccgas5sN.s:540    .text.USBD_FS_InterfaceStrDescriptor:0000001c $d
-     /tmp/ccgas5sN.s:547    .data.USBD_StringSerial:00000000 $d
-     /tmp/ccgas5sN.s:555    .bss.USBD_StrDesc:00000000 $d
-     /tmp/ccgas5sN.s:562    .data.USBD_LangIDDesc:00000000 $d
-     /tmp/ccgas5sN.s:569    .data.USBD_FS_BOSDesc:00000000 $d
-     /tmp/ccgas5sN.s:576    .data.USBD_FS_DeviceDesc:00000000 $d
-     /tmp/ccgas5sN.s:587    .data.FS_Desc:00000000 FS_Desc
-     /tmp/ccgas5sN.s:584    .data.FS_Desc:00000000 $d
+     /tmp/cceP0WNm.s:21     .text.USBD_FS_DeviceDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:27     .text.USBD_FS_DeviceDescriptor:00000000 USBD_FS_DeviceDescriptor
+     /tmp/cceP0WNm.s:49     .text.USBD_FS_DeviceDescriptor:00000008 $d
+     /tmp/cceP0WNm.s:579    .data.USBD_FS_DeviceDesc:00000000 USBD_FS_DeviceDesc
+     /tmp/cceP0WNm.s:54     .text.USBD_FS_LangIDStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:60     .text.USBD_FS_LangIDStrDescriptor:00000000 USBD_FS_LangIDStrDescriptor
+     /tmp/cceP0WNm.s:82     .text.USBD_FS_LangIDStrDescriptor:00000008 $d
+     /tmp/cceP0WNm.s:565    .data.USBD_LangIDDesc:00000000 USBD_LangIDDesc
+     /tmp/cceP0WNm.s:87     .text.USBD_FS_USR_BOSDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:93     .text.USBD_FS_USR_BOSDescriptor:00000000 USBD_FS_USR_BOSDescriptor
+     /tmp/cceP0WNm.s:115    .text.USBD_FS_USR_BOSDescriptor:00000008 $d
+     /tmp/cceP0WNm.s:572    .data.USBD_FS_BOSDesc:00000000 USBD_FS_BOSDesc
+     /tmp/cceP0WNm.s:120    .text.IntToUnicode:00000000 $t
+     /tmp/cceP0WNm.s:125    .text.IntToUnicode:00000000 IntToUnicode
+     /tmp/cceP0WNm.s:200    .text.Get_SerialNum:00000000 $t
+     /tmp/cceP0WNm.s:205    .text.Get_SerialNum:00000000 Get_SerialNum
+     /tmp/cceP0WNm.s:264    .text.Get_SerialNum:00000030 $d
+     /tmp/cceP0WNm.s:550    .data.USBD_StringSerial:00000000 USBD_StringSerial
+     /tmp/cceP0WNm.s:270    .text.USBD_FS_SerialStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:276    .text.USBD_FS_SerialStrDescriptor:00000000 USBD_FS_SerialStrDescriptor
+     /tmp/cceP0WNm.s:304    .text.USBD_FS_SerialStrDescriptor:00000010 $d
+     /tmp/cceP0WNm.s:309    .rodata.USBD_FS_ProductStrDescriptor.str1.4:00000000 $d
+     /tmp/cceP0WNm.s:313    .text.USBD_FS_ProductStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:319    .text.USBD_FS_ProductStrDescriptor:00000000 USBD_FS_ProductStrDescriptor
+     /tmp/cceP0WNm.s:366    .text.USBD_FS_ProductStrDescriptor:0000001c $d
+     /tmp/cceP0WNm.s:558    .bss.USBD_StrDesc:00000000 USBD_StrDesc
+     /tmp/cceP0WNm.s:372    .rodata.USBD_FS_ManufacturerStrDescriptor.str1.4:00000000 $d
+     /tmp/cceP0WNm.s:376    .text.USBD_FS_ManufacturerStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:382    .text.USBD_FS_ManufacturerStrDescriptor:00000000 USBD_FS_ManufacturerStrDescriptor
+     /tmp/cceP0WNm.s:414    .text.USBD_FS_ManufacturerStrDescriptor:00000014 $d
+     /tmp/cceP0WNm.s:420    .rodata.USBD_FS_ConfigStrDescriptor.str1.4:00000000 $d
+     /tmp/cceP0WNm.s:424    .text.USBD_FS_ConfigStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:430    .text.USBD_FS_ConfigStrDescriptor:00000000 USBD_FS_ConfigStrDescriptor
+     /tmp/cceP0WNm.s:477    .text.USBD_FS_ConfigStrDescriptor:0000001c $d
+     /tmp/cceP0WNm.s:483    .rodata.USBD_FS_InterfaceStrDescriptor.str1.4:00000000 $d
+     /tmp/cceP0WNm.s:487    .text.USBD_FS_InterfaceStrDescriptor:00000000 $t
+     /tmp/cceP0WNm.s:493    .text.USBD_FS_InterfaceStrDescriptor:00000000 USBD_FS_InterfaceStrDescriptor
+     /tmp/cceP0WNm.s:540    .text.USBD_FS_InterfaceStrDescriptor:0000001c $d
+     /tmp/cceP0WNm.s:547    .data.USBD_StringSerial:00000000 $d
+     /tmp/cceP0WNm.s:555    .bss.USBD_StrDesc:00000000 $d
+     /tmp/cceP0WNm.s:562    .data.USBD_LangIDDesc:00000000 $d
+     /tmp/cceP0WNm.s:569    .data.USBD_FS_BOSDesc:00000000 $d
+     /tmp/cceP0WNm.s:576    .data.USBD_FS_DeviceDesc:00000000 $d
+     /tmp/cceP0WNm.s:587    .data.FS_Desc:00000000 FS_Desc
+     /tmp/cceP0WNm.s:584    .data.FS_Desc:00000000 $d
 
 UNDEFINED SYMBOLS
 USBD_GetString

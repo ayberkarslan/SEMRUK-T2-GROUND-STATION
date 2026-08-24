@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccMftWZC.s 			page 1
+ARM GAS  /tmp/ccKXYU97.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
   14:Src/def.c     ****         // yoksa varsayılanlar
   15:Src/def.c     ****         sysConfig.ebyte_address = 0x0000;
   43              		.loc 1 15 9 is_stmt 1 view .LVU5
-ARM GAS  /tmp/ccMftWZC.s 			page 2
+ARM GAS  /tmp/ccKXYU97.s 			page 2
 
 
   44              		.loc 1 15 33 is_stmt 0 view .LVU6
@@ -90,12 +90,12 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
   65              		.loc 1 20 31 is_stmt 0 view .LVU16
   66 0022 9A71     		strb	r2, [r3, #6]
   21:Src/def.c     ****         
-  22:Src/def.c     ****         sysConfig.lora_frequency = 433; // Doğrudan 433 MHz
+  22:Src/def.c     ****         sysConfig.lora_frequency = 440; // 433 MHz
   67              		.loc 1 22 9 is_stmt 1 view .LVU17
   68              		.loc 1 22 34 is_stmt 0 view .LVU18
-  69 0024 40F2B112 		movw	r2, #433
+  69 0024 4FF4DC72 		mov	r2, #440
   70 0028 9A60     		str	r2, [r3, #8]
-  23:Src/def.c     ****         sysConfig.lora_spreading_factor = 7;
+  23:Src/def.c     ****         sysConfig.lora_spreading_factor = SF_7;
   71              		.loc 1 23 9 is_stmt 1 view .LVU19
   72              		.loc 1 23 41 is_stmt 0 view .LVU20
   73 002a 0722     		movs	r2, #7
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
   86              		.loc 1 27 9 is_stmt 1 view .LVU27
   87              		.loc 1 27 32 is_stmt 0 view .LVU28
   88 0038 094A     		ldr	r2, .L9+4
-ARM GAS  /tmp/ccMftWZC.s 			page 3
+ARM GAS  /tmp/ccKXYU97.s 			page 3
 
 
   89 003a 1A61     		str	r2, [r3, #16]
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
  138              	.LVL1:
   33:Src/def.c     ****     FLASH_EraseInitTypeDef eraseStruct;
  139              		.loc 1 33 5 view .LVU34
-ARM GAS  /tmp/ccMftWZC.s 			page 4
+ARM GAS  /tmp/ccKXYU97.s 			page 4
 
 
   34:Src/def.c     ****     uint32_t sectorError;
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
  178 0030 0023     		movs	r3, #0
  179 0032 8900     		lsls	r1, r1, #2
  180 0034 0220     		movs	r0, #2
-ARM GAS  /tmp/ccMftWZC.s 			page 5
+ARM GAS  /tmp/ccKXYU97.s 			page 5
 
 
  181 0036 FFF7FEFF 		bl	HAL_FLASH_Program
@@ -292,19 +292,19 @@ ARM GAS  /tmp/ccMftWZC.s 			page 1
  222              		.file 6 "Inc/def.h"
  223              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h"
  224              		.file 8 "/usr/arm-none-eabi/include/string.h"
-ARM GAS  /tmp/ccMftWZC.s 			page 6
+ARM GAS  /tmp/ccKXYU97.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 def.c
-     /tmp/ccMftWZC.s:21     .text.Config_Init:00000000 $t
-     /tmp/ccMftWZC.s:27     .text.Config_Init:00000000 Config_Init
-     /tmp/ccMftWZC.s:109    .text.Config_Init:0000005c $d
-     /tmp/ccMftWZC.s:214    .bss.sysConfig:00000000 sysConfig
-     /tmp/ccMftWZC.s:116    .text.Config_Save:00000000 $t
-     /tmp/ccMftWZC.s:122    .text.Config_Save:00000000 Config_Save
-     /tmp/ccMftWZC.s:205    .text.Config_Save:00000048 $d
-     /tmp/ccMftWZC.s:211    .bss.sysConfig:00000000 $d
+     /tmp/ccKXYU97.s:21     .text.Config_Init:00000000 $t
+     /tmp/ccKXYU97.s:27     .text.Config_Init:00000000 Config_Init
+     /tmp/ccKXYU97.s:109    .text.Config_Init:0000005c $d
+     /tmp/ccKXYU97.s:214    .bss.sysConfig:00000000 sysConfig
+     /tmp/ccKXYU97.s:116    .text.Config_Save:00000000 $t
+     /tmp/ccKXYU97.s:122    .text.Config_Save:00000000 Config_Save
+     /tmp/ccKXYU97.s:205    .text.Config_Save:00000048 $d
+     /tmp/ccKXYU97.s:211    .bss.sysConfig:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_FLASH_Unlock

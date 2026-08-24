@@ -1,5 +1,6 @@
-build/telemetry.o: Src/telemetry.c Inc/telemetry.h Inc/yrt_api.h \
- Inc/yrt_def.h Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
+build/telemetry.o: Src/telemetry.c Inc/telemetry.h \
+ Inc/telemetry_protocol.h Inc/yrt_api.h Inc/yrt_def.h \
+ Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  Inc/stm32f4xx_hal_conf.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h \
@@ -32,6 +33,7 @@ build/telemetry.o: Src/telemetry.c Inc/telemetry.h Inc/yrt_api.h \
  Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h Inc/LoRa.h \
  Inc/main.h Inc/spi.h Inc/crc.h Inc/yrt_def.h
 Inc/telemetry.h:
+Inc/telemetry_protocol.h:
 Inc/yrt_api.h:
 Inc/yrt_def.h:
 Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
