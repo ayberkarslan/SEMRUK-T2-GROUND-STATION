@@ -202,8 +202,8 @@ void StartTelemetryTask(void *argument)
   for(;;)
   {
 
-        // PC4 high olduysa veri gelmiştir
-        if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET) 
+        // PC4 pini veya doğrudan SPI üzerinden bayrak sorgulama:
+        if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET || (LoRa_read(&myLoRa, RegIrqFlags) & 0x40) != 0) 
         {
             uint8_t rxBuffer[56] = {0};
             char usbBuffer[1024] = {0};
@@ -222,7 +222,6 @@ void StartTelemetryTask(void *argument)
                 }
                 else
                 {
-              
                     char errMsg[] = "hata: crc uyusmuyor ya da nan inf veri var\n";
                     osMutexAcquire(usbMutexHandle, osWaitForever);
                     CDC_Transmit_FS((uint8_t*)errMsg, strlen(errMsg));

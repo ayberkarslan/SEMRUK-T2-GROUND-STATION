@@ -5,27 +5,20 @@
 SystemConfig_t sysConfig;
 
 void Config_Init(void) {
-    SystemConfig_t* flashConfig = (SystemConfig_t*)CONFIG_FLASH_ADDRESS;
+    // Roket ile birebir eşleşen sabit konfigürasyon (Flash kontrolü yok):
+    sysConfig.ebyte_address = 0x0000;
+    sysConfig.ebyte_net_id = 0x00;
+    sysConfig.ebyte_channel = 0x0F;
+    sysConfig.ebyte_baud_rate = 0x03; 
+    sysConfig.ebyte_air_data_rate = 0x02; 
+    sysConfig.ebyte_power = 0x00; 
     
-    // flashta magic number flagı varsa veriyi flashtan çekiyoruz
-    if (flashConfig->magic_number == FLASH_FLAG) {
-        memcpy(&sysConfig, flashConfig, sizeof(SystemConfig_t));
-    } else {
-        // yoksa varsayılanlar
-        sysConfig.ebyte_address = 0x0000;
-        sysConfig.ebyte_net_id = 0x00;
-        sysConfig.ebyte_channel = 0x0F;
-        sysConfig.ebyte_baud_rate = 0x03; 
-        sysConfig.ebyte_air_data_rate = 0x02; 
-        sysConfig.ebyte_power = 0x00; 
-        
-        sysConfig.lora_frequency = 440; // 433 MHz
-        sysConfig.lora_spreading_factor = SF_7;
-        sysConfig.lora_bandwidth = 7;         // 125KHz
-        sysConfig.lora_coding_rate = 1; 
-        sysConfig.lora_power = POWER_17db; 
-        sysConfig.magic_number = FLASH_FLAG;
-    }
+    sysConfig.lora_frequency = 440;       // 440 MHz (Roket Flash ile tam uyumlu)
+    sysConfig.lora_spreading_factor = SF_7;
+    sysConfig.lora_bandwidth = 7;         // 125KHz
+    sysConfig.lora_coding_rate = 1;       // CR_4_7
+    sysConfig.lora_power = POWER_17db; 
+    sysConfig.magic_number = FLASH_FLAG;
 }
 
 void Config_Save(void) {

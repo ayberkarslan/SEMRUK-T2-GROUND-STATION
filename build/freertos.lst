@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cco67c52.s 			page 1
+ARM GAS  /tmp/ccplqNf2.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
   27:Src/freertos.c **** /* USER CODE BEGIN Includes */
   28:Src/freertos.c ****     #include "def.h"
   29:Src/freertos.c ****     #include "telemetry.h"
-ARM GAS  /tmp/cco67c52.s 			page 2
+ARM GAS  /tmp/ccplqNf2.s 			page 2
 
 
   30:Src/freertos.c ****     #include "yrt_api.h"
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
   84:Src/freertos.c **** 
   85:Src/freertos.c **** /* Private function prototypes -----------------------------------------------*/
   86:Src/freertos.c **** /* USER CODE BEGIN FunctionPrototypes */
-ARM GAS  /tmp/cco67c52.s 			page 3
+ARM GAS  /tmp/ccplqNf2.s 			page 3
 
 
   87:Src/freertos.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  141:Src/freertos.c ****   /* add events, ... */
  142:Src/freertos.c ****   /* USER CODE END RTOS_EVENTS */
  143:Src/freertos.c **** 
-ARM GAS  /tmp/cco67c52.s 			page 4
+ARM GAS  /tmp/ccplqNf2.s 			page 4
 
 
  144:Src/freertos.c **** }
@@ -226,22 +226,22 @@ ARM GAS  /tmp/cco67c52.s 			page 1
   53              	.LFE143:
   55              		.section	.rodata.StartTelemetryTask.str1.4,"aMS",%progbits,1
   56              		.align	2
-  57              	.LC0:
-  58 0000 68617461 		.ascii	"hata: crc uyusmuyor ya da nan inf veri var\012\000"
-  58      3A206372 
-  58      63207579 
-  58      75736D75 
-  58      796F7220 
+  57              	.LC1:
+  58 0000 75736220 		.ascii	"usb aktif ama loradan veri yok\012\000"
+  58      616B7469 
+  58      6620616D 
+  58      61206C6F 
+  58      72616461 
   59              		.align	2
-  60              	.LC1:
-  61 002c 75736220 		.ascii	"usb aktif ama loradan veri yok\012\000"
-  61      616B7469 
-  61      6620616D 
-  61      61206C6F 
-ARM GAS  /tmp/cco67c52.s 			page 5
+  60              	.LC0:
+  61 0020 68617461 		.ascii	"hata: crc uyusmuyor ya da nan inf veri var\012\000"
+  61      3A206372 
+  61      63207579 
+  61      75736D75 
+ARM GAS  /tmp/ccplqNf2.s 			page 5
 
 
-  61      72616461 
+  61      796F7220 
   62              		.section	.text.StartTelemetryTask,"ax",%progbits
   63              		.align	1
   64              		.global	StartTelemetryTask
@@ -291,17 +291,17 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  180:Src/freertos.c ****       rfm98_dev.hspi = &hspi1;
   91              		.loc 1 180 7 view .LVU10
   92              		.loc 1 180 22 is_stmt 0 view .LVU11
-  93 000a 574B     		ldr	r3, .L14
+  93 000a 5A4B     		ldr	r3, .L14
   94 000c CDF86834 		str	r3, [sp, #1128]
  181:Src/freertos.c ****       
  182:Src/freertos.c ****       
  183:Src/freertos.c ****       rfm98_dev.nss_port = SPI1_NSS_GPIO_Port;
   95              		.loc 1 183 7 is_stmt 1 view .LVU12
   96              		.loc 1 183 26 is_stmt 0 view .LVU13
-ARM GAS  /tmp/cco67c52.s 			page 6
+ARM GAS  /tmp/ccplqNf2.s 			page 6
 
 
-  97 0010 564B     		ldr	r3, .L14+4
+  97 0010 594B     		ldr	r3, .L14+4
   98 0012 CDF86C34 		str	r3, [sp, #1132]
  184:Src/freertos.c ****       rfm98_dev.nss_pin = SPI1_NSS_Pin;
   99              		.loc 1 184 7 is_stmt 1 view .LVU14
@@ -311,7 +311,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  185:Src/freertos.c ****       rfm98_dev.rst_port = RESET_RFM98W_GPIO_Port;
  103              		.loc 1 185 7 is_stmt 1 view .LVU16
  104              		.loc 1 185 26 is_stmt 0 view .LVU17
- 105 001c 544A     		ldr	r2, .L14+8
+ 105 001c 574A     		ldr	r2, .L14+8
  106 001e CDF88424 		str	r2, [sp, #1156]
  186:Src/freertos.c ****       rfm98_dev.rst_pin = RESET_RFM98W_Pin;
  107              		.loc 1 186 7 is_stmt 1 view .LVU18
@@ -321,7 +321,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  187:Src/freertos.c ****       rfm98_dev.dio0_port = GPIOC; 
  111              		.loc 1 187 7 is_stmt 1 view .LVU20
  112              		.loc 1 187 27 is_stmt 0 view .LVU21
- 113 0028 524A     		ldr	r2, .L14+12
+ 113 0028 554A     		ldr	r2, .L14+12
  114 002a CDF87424 		str	r2, [sp, #1140]
  188:Src/freertos.c ****       rfm98_dev.dio0_pin = GPIO_PIN_4;
  115              		.loc 1 188 7 is_stmt 1 view .LVU22
@@ -332,7 +332,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  191:Src/freertos.c ****       rfm98_dev.frequency = (float)sysConfig.lora_frequency;
  118              		.loc 1 191 7 is_stmt 1 view .LVU24
  119              		.loc 1 191 45 is_stmt 0 view .LVU25
- 120 0032 514B     		ldr	r3, .L14+16
+ 120 0032 544B     		ldr	r3, .L14+16
  121              		.loc 1 191 29 view .LVU26
  122 0034 D3ED027A 		vldr.32	s15, [r3, #8]	@ int
  123 0038 F8EE677A 		vcvt.f32.u32	s15, s15
@@ -358,7 +358,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  140              		.loc 1 194 23 view .LVU36
  141 0052 8DF89334 		strb	r3, [sp, #1171]
  195:Src/freertos.c ****       rfm98_dev.mode = YRT_TM_MODE_RX; //dinleme modu alıyoruz
-ARM GAS  /tmp/cco67c52.s 			page 7
+ARM GAS  /tmp/ccplqNf2.s 			page 7
 
 
  142              		.loc 1 195 7 is_stmt 1 view .LVU37
@@ -384,16 +384,16 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  157 006e FFF7FEFF 		bl	osKernelGetTickCount
  158              	.LVL7:
  159 0072 0446     		mov	r4, r0
- 160 0074 6BE0     		b	.L10
+ 160 0074 37E0     		b	.L11
  161              	.LVL8:
- 162              	.L12:
+ 162              	.L5:
  163              	.LBB2:
  201:Src/freertos.c ****   /* Infinite loop */
  202:Src/freertos.c ****   for(;;)
  203:Src/freertos.c ****   {
  204:Src/freertos.c **** 
- 205:Src/freertos.c ****         // PC4 high olduysa veri gelmiştir
- 206:Src/freertos.c ****         if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET) 
+ 205:Src/freertos.c ****         // PC4 pini veya doğrudan SPI üzerinden bayrak sorgulama:
+ 206:Src/freertos.c ****         if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_4) == GPIO_PIN_SET || (LoRa_read(&myLoRa, RegIrqFlags)
  207:Src/freertos.c ****         {
  208:Src/freertos.c ****             uint8_t rxBuffer[56] = {0};
  164              		.loc 1 208 13 is_stmt 1 view .LVU43
@@ -418,7 +418,7 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  212:Src/freertos.c ****             if (YRT_RFM98_ReceivePacket(rxBuffer, 56) == YRT_OK) 
  180              		.loc 1 212 13 is_stmt 1 view .LVU47
  181              		.loc 1 212 17 is_stmt 0 view .LVU48
-ARM GAS  /tmp/cco67c52.s 			page 8
+ARM GAS  /tmp/ccplqNf2.s 			page 8
 
 
  182 0090 3146     		mov	r1, r6
@@ -426,835 +426,853 @@ ARM GAS  /tmp/cco67c52.s 			page 1
  184 0094 FFF7FEFF 		bl	YRT_RFM98_ReceivePacket
  185              	.LVL11:
  186              		.loc 1 212 16 discriminator 1 view .LVU49
- 187 0098 0028     		cmp	r0, #0
- 188 009a 5ED1     		bne	.L5
+ 187 0098 98B3     		cbz	r0, .L13
+ 188              	.LVL12:
+ 189              	.L6:
+ 190              		.loc 1 212 16 discriminator 1 view .LVU50
+ 191              	.LBE2:
  213:Src/freertos.c ****             {
  214:Src/freertos.c ****                 // verileri alıp crc hesaplayacak ve usbBuffer içine ascii olarak yazacak
  215:Src/freertos.c ****                 if (Telemetry_ProcessPacket(rxBuffer, usbBuffer)) 
- 189              		.loc 1 215 17 is_stmt 1 view .LVU50
- 190              		.loc 1 215 21 is_stmt 0 view .LVU51
- 191 009c 1AA9     		add	r1, sp, #104
- 192 009e 2846     		mov	r0, r5
- 193 00a0 FFF7FEFF 		bl	Telemetry_ProcessPacket
- 194              	.LVL12:
- 195              		.loc 1 215 20 discriminator 1 view .LVU52
- 196 00a4 B8B1     		cbz	r0, .L7
  216:Src/freertos.c ****                 {
  217:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
- 197              		.loc 1 217 21 is_stmt 1 view .LVU53
- 198 00a6 354C     		ldr	r4, .L14+20
- 199              	.LVL13:
- 200              		.loc 1 217 21 is_stmt 0 view .LVU54
- 201 00a8 4FF0FF31 		mov	r1, #-1
- 202 00ac 2068     		ldr	r0, [r4]
- 203 00ae FFF7FEFF 		bl	osMutexAcquire
- 204              	.LVL14:
  218:Src/freertos.c ****                     // usbyte ascii string'i fırlat
  219:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)usbBuffer, strlen(usbBuffer));
- 205              		.loc 1 219 21 is_stmt 1 view .LVU55
- 206              		.loc 1 219 58 is_stmt 0 view .LVU56
- 207 00b2 1AAD     		add	r5, sp, #104
- 208 00b4 2846     		mov	r0, r5
- 209 00b6 FFF7FEFF 		bl	strlen
- 210              	.LVL15:
- 211              		.loc 1 219 21 discriminator 1 view .LVU57
- 212 00ba 81B2     		uxth	r1, r0
- 213 00bc 2846     		mov	r0, r5
- 214 00be FFF7FEFF 		bl	CDC_Transmit_FS
- 215              	.LVL16:
  220:Src/freertos.c ****                     osDelay(1);
- 216              		.loc 1 220 21 is_stmt 1 view .LVU58
- 217 00c2 0120     		movs	r0, #1
- 218 00c4 FFF7FEFF 		bl	osDelay
- 219              	.LVL17:
  221:Src/freertos.c ****                     osMutexRelease(usbMutexHandle); // kilidi aç
- 220              		.loc 1 221 21 view .LVU59
- 221 00c8 2068     		ldr	r0, [r4]
- 222 00ca FFF7FEFF 		bl	osMutexRelease
- 223              	.LVL18:
- 224              	.L8:
  222:Src/freertos.c ****                 }
  223:Src/freertos.c ****                 else
  224:Src/freertos.c ****                 {
- 225:Src/freertos.c ****               
- 226:Src/freertos.c ****                     char errMsg[] = "hata: crc uyusmuyor ya da nan inf veri var\n";
-ARM GAS  /tmp/cco67c52.s 			page 9
-
-
- 227:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
- 228:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)errMsg, strlen(errMsg));
- 229:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
- 230:Src/freertos.c ****                 }
- 231:Src/freertos.c ****                 last_usb_heartbeat = osKernelGetTickCount();
- 225              		.loc 1 231 17 view .LVU60
- 226              		.loc 1 231 38 is_stmt 0 view .LVU61
- 227 00ce FFF7FEFF 		bl	osKernelGetTickCount
- 228              	.LVL19:
- 229 00d2 0446     		mov	r4, r0
- 230 00d4 41E0     		b	.L5
- 231              	.LVL20:
- 232              	.L7:
- 233              	.LBB3:
+ 225:Src/freertos.c ****                     char errMsg[] = "hata: crc uyusmuyor ya da nan inf veri var\n";
  226:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
- 234              		.loc 1 226 21 is_stmt 1 view .LVU62
- 226:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
- 235              		.loc 1 226 26 is_stmt 0 view .LVU63
- 236 00d6 01AE     		add	r6, sp, #4
- 237 00d8 3446     		mov	r4, r6
- 238              	.LVL21:
- 226:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
- 239              		.loc 1 226 26 view .LVU64
- 240 00da 294D     		ldr	r5, .L14+24
- 241 00dc 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 242 00de 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 243 00e0 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
- 244 00e2 0FC4     		stmia	r4!, {r0, r1, r2, r3}
- 245 00e4 95E80700 		ldm	r5, {r0, r1, r2}
- 246 00e8 84E80700 		stm	r4, {r0, r1, r2}
  227:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)errMsg, strlen(errMsg));
- 247              		.loc 1 227 21 is_stmt 1 view .LVU65
- 248 00ec 234C     		ldr	r4, .L14+20
- 249 00ee 4FF0FF31 		mov	r1, #-1
- 250 00f2 2068     		ldr	r0, [r4]
- 251 00f4 FFF7FEFF 		bl	osMutexAcquire
- 252              	.LVL22:
  228:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
- 253              		.loc 1 228 21 view .LVU66
- 228:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
- 254              		.loc 1 228 55 is_stmt 0 view .LVU67
- 255 00f8 3046     		mov	r0, r6
- 256 00fa FFF7FEFF 		bl	strlen
- 257              	.LVL23:
- 228:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
- 258              		.loc 1 228 21 discriminator 1 view .LVU68
- 259 00fe 81B2     		uxth	r1, r0
- 260 0100 3046     		mov	r0, r6
- 261 0102 FFF7FEFF 		bl	CDC_Transmit_FS
- 262              	.LVL24:
  229:Src/freertos.c ****                 }
- 263              		.loc 1 229 21 is_stmt 1 view .LVU69
- 264 0106 2068     		ldr	r0, [r4]
- 265 0108 FFF7FEFF 		bl	osMutexRelease
- 266              	.LVL25:
- 267 010c DFE7     		b	.L8
- 268              	.LVL26:
-ARM GAS  /tmp/cco67c52.s 			page 10
+ 230:Src/freertos.c ****                 last_usb_heartbeat = osKernelGetTickCount();
+ 231:Src/freertos.c ****             }
+ 232:Src/freertos.c ****         }
+ 233:Src/freertos.c ****         
+ 234:Src/freertos.c ****           //baglanti testi
+ 235:Src/freertos.c ****         if (osKernelGetTickCount() - last_usb_heartbeat >= 1000)
+ 192              		.loc 1 235 9 is_stmt 1 view .LVU51
+ 193              		.loc 1 235 13 is_stmt 0 view .LVU52
+ 194 009a FFF7FEFF 		bl	osKernelGetTickCount
+ 195              	.LVL13:
+ 196              		.loc 1 235 36 discriminator 1 view .LVU53
+ 197 009e 031B     		subs	r3, r0, r4
+ 198              		.loc 1 235 12 discriminator 1 view .LVU54
+ 199 00a0 B3F57A7F 		cmp	r3, #1000
+ 200 00a4 1CD3     		bcc	.L10
+ 201              	.LBB4:
+ 236:Src/freertos.c ****         {
+ 237:Src/freertos.c ****             char testMsg[] = "usb aktif ama loradan veri yok\n";
+ 202              		.loc 1 237 13 is_stmt 1 view .LVU55
+ 203              		.loc 1 237 18 is_stmt 0 view .LVU56
+ 204 00a6 1AAD     		add	r5, sp, #104
+ 205 00a8 AC46     		mov	ip, r5
+ 206 00aa 374C     		ldr	r4, .L14+20
+ 207              	.LVL14:
+ 208              		.loc 1 237 18 view .LVU57
+ 209 00ac 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
+ 210 00ae ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 211 00b2 94E80F00 		ldm	r4, {r0, r1, r2, r3}
+ 212 00b6 8CE80F00 		stm	ip, {r0, r1, r2, r3}
+ 238:Src/freertos.c ****             osMutexAcquire(usbMutexHandle, osWaitForever);
+ARM GAS  /tmp/ccplqNf2.s 			page 9
 
 
- 269              	.L13:
- 229:Src/freertos.c ****                 }
- 270              		.loc 1 229 21 is_stmt 0 view .LVU70
- 271              	.LBE3:
- 272              	.LBE2:
- 273              	.LBB4:
- 232:Src/freertos.c ****             }
- 233:Src/freertos.c ****         }
- 234:Src/freertos.c ****         
- 235:Src/freertos.c ****           //baglanti testi
- 236:Src/freertos.c ****         if (osKernelGetTickCount() - last_usb_heartbeat >= 1000)
- 237:Src/freertos.c ****         {
- 238:Src/freertos.c ****             char testMsg[] = "usb aktif ama loradan veri yok\n";
- 274              		.loc 1 238 13 is_stmt 1 view .LVU71
- 275              		.loc 1 238 18 is_stmt 0 view .LVU72
- 276 010e 1AAD     		add	r5, sp, #104
- 277 0110 AC46     		mov	ip, r5
- 278 0112 1C4C     		ldr	r4, .L14+28
- 279              	.LVL27:
- 280              		.loc 1 238 18 view .LVU73
- 281 0114 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
- 282 0116 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
- 283 011a 94E80F00 		ldm	r4, {r0, r1, r2, r3}
- 284 011e 8CE80F00 		stm	ip, {r0, r1, r2, r3}
- 239:Src/freertos.c ****             osMutexAcquire(usbMutexHandle, osWaitForever);
- 285              		.loc 1 239 13 is_stmt 1 view .LVU74
- 286 0122 164C     		ldr	r4, .L14+20
- 287 0124 4FF0FF31 		mov	r1, #-1
- 288 0128 2068     		ldr	r0, [r4]
- 289 012a FFF7FEFF 		bl	osMutexAcquire
- 290              	.LVL28:
- 240:Src/freertos.c ****             CDC_Transmit_FS((uint8_t*)testMsg, strlen(testMsg));
- 291              		.loc 1 240 13 view .LVU75
- 292              		.loc 1 240 48 is_stmt 0 view .LVU76
- 293 012e 2846     		mov	r0, r5
- 294 0130 FFF7FEFF 		bl	strlen
- 295              	.LVL29:
- 296              		.loc 1 240 13 discriminator 1 view .LVU77
- 297 0134 81B2     		uxth	r1, r0
- 298 0136 2846     		mov	r0, r5
- 299 0138 FFF7FEFF 		bl	CDC_Transmit_FS
- 300              	.LVL30:
- 241:Src/freertos.c ****             osMutexRelease(usbMutexHandle);
- 301              		.loc 1 241 13 is_stmt 1 view .LVU78
- 302 013c 2068     		ldr	r0, [r4]
- 303 013e FFF7FEFF 		bl	osMutexRelease
- 304              	.LVL31:
- 242:Src/freertos.c ****             last_usb_heartbeat = osKernelGetTickCount();
- 305              		.loc 1 242 13 view .LVU79
- 306              		.loc 1 242 34 is_stmt 0 view .LVU80
- 307 0142 FFF7FEFF 		bl	osKernelGetTickCount
- 308              	.LVL32:
- 309 0146 0446     		mov	r4, r0
- 310              	.L9:
- 311              	.LVL33:
- 312              		.loc 1 242 34 view .LVU81
- 313              	.LBE4:
-ARM GAS  /tmp/cco67c52.s 			page 11
-
-
- 243:Src/freertos.c ****         }
- 244:Src/freertos.c **** 
- 245:Src/freertos.c ****         osDelay(1); 
- 314              		.loc 1 245 9 is_stmt 1 view .LVU82
- 315 0148 0120     		movs	r0, #1
- 316 014a FFF7FEFF 		bl	osDelay
- 317              	.LVL34:
+ 213              		.loc 1 238 13 is_stmt 1 view .LVU58
+ 214 00ba 344C     		ldr	r4, .L14+24
+ 215 00bc 4FF0FF31 		mov	r1, #-1
+ 216 00c0 2068     		ldr	r0, [r4]
+ 217 00c2 FFF7FEFF 		bl	osMutexAcquire
+ 218              	.LVL15:
+ 239:Src/freertos.c ****             CDC_Transmit_FS((uint8_t*)testMsg, strlen(testMsg));
+ 219              		.loc 1 239 13 view .LVU59
+ 220              		.loc 1 239 48 is_stmt 0 view .LVU60
+ 221 00c6 2846     		mov	r0, r5
+ 222 00c8 FFF7FEFF 		bl	strlen
+ 223              	.LVL16:
+ 224              		.loc 1 239 13 discriminator 1 view .LVU61
+ 225 00cc 81B2     		uxth	r1, r0
+ 226 00ce 2846     		mov	r0, r5
+ 227 00d0 FFF7FEFF 		bl	CDC_Transmit_FS
+ 228              	.LVL17:
+ 240:Src/freertos.c ****             osMutexRelease(usbMutexHandle);
+ 229              		.loc 1 240 13 is_stmt 1 view .LVU62
+ 230 00d4 2068     		ldr	r0, [r4]
+ 231 00d6 FFF7FEFF 		bl	osMutexRelease
+ 232              	.LVL18:
+ 241:Src/freertos.c ****             last_usb_heartbeat = osKernelGetTickCount();
+ 233              		.loc 1 241 13 view .LVU63
+ 234              		.loc 1 241 34 is_stmt 0 view .LVU64
+ 235 00da FFF7FEFF 		bl	osKernelGetTickCount
+ 236              	.LVL19:
+ 237 00de 0446     		mov	r4, r0
+ 238              	.L10:
+ 239              	.LVL20:
+ 240              		.loc 1 241 34 view .LVU65
+ 241              	.LBE4:
+ 242:Src/freertos.c ****         }
+ 243:Src/freertos.c **** 
+ 244:Src/freertos.c ****         osDelay(1); 
+ 242              		.loc 1 244 9 is_stmt 1 view .LVU66
+ 243 00e0 0120     		movs	r0, #1
+ 244 00e2 FFF7FEFF 		bl	osDelay
+ 245              	.LVL21:
  202:Src/freertos.c ****   {
- 318              		.loc 1 202 3 discriminator 1 view .LVU83
- 319              	.L10:
+ 246              		.loc 1 202 3 discriminator 1 view .LVU67
+ 247              	.L11:
  202:Src/freertos.c ****   {
- 320              		.loc 1 202 3 view .LVU84
+ 248              		.loc 1 202 3 view .LVU68
  206:Src/freertos.c ****         {
- 321              		.loc 1 206 9 view .LVU85
+ 249              		.loc 1 206 9 view .LVU69
  206:Src/freertos.c ****         {
- 322              		.loc 1 206 13 is_stmt 0 view .LVU86
- 323 014e 1021     		movs	r1, #16
- 324 0150 0848     		ldr	r0, .L14+12
- 325 0152 FFF7FEFF 		bl	HAL_GPIO_ReadPin
- 326              	.LVL35:
+ 250              		.loc 1 206 13 is_stmt 0 view .LVU70
+ 251 00e6 1021     		movs	r1, #16
+ 252 00e8 2548     		ldr	r0, .L14+12
+ 253 00ea FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 254              	.LVL22:
  206:Src/freertos.c ****         {
- 327              		.loc 1 206 12 discriminator 1 view .LVU87
- 328 0156 0128     		cmp	r0, #1
- 329 0158 8DD0     		beq	.L12
- 330              	.LVL36:
- 331              	.L5:
- 236:Src/freertos.c ****         {
- 332              		.loc 1 236 9 is_stmt 1 view .LVU88
- 236:Src/freertos.c ****         {
- 333              		.loc 1 236 13 is_stmt 0 view .LVU89
- 334 015a FFF7FEFF 		bl	osKernelGetTickCount
- 335              	.LVL37:
- 236:Src/freertos.c ****         {
- 336              		.loc 1 236 36 discriminator 1 view .LVU90
- 337 015e 031B     		subs	r3, r0, r4
- 236:Src/freertos.c ****         {
- 338              		.loc 1 236 12 discriminator 1 view .LVU91
- 339 0160 B3F57A7F 		cmp	r3, #1000
- 340 0164 D3D2     		bcs	.L13
- 341 0166 EFE7     		b	.L9
- 342              	.L15:
- 343              		.align	2
- 344              	.L14:
- 345 0168 00000000 		.word	hspi1
- 346 016c 00000240 		.word	1073872896
- 347 0170 00040240 		.word	1073873920
- 348 0174 00080240 		.word	1073874944
- 349 0178 00000000 		.word	sysConfig
- 350 017c 00000000 		.word	usbMutexHandle
- 351 0180 00000000 		.word	.LC0
- 352 0184 2C000000 		.word	.LC1
- 353              		.cfi_endproc
- 354              	.LFE144:
- 356              		.section	.text.StartEbyteTask,"ax",%progbits
- 357              		.align	1
- 358              		.global	StartEbyteTask
- 359              		.syntax unified
-ARM GAS  /tmp/cco67c52.s 			page 12
+ 255              		.loc 1 206 12 discriminator 1 view .LVU71
+ 256 00ee 0128     		cmp	r0, #1
+ 257 00f0 C1D0     		beq	.L5
+ 206:Src/freertos.c ****         {
+ARM GAS  /tmp/ccplqNf2.s 			page 10
 
 
- 360              		.thumb
- 361              		.thumb_func
- 363              	StartEbyteTask:
- 364              	.LVL38:
- 365              	.LFB145:
- 246:Src/freertos.c **** 
- 247:Src/freertos.c ****   }
- 248:Src/freertos.c ****   /* USER CODE END StartTelemetryTask */
- 249:Src/freertos.c **** }
- 250:Src/freertos.c **** 
- 251:Src/freertos.c **** /* USER CODE BEGIN Header_StartEbyteTask */
- 252:Src/freertos.c **** /**
- 253:Src/freertos.c **** * @brief Function implementing the EbyteTask thread.
- 254:Src/freertos.c **** * @param argument: Not used
- 255:Src/freertos.c **** * @retval None
- 256:Src/freertos.c **** */
- 257:Src/freertos.c **** /* USER CODE END Header_StartEbyteTask */
- 258:Src/freertos.c **** void StartEbyteTask(void *argument)
- 259:Src/freertos.c **** {
- 366              		.loc 1 259 1 is_stmt 1 view -0
- 367              		.cfi_startproc
- 368              		@ Volatile: function does not return.
- 369              		@ args = 0, pretend = 0, frame = 624
- 370              		@ frame_needed = 0, uses_anonymous_args = 0
- 371              		.loc 1 259 1 is_stmt 0 view .LVU93
- 372 0000 00B5     		push	{lr}
- 373              	.LCFI3:
- 374              		.cfi_def_cfa_offset 4
- 375              		.cfi_offset 14, -4
- 376 0002 ADF51D7D 		sub	sp, sp, #628
- 377              	.LCFI4:
- 378              		.cfi_def_cfa_offset 632
- 260:Src/freertos.c ****   /* USER CODE BEGIN StartEbyteTask */
- 261:Src/freertos.c **** 
- 262:Src/freertos.c ****        
- 263:Src/freertos.c ****       E22_HandleTypeDef ebyte_dev;
- 379              		.loc 1 263 7 is_stmt 1 view .LVU94
- 264:Src/freertos.c ****       ebyte_dev.hspi = &hspi2; // spi2deydi ebyte
- 380              		.loc 1 264 7 view .LVU95
- 381              		.loc 1 264 22 is_stmt 0 view .LVU96
- 382 0006 3B4B     		ldr	r3, .L22
- 383 0008 8D93     		str	r3, [sp, #564]
- 265:Src/freertos.c ****       
- 266:Src/freertos.c ****       // pin tanımlamaları
- 267:Src/freertos.c ****       ebyte_dev.nss_port  = SPI2_NSS_GPIO_Port;
- 384              		.loc 1 267 7 is_stmt 1 view .LVU97
- 385              		.loc 1 267 27 is_stmt 0 view .LVU98
- 386 000a 3B4B     		ldr	r3, .L22+4
- 387 000c 8E93     		str	r3, [sp, #568]
- 268:Src/freertos.c ****       ebyte_dev.nss_pin   = SPI2_NSS_Pin;
- 388              		.loc 1 268 7 is_stmt 1 view .LVU99
- 389              		.loc 1 268 27 is_stmt 0 view .LVU100
- 390 000e 4FF48053 		mov	r3, #4096
- 391 0012 ADF83C32 		strh	r3, [sp, #572]	@ movhi
- 269:Src/freertos.c ****       ebyte_dev.busy_port = E22_BUSY_GPIO_Port;
- 392              		.loc 1 269 7 is_stmt 1 view .LVU101
- 393              		.loc 1 269 27 is_stmt 0 view .LVU102
-ARM GAS  /tmp/cco67c52.s 			page 13
+ 258              		.loc 1 206 69 discriminator 2 view .LVU72
+ 259 00f2 1221     		movs	r1, #18
+ 260 00f4 2648     		ldr	r0, .L14+28
+ 261 00f6 FFF7FEFF 		bl	LoRa_read
+ 262              	.LVL23:
+ 206:Src/freertos.c ****         {
+ 263              		.loc 1 206 65 discriminator 3 view .LVU73
+ 264 00fa 10F0400F 		tst	r0, #64
+ 265 00fe CCD0     		beq	.L6
+ 266 0100 B9E7     		b	.L5
+ 267              	.L13:
+ 268              	.LBB5:
+ 215:Src/freertos.c ****                 {
+ 269              		.loc 1 215 17 is_stmt 1 view .LVU74
+ 215:Src/freertos.c ****                 {
+ 270              		.loc 1 215 21 is_stmt 0 view .LVU75
+ 271 0102 1AA9     		add	r1, sp, #104
+ 272 0104 2846     		mov	r0, r5
+ 273 0106 FFF7FEFF 		bl	Telemetry_ProcessPacket
+ 274              	.LVL24:
+ 215:Src/freertos.c ****                 {
+ 275              		.loc 1 215 20 discriminator 1 view .LVU76
+ 276 010a B8B1     		cbz	r0, .L8
+ 217:Src/freertos.c ****                     // usbyte ascii string'i fırlat
+ 277              		.loc 1 217 21 is_stmt 1 view .LVU77
+ 278 010c 1F4C     		ldr	r4, .L14+24
+ 279              	.LVL25:
+ 217:Src/freertos.c ****                     // usbyte ascii string'i fırlat
+ 280              		.loc 1 217 21 is_stmt 0 view .LVU78
+ 281 010e 4FF0FF31 		mov	r1, #-1
+ 282 0112 2068     		ldr	r0, [r4]
+ 283 0114 FFF7FEFF 		bl	osMutexAcquire
+ 284              	.LVL26:
+ 219:Src/freertos.c ****                     osDelay(1);
+ 285              		.loc 1 219 21 is_stmt 1 view .LVU79
+ 219:Src/freertos.c ****                     osDelay(1);
+ 286              		.loc 1 219 58 is_stmt 0 view .LVU80
+ 287 0118 1AAD     		add	r5, sp, #104
+ 288 011a 2846     		mov	r0, r5
+ 289 011c FFF7FEFF 		bl	strlen
+ 290              	.LVL27:
+ 219:Src/freertos.c ****                     osDelay(1);
+ 291              		.loc 1 219 21 discriminator 1 view .LVU81
+ 292 0120 81B2     		uxth	r1, r0
+ 293 0122 2846     		mov	r0, r5
+ 294 0124 FFF7FEFF 		bl	CDC_Transmit_FS
+ 295              	.LVL28:
+ 220:Src/freertos.c ****                     osMutexRelease(usbMutexHandle); // kilidi aç
+ 296              		.loc 1 220 21 is_stmt 1 view .LVU82
+ 297 0128 0120     		movs	r0, #1
+ 298 012a FFF7FEFF 		bl	osDelay
+ 299              	.LVL29:
+ 221:Src/freertos.c ****                 }
+ 300              		.loc 1 221 21 view .LVU83
+ 301 012e 2068     		ldr	r0, [r4]
+ 302 0130 FFF7FEFF 		bl	osMutexRelease
+ 303              	.LVL30:
+ARM GAS  /tmp/ccplqNf2.s 			page 11
 
 
- 394 0016 03F18043 		add	r3, r3, #1073741824
- 395 001a 03F5FC33 		add	r3, r3, #129024
- 396 001e 9093     		str	r3, [sp, #576]
- 270:Src/freertos.c ****       ebyte_dev.busy_pin  = E22_BUSY_Pin;
- 397              		.loc 1 270 7 is_stmt 1 view .LVU103
- 398              		.loc 1 270 27 is_stmt 0 view .LVU104
- 399 0020 0122     		movs	r2, #1
- 400 0022 ADF84422 		strh	r2, [sp, #580]	@ movhi
- 271:Src/freertos.c ****       ebyte_dev.rst_port  = RST_E22_900_GPIO_Port;
- 401              		.loc 1 271 7 is_stmt 1 view .LVU105
- 402              		.loc 1 271 27 is_stmt 0 view .LVU106
- 403 0026 9293     		str	r3, [sp, #584]
- 272:Src/freertos.c ****       ebyte_dev.rst_pin   = RST_E22_900_Pin;
- 404              		.loc 1 272 7 is_stmt 1 view .LVU107
- 405              		.loc 1 272 27 is_stmt 0 view .LVU108
- 406 0028 8022     		movs	r2, #128
- 407 002a ADF84C22 		strh	r2, [sp, #588]	@ movhi
- 273:Src/freertos.c ****       
- 274:Src/freertos.c ****       // kesme pini
- 275:Src/freertos.c ****       ebyte_dev.dio1_port = E22_DIO1_GPIO_Port;
- 408              		.loc 1 275 7 is_stmt 1 view .LVU109
- 409              		.loc 1 275 27 is_stmt 0 view .LVU110
- 410 002e 9493     		str	r3, [sp, #592]
- 276:Src/freertos.c ****       ebyte_dev.dio1_pin  = E22_DIO1_Pin;
- 411              		.loc 1 276 7 is_stmt 1 view .LVU111
- 412              		.loc 1 276 27 is_stmt 0 view .LVU112
- 413 0030 0222     		movs	r2, #2
- 414 0032 ADF85422 		strh	r2, [sp, #596]	@ movhi
- 277:Src/freertos.c ****       
- 278:Src/freertos.c ****       // rf wsitch pinleri
- 279:Src/freertos.c ****       ebyte_dev.rxen_port = E22_RXEN_GPIO_Port;
- 415              		.loc 1 279 7 is_stmt 1 view .LVU113
- 416              		.loc 1 279 27 is_stmt 0 view .LVU114
- 417 0036 9693     		str	r3, [sp, #600]
- 280:Src/freertos.c ****       ebyte_dev.rxen_pin  = E22_RXEN_Pin;
- 418              		.loc 1 280 7 is_stmt 1 view .LVU115
- 419              		.loc 1 280 27 is_stmt 0 view .LVU116
- 420 0038 0822     		movs	r2, #8
- 421 003a ADF85C22 		strh	r2, [sp, #604]	@ movhi
- 281:Src/freertos.c ****       ebyte_dev.txen_port = E22_TXEN_GPIO_Port;
- 422              		.loc 1 281 7 is_stmt 1 view .LVU117
- 423              		.loc 1 281 27 is_stmt 0 view .LVU118
- 424 003e 9893     		str	r3, [sp, #608]
- 282:Src/freertos.c ****       ebyte_dev.txen_pin  = E22_TXEN_Pin;
- 425              		.loc 1 282 7 is_stmt 1 view .LVU119
- 426              		.loc 1 282 27 is_stmt 0 view .LVU120
- 427 0040 4023     		movs	r3, #64
- 428 0042 ADF86432 		strh	r3, [sp, #612]	@ movhi
- 283:Src/freertos.c ****       
- 284:Src/freertos.c ****       // configler
- 285:Src/freertos.c ****       ebyte_dev.frequency = 868000000; // 868 MHz 
- 429              		.loc 1 285 7 is_stmt 1 view .LVU121
- 430              		.loc 1 285 27 is_stmt 0 view .LVU122
- 431 0046 2D4B     		ldr	r3, .L22+8
- 432 0048 9A93     		str	r3, [sp, #616]
- 286:Src/freertos.c ****       ebyte_dev.tx_power  = 22;        // 22 dBm Maksimum Güç
- 433              		.loc 1 286 7 is_stmt 1 view .LVU123
-ARM GAS  /tmp/cco67c52.s 			page 14
+ 304              	.L9:
+ 230:Src/freertos.c ****             }
+ 305              		.loc 1 230 17 view .LVU84
+ 230:Src/freertos.c ****             }
+ 306              		.loc 1 230 38 is_stmt 0 view .LVU85
+ 307 0134 FFF7FEFF 		bl	osKernelGetTickCount
+ 308              	.LVL31:
+ 309 0138 0446     		mov	r4, r0
+ 310 013a AEE7     		b	.L6
+ 311              	.LVL32:
+ 312              	.L8:
+ 313              	.LBB3:
+ 225:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
+ 314              		.loc 1 225 21 is_stmt 1 view .LVU86
+ 225:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
+ 315              		.loc 1 225 26 is_stmt 0 view .LVU87
+ 316 013c 01AE     		add	r6, sp, #4
+ 317 013e 3446     		mov	r4, r6
+ 318              	.LVL33:
+ 225:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever);
+ 319              		.loc 1 225 26 view .LVU88
+ 320 0140 144D     		ldr	r5, .L14+32
+ 321 0142 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 322 0144 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 323 0146 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 324 0148 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 325 014a 95E80700 		ldm	r5, {r0, r1, r2}
+ 326 014e 84E80700 		stm	r4, {r0, r1, r2}
+ 226:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)errMsg, strlen(errMsg));
+ 327              		.loc 1 226 21 is_stmt 1 view .LVU89
+ 328 0152 0E4C     		ldr	r4, .L14+24
+ 329 0154 4FF0FF31 		mov	r1, #-1
+ 330 0158 2068     		ldr	r0, [r4]
+ 331 015a FFF7FEFF 		bl	osMutexAcquire
+ 332              	.LVL34:
+ 227:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
+ 333              		.loc 1 227 21 view .LVU90
+ 227:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
+ 334              		.loc 1 227 55 is_stmt 0 view .LVU91
+ 335 015e 3046     		mov	r0, r6
+ 336 0160 FFF7FEFF 		bl	strlen
+ 337              	.LVL35:
+ 227:Src/freertos.c ****                     osMutexRelease(usbMutexHandle);
+ 338              		.loc 1 227 21 discriminator 1 view .LVU92
+ 339 0164 81B2     		uxth	r1, r0
+ 340 0166 3046     		mov	r0, r6
+ 341 0168 FFF7FEFF 		bl	CDC_Transmit_FS
+ 342              	.LVL36:
+ 228:Src/freertos.c ****                 }
+ 343              		.loc 1 228 21 is_stmt 1 view .LVU93
+ 344 016c 2068     		ldr	r0, [r4]
+ 345 016e FFF7FEFF 		bl	osMutexRelease
+ 346              	.LVL37:
+ 347 0172 DFE7     		b	.L9
+ 348              	.L15:
+ 349              		.align	2
+ 350              	.L14:
+ARM GAS  /tmp/ccplqNf2.s 			page 12
 
 
- 434              		.loc 1 286 27 is_stmt 0 view .LVU124
- 435 004a 1623     		movs	r3, #22
- 436 004c 8DF86C32 		strb	r3, [sp, #620]
- 287:Src/freertos.c ****       ebyte_dev.sf        = 9;         // Spreading Factor (Menzil için)
- 437              		.loc 1 287 7 is_stmt 1 view .LVU125
- 438              		.loc 1 287 27 is_stmt 0 view .LVU126
- 439 0050 0923     		movs	r3, #9
- 440 0052 8DF86D32 		strb	r3, [sp, #621]
- 288:Src/freertos.c ****       ebyte_dev.bw        = 4;         // Bandwidth (125 kHz)
- 441              		.loc 1 288 7 is_stmt 1 view .LVU127
- 442              		.loc 1 288 27 is_stmt 0 view .LVU128
- 443 0056 0423     		movs	r3, #4
- 444 0058 8DF86E32 		strb	r3, [sp, #622]
- 289:Src/freertos.c ****       
- 290:Src/freertos.c ****       // dinleme modunda
- 291:Src/freertos.c ****       E22_Init(&ebyte_dev);
- 445              		.loc 1 291 7 is_stmt 1 view .LVU129
- 446 005c 8DAC     		add	r4, sp, #564
- 447 005e 2046     		mov	r0, r4
- 448              	.LVL39:
- 449              		.loc 1 291 7 is_stmt 0 view .LVU130
- 450 0060 FFF7FEFF 		bl	E22_Init
- 451              	.LVL40:
- 292:Src/freertos.c ****       E22_SetModeRX(&ebyte_dev);
- 452              		.loc 1 292 7 is_stmt 1 view .LVU131
- 453 0064 2046     		mov	r0, r4
- 454 0066 FFF7FEFF 		bl	E22_SetModeRX
- 455              	.LVL41:
- 456 006a 05E0     		b	.L20
- 457              	.L19:
- 458              	.LBB5:
- 459              	.LBB6:
- 293:Src/freertos.c **** 
- 294:Src/freertos.c ****         
- 295:Src/freertos.c **** 
- 296:Src/freertos.c ****     /* Infinite loop */
- 297:Src/freertos.c ****       for(;;)
- 298:Src/freertos.c ****       {
- 299:Src/freertos.c ****            
- 300:Src/freertos.c ****       if (HAL_GPIO_ReadPin(E22_DIO1_GPIO_Port, E22_DIO1_Pin) == GPIO_PIN_SET) {   
+ 351 0174 00000000 		.word	hspi1
+ 352 0178 00000240 		.word	1073872896
+ 353 017c 00040240 		.word	1073873920
+ 354 0180 00080240 		.word	1073874944
+ 355 0184 00000000 		.word	sysConfig
+ 356 0188 00000000 		.word	.LC1
+ 357 018c 00000000 		.word	usbMutexHandle
+ 358 0190 00000000 		.word	myLoRa
+ 359 0194 20000000 		.word	.LC0
+ 360              	.LBE3:
+ 361              	.LBE5:
+ 362              		.cfi_endproc
+ 363              	.LFE144:
+ 365              		.section	.text.StartEbyteTask,"ax",%progbits
+ 366              		.align	1
+ 367              		.global	StartEbyteTask
+ 368              		.syntax unified
+ 369              		.thumb
+ 370              		.thumb_func
+ 372              	StartEbyteTask:
+ 373              	.LVL38:
+ 374              	.LFB145:
+ 245:Src/freertos.c **** 
+ 246:Src/freertos.c ****   }
+ 247:Src/freertos.c ****   /* USER CODE END StartTelemetryTask */
+ 248:Src/freertos.c **** }
+ 249:Src/freertos.c **** 
+ 250:Src/freertos.c **** /* USER CODE BEGIN Header_StartEbyteTask */
+ 251:Src/freertos.c **** /**
+ 252:Src/freertos.c **** * @brief Function implementing the EbyteTask thread.
+ 253:Src/freertos.c **** * @param argument: Not used
+ 254:Src/freertos.c **** * @retval None
+ 255:Src/freertos.c **** */
+ 256:Src/freertos.c **** /* USER CODE END Header_StartEbyteTask */
+ 257:Src/freertos.c **** void StartEbyteTask(void *argument)
+ 258:Src/freertos.c **** {
+ 375              		.loc 1 258 1 view -0
+ 376              		.cfi_startproc
+ 377              		@ Volatile: function does not return.
+ 378              		@ args = 0, pretend = 0, frame = 624
+ 379              		@ frame_needed = 0, uses_anonymous_args = 0
+ 380              		.loc 1 258 1 is_stmt 0 view .LVU95
+ 381 0000 00B5     		push	{lr}
+ 382              	.LCFI3:
+ 383              		.cfi_def_cfa_offset 4
+ 384              		.cfi_offset 14, -4
+ 385 0002 ADF51D7D 		sub	sp, sp, #628
+ 386              	.LCFI4:
+ 387              		.cfi_def_cfa_offset 632
+ 259:Src/freertos.c ****   /* USER CODE BEGIN StartEbyteTask */
+ 260:Src/freertos.c **** 
+ 261:Src/freertos.c ****        
+ 262:Src/freertos.c ****       E22_HandleTypeDef ebyte_dev;
+ 388              		.loc 1 262 7 is_stmt 1 view .LVU96
+ 263:Src/freertos.c ****       ebyte_dev.hspi = &hspi2; // spi2deydi ebyte
+ 389              		.loc 1 263 7 view .LVU97
+ 390              		.loc 1 263 22 is_stmt 0 view .LVU98
+ARM GAS  /tmp/ccplqNf2.s 			page 13
+
+
+ 391 0006 3B4B     		ldr	r3, .L22
+ 392 0008 8D93     		str	r3, [sp, #564]
+ 264:Src/freertos.c ****       
+ 265:Src/freertos.c ****       // pin tanımlamaları
+ 266:Src/freertos.c ****       ebyte_dev.nss_port  = SPI2_NSS_GPIO_Port;
+ 393              		.loc 1 266 7 is_stmt 1 view .LVU99
+ 394              		.loc 1 266 27 is_stmt 0 view .LVU100
+ 395 000a 3B4B     		ldr	r3, .L22+4
+ 396 000c 8E93     		str	r3, [sp, #568]
+ 267:Src/freertos.c ****       ebyte_dev.nss_pin   = SPI2_NSS_Pin;
+ 397              		.loc 1 267 7 is_stmt 1 view .LVU101
+ 398              		.loc 1 267 27 is_stmt 0 view .LVU102
+ 399 000e 4FF48053 		mov	r3, #4096
+ 400 0012 ADF83C32 		strh	r3, [sp, #572]	@ movhi
+ 268:Src/freertos.c ****       ebyte_dev.busy_port = E22_BUSY_GPIO_Port;
+ 401              		.loc 1 268 7 is_stmt 1 view .LVU103
+ 402              		.loc 1 268 27 is_stmt 0 view .LVU104
+ 403 0016 03F18043 		add	r3, r3, #1073741824
+ 404 001a 03F5FC33 		add	r3, r3, #129024
+ 405 001e 9093     		str	r3, [sp, #576]
+ 269:Src/freertos.c ****       ebyte_dev.busy_pin  = E22_BUSY_Pin;
+ 406              		.loc 1 269 7 is_stmt 1 view .LVU105
+ 407              		.loc 1 269 27 is_stmt 0 view .LVU106
+ 408 0020 0122     		movs	r2, #1
+ 409 0022 ADF84422 		strh	r2, [sp, #580]	@ movhi
+ 270:Src/freertos.c ****       ebyte_dev.rst_port  = RST_E22_900_GPIO_Port;
+ 410              		.loc 1 270 7 is_stmt 1 view .LVU107
+ 411              		.loc 1 270 27 is_stmt 0 view .LVU108
+ 412 0026 9293     		str	r3, [sp, #584]
+ 271:Src/freertos.c ****       ebyte_dev.rst_pin   = RST_E22_900_Pin;
+ 413              		.loc 1 271 7 is_stmt 1 view .LVU109
+ 414              		.loc 1 271 27 is_stmt 0 view .LVU110
+ 415 0028 8022     		movs	r2, #128
+ 416 002a ADF84C22 		strh	r2, [sp, #588]	@ movhi
+ 272:Src/freertos.c ****       
+ 273:Src/freertos.c ****       // kesme pini
+ 274:Src/freertos.c ****       ebyte_dev.dio1_port = E22_DIO1_GPIO_Port;
+ 417              		.loc 1 274 7 is_stmt 1 view .LVU111
+ 418              		.loc 1 274 27 is_stmt 0 view .LVU112
+ 419 002e 9493     		str	r3, [sp, #592]
+ 275:Src/freertos.c ****       ebyte_dev.dio1_pin  = E22_DIO1_Pin;
+ 420              		.loc 1 275 7 is_stmt 1 view .LVU113
+ 421              		.loc 1 275 27 is_stmt 0 view .LVU114
+ 422 0030 0222     		movs	r2, #2
+ 423 0032 ADF85422 		strh	r2, [sp, #596]	@ movhi
+ 276:Src/freertos.c ****       
+ 277:Src/freertos.c ****       // rf wsitch pinleri
+ 278:Src/freertos.c ****       ebyte_dev.rxen_port = E22_RXEN_GPIO_Port;
+ 424              		.loc 1 278 7 is_stmt 1 view .LVU115
+ 425              		.loc 1 278 27 is_stmt 0 view .LVU116
+ 426 0036 9693     		str	r3, [sp, #600]
+ 279:Src/freertos.c ****       ebyte_dev.rxen_pin  = E22_RXEN_Pin;
+ 427              		.loc 1 279 7 is_stmt 1 view .LVU117
+ 428              		.loc 1 279 27 is_stmt 0 view .LVU118
+ 429 0038 0822     		movs	r2, #8
+ 430 003a ADF85C22 		strh	r2, [sp, #604]	@ movhi
+ 280:Src/freertos.c ****       ebyte_dev.txen_port = E22_TXEN_GPIO_Port;
+ARM GAS  /tmp/ccplqNf2.s 			page 14
+
+
+ 431              		.loc 1 280 7 is_stmt 1 view .LVU119
+ 432              		.loc 1 280 27 is_stmt 0 view .LVU120
+ 433 003e 9893     		str	r3, [sp, #608]
+ 281:Src/freertos.c ****       ebyte_dev.txen_pin  = E22_TXEN_Pin;
+ 434              		.loc 1 281 7 is_stmt 1 view .LVU121
+ 435              		.loc 1 281 27 is_stmt 0 view .LVU122
+ 436 0040 4023     		movs	r3, #64
+ 437 0042 ADF86432 		strh	r3, [sp, #612]	@ movhi
+ 282:Src/freertos.c ****       
+ 283:Src/freertos.c ****       // configler
+ 284:Src/freertos.c ****       ebyte_dev.frequency = 868000000; // 868 MHz 
+ 438              		.loc 1 284 7 is_stmt 1 view .LVU123
+ 439              		.loc 1 284 27 is_stmt 0 view .LVU124
+ 440 0046 2D4B     		ldr	r3, .L22+8
+ 441 0048 9A93     		str	r3, [sp, #616]
+ 285:Src/freertos.c ****       ebyte_dev.tx_power  = 22;        // 22 dBm Maksimum Güç
+ 442              		.loc 1 285 7 is_stmt 1 view .LVU125
+ 443              		.loc 1 285 27 is_stmt 0 view .LVU126
+ 444 004a 1623     		movs	r3, #22
+ 445 004c 8DF86C32 		strb	r3, [sp, #620]
+ 286:Src/freertos.c ****       ebyte_dev.sf        = 9;         // Spreading Factor (Menzil için)
+ 446              		.loc 1 286 7 is_stmt 1 view .LVU127
+ 447              		.loc 1 286 27 is_stmt 0 view .LVU128
+ 448 0050 0923     		movs	r3, #9
+ 449 0052 8DF86D32 		strb	r3, [sp, #621]
+ 287:Src/freertos.c ****       ebyte_dev.bw        = 4;         // Bandwidth (125 kHz)
+ 450              		.loc 1 287 7 is_stmt 1 view .LVU129
+ 451              		.loc 1 287 27 is_stmt 0 view .LVU130
+ 452 0056 0423     		movs	r3, #4
+ 453 0058 8DF86E32 		strb	r3, [sp, #622]
+ 288:Src/freertos.c ****       
+ 289:Src/freertos.c ****       // dinleme modunda
+ 290:Src/freertos.c ****       E22_Init(&ebyte_dev);
+ 454              		.loc 1 290 7 is_stmt 1 view .LVU131
+ 455 005c 8DAC     		add	r4, sp, #564
+ 456 005e 2046     		mov	r0, r4
+ 457              	.LVL39:
+ 458              		.loc 1 290 7 is_stmt 0 view .LVU132
+ 459 0060 FFF7FEFF 		bl	E22_Init
+ 460              	.LVL40:
+ 291:Src/freertos.c ****       E22_SetModeRX(&ebyte_dev);
+ 461              		.loc 1 291 7 is_stmt 1 view .LVU133
+ 462 0064 2046     		mov	r0, r4
+ 463 0066 FFF7FEFF 		bl	E22_SetModeRX
+ 464              	.LVL41:
+ 465 006a 05E0     		b	.L20
+ 466              	.L19:
+ 467              	.LBB6:
+ 468              	.LBB7:
+ 292:Src/freertos.c **** 
+ 293:Src/freertos.c ****         
+ 294:Src/freertos.c **** 
+ 295:Src/freertos.c ****     /* Infinite loop */
+ 296:Src/freertos.c ****       for(;;)
+ 297:Src/freertos.c ****       {
+ 298:Src/freertos.c ****            
+ 299:Src/freertos.c ****       if (HAL_GPIO_ReadPin(E22_DIO1_GPIO_Port, E22_DIO1_Pin) == GPIO_PIN_SET) {   
+ARM GAS  /tmp/ccplqNf2.s 			page 15
+
+
+ 300:Src/freertos.c ****               
  301:Src/freertos.c ****               
- 302:Src/freertos.c ****               
- 303:Src/freertos.c ****                 uint8_t rxBuffer[256] = {0};
- 304:Src/freertos.c **** 	            	uint8_t length = 0;
- 305:Src/freertos.c **** 		
- 306:Src/freertos.c ****                 if (E22_Receive(&ebyte_dev, rxBuffer, &length)) {
- 307:Src/freertos.c ****                      // usb bufferi
- 308:Src/freertos.c ****                     char usbBuffer[300] = {0};
- 309:Src/freertos.c **** 
- 310:Src/freertos.c ****                   if (FYUK_ProcessPacket(rxBuffer, length, usbBuffer))
- 311:Src/freertos.c ****                   {
- 312:Src/freertos.c ****                     strcpy(live_fyuk_buffer, usbBuffer);
- 313:Src/freertos.c **** 
- 314:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
- 315:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)usbBuffer,(uint16_t)strlen(usbBuffer));
- 316:Src/freertos.c ****                     osDelay(1);
- 317:Src/freertos.c ****                     osMutexRelease(usbMutexHandle); // kilidi aç
-ARM GAS  /tmp/cco67c52.s 			page 15
-
-
- 318:Src/freertos.c ****                     
- 319:Src/freertos.c ****                     }
- 320:Src/freertos.c **** 
- 321:Src/freertos.c ****                     E22_SetModeRX(&ebyte_dev);
- 460              		.loc 1 321 21 view .LVU132
- 461 006c 8DA8     		add	r0, sp, #564
- 462 006e FFF7FEFF 		bl	E22_SetModeRX
- 463              	.LVL42:
- 464              	.L17:
- 465              	.LBE6:
- 466              	.LBE5:
- 322:Src/freertos.c **** 		                
- 323:Src/freertos.c ****                   }
- 324:Src/freertos.c ****             }
- 325:Src/freertos.c ****              
- 326:Src/freertos.c ****             osDelay(1);
- 467              		.loc 1 326 13 view .LVU133
- 468 0072 0120     		movs	r0, #1
- 469 0074 FFF7FEFF 		bl	osDelay
- 470              	.LVL43:
- 297:Src/freertos.c ****       {
- 471              		.loc 1 297 7 discriminator 1 view .LVU134
- 472              	.L20:
- 297:Src/freertos.c ****       {
- 473              		.loc 1 297 7 view .LVU135
- 300:Src/freertos.c ****               
- 474              		.loc 1 300 7 view .LVU136
- 300:Src/freertos.c ****               
- 475              		.loc 1 300 11 is_stmt 0 view .LVU137
- 476 0078 0221     		movs	r1, #2
- 477 007a 2148     		ldr	r0, .L22+12
- 478 007c FFF7FEFF 		bl	HAL_GPIO_ReadPin
- 479              	.LVL44:
- 300:Src/freertos.c ****               
- 480              		.loc 1 300 10 discriminator 1 view .LVU138
- 481 0080 0128     		cmp	r0, #1
- 482 0082 F6D1     		bne	.L17
- 483              	.LBB8:
+ 302:Src/freertos.c ****                 uint8_t rxBuffer[256] = {0};
  303:Src/freertos.c **** 	            	uint8_t length = 0;
- 484              		.loc 1 303 17 is_stmt 1 view .LVU139
- 303:Src/freertos.c **** 	            	uint8_t length = 0;
- 485              		.loc 1 303 25 is_stmt 0 view .LVU140
- 486 0084 02AC     		add	r4, sp, #8
- 487 0086 4FF48072 		mov	r2, #256
- 488 008a 0021     		movs	r1, #0
- 489 008c 2046     		mov	r0, r4
- 490 008e FFF7FEFF 		bl	memset
- 491              	.LVL45:
  304:Src/freertos.c **** 		
- 492              		.loc 1 304 15 is_stmt 1 view .LVU141
- 304:Src/freertos.c **** 		
- 493              		.loc 1 304 23 is_stmt 0 view .LVU142
- 494 0092 0DF10702 		add	r2, sp, #7
- 495 0096 0023     		movs	r3, #0
- 496 0098 1370     		strb	r3, [r2]
+ 305:Src/freertos.c ****                 if (E22_Receive(&ebyte_dev, rxBuffer, &length)) {
  306:Src/freertos.c ****                      // usb bufferi
- 497              		.loc 1 306 17 is_stmt 1 view .LVU143
-ARM GAS  /tmp/cco67c52.s 			page 16
-
-
- 306:Src/freertos.c ****                      // usb bufferi
- 498              		.loc 1 306 21 is_stmt 0 view .LVU144
- 499 009a 2146     		mov	r1, r4
- 500 009c 8DA8     		add	r0, sp, #564
- 501 009e FFF7FEFF 		bl	E22_Receive
- 502              	.LVL46:
- 306:Src/freertos.c ****                      // usb bufferi
- 503              		.loc 1 306 20 discriminator 1 view .LVU145
- 504 00a2 0028     		cmp	r0, #0
- 505 00a4 E5D0     		beq	.L17
- 506              	.LBB7:
+ 307:Src/freertos.c ****                     char usbBuffer[300] = {0};
  308:Src/freertos.c **** 
- 507              		.loc 1 308 21 is_stmt 1 view .LVU146
- 308:Src/freertos.c **** 
- 508              		.loc 1 308 26 is_stmt 0 view .LVU147
- 509 00a6 42AC     		add	r4, sp, #264
- 510 00a8 4FF49672 		mov	r2, #300
- 511 00ac 0021     		movs	r1, #0
- 512 00ae 2046     		mov	r0, r4
- 513 00b0 FFF7FEFF 		bl	memset
- 514              	.LVL47:
+ 309:Src/freertos.c ****                   if (FYUK_ProcessPacket(rxBuffer, length, usbBuffer))
  310:Src/freertos.c ****                   {
- 515              		.loc 1 310 19 is_stmt 1 view .LVU148
- 310:Src/freertos.c ****                   {
- 516              		.loc 1 310 23 is_stmt 0 view .LVU149
- 517 00b4 2246     		mov	r2, r4
- 518 00b6 9DF80710 		ldrb	r1, [sp, #7]	@ zero_extendqisi2
- 519 00ba 02A8     		add	r0, sp, #8
- 520 00bc FFF7FEFF 		bl	FYUK_ProcessPacket
- 521              	.LVL48:
- 310:Src/freertos.c ****                   {
- 522              		.loc 1 310 22 discriminator 1 view .LVU150
- 523 00c0 0028     		cmp	r0, #0
- 524 00c2 D3D0     		beq	.L19
+ 311:Src/freertos.c ****                     strcpy(live_fyuk_buffer, usbBuffer);
  312:Src/freertos.c **** 
- 525              		.loc 1 312 21 is_stmt 1 view .LVU151
- 526 00c4 2146     		mov	r1, r4
- 527 00c6 0F48     		ldr	r0, .L22+16
- 528 00c8 FFF7FEFF 		bl	strcpy
- 529              	.LVL49:
+ 313:Src/freertos.c ****                     osMutexAcquire(usbMutexHandle, osWaitForever); // kilitle
  314:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)usbBuffer,(uint16_t)strlen(usbBuffer));
- 530              		.loc 1 314 21 view .LVU152
- 531 00cc 0E4D     		ldr	r5, .L22+20
- 532 00ce 4FF0FF31 		mov	r1, #-1
- 533 00d2 2868     		ldr	r0, [r5]
- 534 00d4 FFF7FEFF 		bl	osMutexAcquire
- 535              	.LVL50:
  315:Src/freertos.c ****                     osDelay(1);
- 536              		.loc 1 315 21 view .LVU153
- 315:Src/freertos.c ****                     osDelay(1);
- 537              		.loc 1 315 67 is_stmt 0 view .LVU154
- 538 00d8 2046     		mov	r0, r4
- 539 00da FFF7FEFF 		bl	strlen
- 540              	.LVL51:
- 315:Src/freertos.c ****                     osDelay(1);
- 541              		.loc 1 315 21 discriminator 1 view .LVU155
- 542 00de 81B2     		uxth	r1, r0
-ARM GAS  /tmp/cco67c52.s 			page 17
-
-
- 543 00e0 2046     		mov	r0, r4
- 544 00e2 FFF7FEFF 		bl	CDC_Transmit_FS
- 545              	.LVL52:
  316:Src/freertos.c ****                     osMutexRelease(usbMutexHandle); // kilidi aç
- 546              		.loc 1 316 21 is_stmt 1 view .LVU156
- 547 00e6 0120     		movs	r0, #1
- 548 00e8 FFF7FEFF 		bl	osDelay
- 549              	.LVL53:
  317:Src/freertos.c ****                     
- 550              		.loc 1 317 21 view .LVU157
- 551 00ec 2868     		ldr	r0, [r5]
- 552 00ee FFF7FEFF 		bl	osMutexRelease
- 553              	.LVL54:
- 554 00f2 BBE7     		b	.L19
- 555              	.L23:
- 556              		.align	2
- 557              	.L22:
- 558 00f4 00000000 		.word	hspi2
- 559 00f8 00040240 		.word	1073873920
- 560 00fc 00A1BC33 		.word	868000000
- 561 0100 00080240 		.word	1073874944
- 562 0104 00000000 		.word	live_fyuk_buffer
- 563 0108 00000000 		.word	usbMutexHandle
- 564              	.LBE7:
- 565              	.LBE8:
- 566              		.cfi_endproc
- 567              	.LFE145:
- 569              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
- 570              		.align	1
- 571              		.global	MX_FREERTOS_Init
- 572              		.syntax unified
- 573              		.thumb
- 574              		.thumb_func
- 576              	MX_FREERTOS_Init:
- 577              	.LFB142:
+ 318:Src/freertos.c ****                     }
+ 319:Src/freertos.c **** 
+ 320:Src/freertos.c ****                     E22_SetModeRX(&ebyte_dev);
+ 469              		.loc 1 320 21 view .LVU134
+ 470 006c 8DA8     		add	r0, sp, #564
+ 471 006e FFF7FEFF 		bl	E22_SetModeRX
+ 472              	.LVL42:
+ 473              	.L17:
+ 474              	.LBE7:
+ 475              	.LBE6:
+ 321:Src/freertos.c **** 		                
+ 322:Src/freertos.c ****                   }
+ 323:Src/freertos.c ****             }
+ 324:Src/freertos.c ****              
+ 325:Src/freertos.c ****             osDelay(1);
+ 476              		.loc 1 325 13 view .LVU135
+ 477 0072 0120     		movs	r0, #1
+ 478 0074 FFF7FEFF 		bl	osDelay
+ 479              	.LVL43:
+ 296:Src/freertos.c ****       {
+ 480              		.loc 1 296 7 discriminator 1 view .LVU136
+ 481              	.L20:
+ 296:Src/freertos.c ****       {
+ 482              		.loc 1 296 7 view .LVU137
+ 299:Src/freertos.c ****               
+ 483              		.loc 1 299 7 view .LVU138
+ 299:Src/freertos.c ****               
+ 484              		.loc 1 299 11 is_stmt 0 view .LVU139
+ 485 0078 0221     		movs	r1, #2
+ 486 007a 2148     		ldr	r0, .L22+12
+ 487 007c FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 488              	.LVL44:
+ 299:Src/freertos.c ****               
+ 489              		.loc 1 299 10 discriminator 1 view .LVU140
+ 490 0080 0128     		cmp	r0, #1
+ 491 0082 F6D1     		bne	.L17
+ 492              	.LBB9:
+ 302:Src/freertos.c **** 	            	uint8_t length = 0;
+ 493              		.loc 1 302 17 is_stmt 1 view .LVU141
+ARM GAS  /tmp/ccplqNf2.s 			page 16
+
+
+ 302:Src/freertos.c **** 	            	uint8_t length = 0;
+ 494              		.loc 1 302 25 is_stmt 0 view .LVU142
+ 495 0084 02AC     		add	r4, sp, #8
+ 496 0086 4FF48072 		mov	r2, #256
+ 497 008a 0021     		movs	r1, #0
+ 498 008c 2046     		mov	r0, r4
+ 499 008e FFF7FEFF 		bl	memset
+ 500              	.LVL45:
+ 303:Src/freertos.c **** 		
+ 501              		.loc 1 303 15 is_stmt 1 view .LVU143
+ 303:Src/freertos.c **** 		
+ 502              		.loc 1 303 23 is_stmt 0 view .LVU144
+ 503 0092 0DF10702 		add	r2, sp, #7
+ 504 0096 0023     		movs	r3, #0
+ 505 0098 1370     		strb	r3, [r2]
+ 305:Src/freertos.c ****                      // usb bufferi
+ 506              		.loc 1 305 17 is_stmt 1 view .LVU145
+ 305:Src/freertos.c ****                      // usb bufferi
+ 507              		.loc 1 305 21 is_stmt 0 view .LVU146
+ 508 009a 2146     		mov	r1, r4
+ 509 009c 8DA8     		add	r0, sp, #564
+ 510 009e FFF7FEFF 		bl	E22_Receive
+ 511              	.LVL46:
+ 305:Src/freertos.c ****                      // usb bufferi
+ 512              		.loc 1 305 20 discriminator 1 view .LVU147
+ 513 00a2 0028     		cmp	r0, #0
+ 514 00a4 E5D0     		beq	.L17
+ 515              	.LBB8:
+ 307:Src/freertos.c **** 
+ 516              		.loc 1 307 21 is_stmt 1 view .LVU148
+ 307:Src/freertos.c **** 
+ 517              		.loc 1 307 26 is_stmt 0 view .LVU149
+ 518 00a6 42AC     		add	r4, sp, #264
+ 519 00a8 4FF49672 		mov	r2, #300
+ 520 00ac 0021     		movs	r1, #0
+ 521 00ae 2046     		mov	r0, r4
+ 522 00b0 FFF7FEFF 		bl	memset
+ 523              	.LVL47:
+ 309:Src/freertos.c ****                   {
+ 524              		.loc 1 309 19 is_stmt 1 view .LVU150
+ 309:Src/freertos.c ****                   {
+ 525              		.loc 1 309 23 is_stmt 0 view .LVU151
+ 526 00b4 2246     		mov	r2, r4
+ 527 00b6 9DF80710 		ldrb	r1, [sp, #7]	@ zero_extendqisi2
+ 528 00ba 02A8     		add	r0, sp, #8
+ 529 00bc FFF7FEFF 		bl	FYUK_ProcessPacket
+ 530              	.LVL48:
+ 309:Src/freertos.c ****                   {
+ 531              		.loc 1 309 22 discriminator 1 view .LVU152
+ 532 00c0 0028     		cmp	r0, #0
+ 533 00c2 D3D0     		beq	.L19
+ 311:Src/freertos.c **** 
+ 534              		.loc 1 311 21 is_stmt 1 view .LVU153
+ 535 00c4 2146     		mov	r1, r4
+ 536 00c6 0F48     		ldr	r0, .L22+16
+ 537 00c8 FFF7FEFF 		bl	strcpy
+ 538              	.LVL49:
+ARM GAS  /tmp/ccplqNf2.s 			page 17
+
+
+ 313:Src/freertos.c ****                     CDC_Transmit_FS((uint8_t*)usbBuffer,(uint16_t)strlen(usbBuffer));
+ 539              		.loc 1 313 21 view .LVU154
+ 540 00cc 0E4D     		ldr	r5, .L22+20
+ 541 00ce 4FF0FF31 		mov	r1, #-1
+ 542 00d2 2868     		ldr	r0, [r5]
+ 543 00d4 FFF7FEFF 		bl	osMutexAcquire
+ 544              	.LVL50:
+ 314:Src/freertos.c ****                     osDelay(1);
+ 545              		.loc 1 314 21 view .LVU155
+ 314:Src/freertos.c ****                     osDelay(1);
+ 546              		.loc 1 314 67 is_stmt 0 view .LVU156
+ 547 00d8 2046     		mov	r0, r4
+ 548 00da FFF7FEFF 		bl	strlen
+ 549              	.LVL51:
+ 314:Src/freertos.c ****                     osDelay(1);
+ 550              		.loc 1 314 21 discriminator 1 view .LVU157
+ 551 00de 81B2     		uxth	r1, r0
+ 552 00e0 2046     		mov	r0, r4
+ 553 00e2 FFF7FEFF 		bl	CDC_Transmit_FS
+ 554              	.LVL52:
+ 315:Src/freertos.c ****                     osMutexRelease(usbMutexHandle); // kilidi aç
+ 555              		.loc 1 315 21 is_stmt 1 view .LVU158
+ 556 00e6 0120     		movs	r0, #1
+ 557 00e8 FFF7FEFF 		bl	osDelay
+ 558              	.LVL53:
+ 316:Src/freertos.c ****                     
+ 559              		.loc 1 316 21 view .LVU159
+ 560 00ec 2868     		ldr	r0, [r5]
+ 561 00ee FFF7FEFF 		bl	osMutexRelease
+ 562              	.LVL54:
+ 563 00f2 BBE7     		b	.L19
+ 564              	.L23:
+ 565              		.align	2
+ 566              	.L22:
+ 567 00f4 00000000 		.word	hspi2
+ 568 00f8 00040240 		.word	1073873920
+ 569 00fc 00A1BC33 		.word	868000000
+ 570 0100 00080240 		.word	1073874944
+ 571 0104 00000000 		.word	live_fyuk_buffer
+ 572 0108 00000000 		.word	usbMutexHandle
+ 573              	.LBE8:
+ 574              	.LBE9:
+ 575              		.cfi_endproc
+ 576              	.LFE145:
+ 578              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+ 579              		.align	1
+ 580              		.global	MX_FREERTOS_Init
+ 581              		.syntax unified
+ 582              		.thumb
+ 583              		.thumb_func
+ 585              	MX_FREERTOS_Init:
+ 586              	.LFB142:
  102:Src/freertos.c ****   /* USER CODE BEGIN Init */
- 578              		.loc 1 102 29 view -0
- 579              		.cfi_startproc
- 580              		@ args = 0, pretend = 0, frame = 0
- 581              		@ frame_needed = 0, uses_anonymous_args = 0
- 582 0000 08B5     		push	{r3, lr}
- 583              	.LCFI5:
- 584              		.cfi_def_cfa_offset 8
- 585              		.cfi_offset 3, -8
- 586              		.cfi_offset 14, -4
- 108:Src/freertos.c **** 
- 587              		.loc 1 108 3 view .LVU159
- 108:Src/freertos.c **** 
- 588              		.loc 1 108 20 is_stmt 0 view .LVU160
- 589 0002 0D48     		ldr	r0, .L26
- 590 0004 FFF7FEFF 		bl	osMutexNew
- 591              	.LVL55:
- 108:Src/freertos.c **** 
- 592              		.loc 1 108 18 discriminator 1 view .LVU161
- 593 0008 0C4B     		ldr	r3, .L26+4
- 594 000a 1860     		str	r0, [r3]
- 128:Src/freertos.c **** 
-ARM GAS  /tmp/cco67c52.s 			page 18
+ 587              		.loc 1 102 29 view -0
+ 588              		.cfi_startproc
+ 589              		@ args = 0, pretend = 0, frame = 0
+ 590              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccplqNf2.s 			page 18
 
 
- 595              		.loc 1 128 3 is_stmt 1 view .LVU162
+ 591 0000 08B5     		push	{r3, lr}
+ 592              	.LCFI5:
+ 593              		.cfi_def_cfa_offset 8
+ 594              		.cfi_offset 3, -8
+ 595              		.cfi_offset 14, -4
+ 108:Src/freertos.c **** 
+ 596              		.loc 1 108 3 view .LVU161
+ 108:Src/freertos.c **** 
+ 597              		.loc 1 108 20 is_stmt 0 view .LVU162
+ 598 0002 0D48     		ldr	r0, .L26
+ 599 0004 FFF7FEFF 		bl	osMutexNew
+ 600              	.LVL55:
+ 108:Src/freertos.c **** 
+ 601              		.loc 1 108 18 discriminator 1 view .LVU163
+ 602 0008 0C4B     		ldr	r3, .L26+4
+ 603 000a 1860     		str	r0, [r3]
  128:Src/freertos.c **** 
- 596              		.loc 1 128 23 is_stmt 0 view .LVU163
- 597 000c 0C4A     		ldr	r2, .L26+8
- 598 000e 0021     		movs	r1, #0
- 599 0010 0C48     		ldr	r0, .L26+12
- 600 0012 FFF7FEFF 		bl	osThreadNew
- 601              	.LVL56:
+ 604              		.loc 1 128 3 is_stmt 1 view .LVU164
  128:Src/freertos.c **** 
- 602              		.loc 1 128 21 discriminator 1 view .LVU164
- 603 0016 0C4B     		ldr	r3, .L26+16
- 604 0018 1860     		str	r0, [r3]
+ 605              		.loc 1 128 23 is_stmt 0 view .LVU165
+ 606 000c 0C4A     		ldr	r2, .L26+8
+ 607 000e 0021     		movs	r1, #0
+ 608 0010 0C48     		ldr	r0, .L26+12
+ 609 0012 FFF7FEFF 		bl	osThreadNew
+ 610              	.LVL56:
+ 128:Src/freertos.c **** 
+ 611              		.loc 1 128 21 discriminator 1 view .LVU166
+ 612 0016 0C4B     		ldr	r3, .L26+16
+ 613 0018 1860     		str	r0, [r3]
  131:Src/freertos.c **** 
- 605              		.loc 1 131 3 is_stmt 1 view .LVU165
+ 614              		.loc 1 131 3 is_stmt 1 view .LVU167
  131:Src/freertos.c **** 
- 606              		.loc 1 131 25 is_stmt 0 view .LVU166
- 607 001a 0C4A     		ldr	r2, .L26+20
- 608 001c 0021     		movs	r1, #0
- 609 001e 0C48     		ldr	r0, .L26+24
- 610 0020 FFF7FEFF 		bl	osThreadNew
- 611              	.LVL57:
+ 615              		.loc 1 131 25 is_stmt 0 view .LVU168
+ 616 001a 0C4A     		ldr	r2, .L26+20
+ 617 001c 0021     		movs	r1, #0
+ 618 001e 0C48     		ldr	r0, .L26+24
+ 619 0020 FFF7FEFF 		bl	osThreadNew
+ 620              	.LVL57:
  131:Src/freertos.c **** 
- 612              		.loc 1 131 23 discriminator 1 view .LVU167
- 613 0024 0B4B     		ldr	r3, .L26+28
- 614 0026 1860     		str	r0, [r3]
+ 621              		.loc 1 131 23 discriminator 1 view .LVU169
+ 622 0024 0B4B     		ldr	r3, .L26+28
+ 623 0026 1860     		str	r0, [r3]
  134:Src/freertos.c **** 
- 615              		.loc 1 134 3 is_stmt 1 view .LVU168
+ 624              		.loc 1 134 3 is_stmt 1 view .LVU170
  134:Src/freertos.c **** 
- 616              		.loc 1 134 21 is_stmt 0 view .LVU169
- 617 0028 0B4A     		ldr	r2, .L26+32
- 618 002a 0021     		movs	r1, #0
- 619 002c 0B48     		ldr	r0, .L26+36
- 620 002e FFF7FEFF 		bl	osThreadNew
- 621              	.LVL58:
+ 625              		.loc 1 134 21 is_stmt 0 view .LVU171
+ 626 0028 0B4A     		ldr	r2, .L26+32
+ 627 002a 0021     		movs	r1, #0
+ 628 002c 0B48     		ldr	r0, .L26+36
+ 629 002e FFF7FEFF 		bl	osThreadNew
+ 630              	.LVL58:
  134:Src/freertos.c **** 
- 622              		.loc 1 134 19 discriminator 1 view .LVU170
- 623 0032 0B4B     		ldr	r3, .L26+40
- 624 0034 1860     		str	r0, [r3]
+ 631              		.loc 1 134 19 discriminator 1 view .LVU172
+ 632 0032 0B4B     		ldr	r3, .L26+40
+ 633 0034 1860     		str	r0, [r3]
  144:Src/freertos.c **** 
- 625              		.loc 1 144 1 view .LVU171
- 626 0036 08BD     		pop	{r3, pc}
- 627              	.L27:
- 628              		.align	2
- 629              	.L26:
- 630 0038 00000000 		.word	usbMutex_attributes
- 631 003c 00000000 		.word	usbMutexHandle
- 632 0040 00000000 		.word	defaultTask_attributes
- 633 0044 00000000 		.word	StartDefaultTask
- 634 0048 00000000 		.word	defaultTaskHandle
- 635 004c 00000000 		.word	TelemetryTask_attributes
- 636 0050 00000000 		.word	StartTelemetryTask
- 637 0054 00000000 		.word	TelemetryTaskHandle
- 638 0058 00000000 		.word	EbyteTask_attributes
- 639 005c 00000000 		.word	StartEbyteTask
- 640 0060 00000000 		.word	EbyteTaskHandle
- 641              		.cfi_endproc
- 642              	.LFE142:
-ARM GAS  /tmp/cco67c52.s 			page 19
+ 634              		.loc 1 144 1 view .LVU173
+ARM GAS  /tmp/ccplqNf2.s 			page 19
 
 
- 644              		.global	usbMutex_attributes
- 645              		.section	.rodata.str1.4,"aMS",%progbits,1
- 646              		.align	2
- 647              	.LC2:
- 648 0000 7573624D 		.ascii	"usbMutex\000"
- 648      75746578 
- 648      00
- 649              		.section	.rodata.usbMutex_attributes,"a"
- 650              		.align	2
- 653              	usbMutex_attributes:
- 654 0000 00000000 		.word	.LC2
- 655 0004 00000000 		.space	12
- 655      00000000 
- 655      00000000 
- 656              		.global	usbMutexHandle
- 657              		.section	.bss.usbMutexHandle,"aw",%nobits
- 658              		.align	2
- 661              	usbMutexHandle:
- 662 0000 00000000 		.space	4
- 663              		.global	EbyteTask_attributes
- 664              		.section	.rodata.str1.4
- 665 0009 000000   		.align	2
- 666              	.LC3:
- 667 000c 45627974 		.ascii	"EbyteTask\000"
- 667      65546173 
- 667      6B00
- 668              		.section	.rodata.EbyteTask_attributes,"a"
- 669              		.align	2
- 672              	EbyteTask_attributes:
- 673 0000 0C000000 		.word	.LC3
- 674 0004 00000000 		.space	16
- 674      00000000 
- 674      00000000 
- 674      00000000 
- 675 0014 00100000 		.word	4096
- 676 0018 18000000 		.word	24
- 677 001c 00000000 		.space	8
- 677      00000000 
- 678              		.global	EbyteTaskHandle
- 679              		.section	.bss.EbyteTaskHandle,"aw",%nobits
- 680              		.align	2
- 683              	EbyteTaskHandle:
- 684 0000 00000000 		.space	4
- 685              		.global	TelemetryTask_attributes
- 686              		.section	.rodata.str1.4
- 687 0016 0000     		.align	2
- 688              	.LC4:
- 689 0018 54656C65 		.ascii	"TelemetryTask\000"
- 689      6D657472 
- 689      79546173 
- 689      6B00
- 690              		.section	.rodata.TelemetryTask_attributes,"a"
- 691              		.align	2
- 694              	TelemetryTask_attributes:
- 695 0000 18000000 		.word	.LC4
- 696 0004 00000000 		.space	16
- 696      00000000 
-ARM GAS  /tmp/cco67c52.s 			page 20
+ 635 0036 08BD     		pop	{r3, pc}
+ 636              	.L27:
+ 637              		.align	2
+ 638              	.L26:
+ 639 0038 00000000 		.word	usbMutex_attributes
+ 640 003c 00000000 		.word	usbMutexHandle
+ 641 0040 00000000 		.word	defaultTask_attributes
+ 642 0044 00000000 		.word	StartDefaultTask
+ 643 0048 00000000 		.word	defaultTaskHandle
+ 644 004c 00000000 		.word	TelemetryTask_attributes
+ 645 0050 00000000 		.word	StartTelemetryTask
+ 646 0054 00000000 		.word	TelemetryTaskHandle
+ 647 0058 00000000 		.word	EbyteTask_attributes
+ 648 005c 00000000 		.word	StartEbyteTask
+ 649 0060 00000000 		.word	EbyteTaskHandle
+ 650              		.cfi_endproc
+ 651              	.LFE142:
+ 653              		.global	usbMutex_attributes
+ 654              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 655              		.align	2
+ 656              	.LC2:
+ 657 0000 7573624D 		.ascii	"usbMutex\000"
+ 657      75746578 
+ 657      00
+ 658              		.section	.rodata.usbMutex_attributes,"a"
+ 659              		.align	2
+ 662              	usbMutex_attributes:
+ 663 0000 00000000 		.word	.LC2
+ 664 0004 00000000 		.space	12
+ 664      00000000 
+ 664      00000000 
+ 665              		.global	usbMutexHandle
+ 666              		.section	.bss.usbMutexHandle,"aw",%nobits
+ 667              		.align	2
+ 670              	usbMutexHandle:
+ 671 0000 00000000 		.space	4
+ 672              		.global	EbyteTask_attributes
+ 673              		.section	.rodata.str1.4
+ 674 0009 000000   		.align	2
+ 675              	.LC3:
+ 676 000c 45627974 		.ascii	"EbyteTask\000"
+ 676      65546173 
+ 676      6B00
+ 677              		.section	.rodata.EbyteTask_attributes,"a"
+ 678              		.align	2
+ 681              	EbyteTask_attributes:
+ 682 0000 0C000000 		.word	.LC3
+ 683 0004 00000000 		.space	16
+ 683      00000000 
+ 683      00000000 
+ 683      00000000 
+ 684 0014 00100000 		.word	4096
+ 685 0018 18000000 		.word	24
+ 686 001c 00000000 		.space	8
+ 686      00000000 
+ 687              		.global	EbyteTaskHandle
+ 688              		.section	.bss.EbyteTaskHandle,"aw",%nobits
+ARM GAS  /tmp/ccplqNf2.s 			page 20
 
 
- 696      00000000 
- 696      00000000 
- 697 0014 00100000 		.word	4096
- 698 0018 27000000 		.word	39
- 699 001c 00000000 		.space	8
- 699      00000000 
- 700              		.global	TelemetryTaskHandle
- 701              		.section	.bss.TelemetryTaskHandle,"aw",%nobits
- 702              		.align	2
- 705              	TelemetryTaskHandle:
- 706 0000 00000000 		.space	4
- 707              		.global	defaultTask_attributes
- 708              		.section	.rodata.str1.4
- 709 0026 0000     		.align	2
- 710              	.LC5:
- 711 0028 64656661 		.ascii	"defaultTask\000"
- 711      756C7454 
- 711      61736B00 
- 712              		.section	.rodata.defaultTask_attributes,"a"
- 713              		.align	2
- 716              	defaultTask_attributes:
- 717 0000 28000000 		.word	.LC5
- 718 0004 00000000 		.space	16
- 718      00000000 
- 718      00000000 
- 718      00000000 
- 719 0014 00020000 		.word	512
- 720 0018 18000000 		.word	24
- 721 001c 00000000 		.space	8
- 721      00000000 
- 722              		.global	defaultTaskHandle
- 723              		.section	.bss.defaultTaskHandle,"aw",%nobits
- 724              		.align	2
- 727              	defaultTaskHandle:
- 728 0000 00000000 		.space	4
- 729              		.global	live_fyuk_buffer
- 730              		.section	.bss.live_fyuk_buffer,"aw",%nobits
- 731              		.align	2
- 734              	live_fyuk_buffer:
- 735 0000 00000000 		.space	300
- 735      00000000 
- 735      00000000 
- 735      00000000 
- 735      00000000 
- 736              		.global	live_tlc_buffer
- 737              		.section	.bss.live_tlc_buffer,"aw",%nobits
- 738              		.align	2
- 741              	live_tlc_buffer:
- 742 0000 00000000 		.space	300
- 742      00000000 
- 742      00000000 
- 742      00000000 
- 742      00000000 
- 743              		.text
- 744              	.Letext0:
- 745              		.file 2 "/usr/lib/gcc/arm-none-eabi/16.1.0/include/stddef.h"
- 746              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
-ARM GAS  /tmp/cco67c52.s 			page 21
+ 689              		.align	2
+ 692              	EbyteTaskHandle:
+ 693 0000 00000000 		.space	4
+ 694              		.global	TelemetryTask_attributes
+ 695              		.section	.rodata.str1.4
+ 696 0016 0000     		.align	2
+ 697              	.LC4:
+ 698 0018 54656C65 		.ascii	"TelemetryTask\000"
+ 698      6D657472 
+ 698      79546173 
+ 698      6B00
+ 699              		.section	.rodata.TelemetryTask_attributes,"a"
+ 700              		.align	2
+ 703              	TelemetryTask_attributes:
+ 704 0000 18000000 		.word	.LC4
+ 705 0004 00000000 		.space	16
+ 705      00000000 
+ 705      00000000 
+ 705      00000000 
+ 706 0014 00100000 		.word	4096
+ 707 0018 27000000 		.word	39
+ 708 001c 00000000 		.space	8
+ 708      00000000 
+ 709              		.global	TelemetryTaskHandle
+ 710              		.section	.bss.TelemetryTaskHandle,"aw",%nobits
+ 711              		.align	2
+ 714              	TelemetryTaskHandle:
+ 715 0000 00000000 		.space	4
+ 716              		.global	defaultTask_attributes
+ 717              		.section	.rodata.str1.4
+ 718 0026 0000     		.align	2
+ 719              	.LC5:
+ 720 0028 64656661 		.ascii	"defaultTask\000"
+ 720      756C7454 
+ 720      61736B00 
+ 721              		.section	.rodata.defaultTask_attributes,"a"
+ 722              		.align	2
+ 725              	defaultTask_attributes:
+ 726 0000 28000000 		.word	.LC5
+ 727 0004 00000000 		.space	16
+ 727      00000000 
+ 727      00000000 
+ 727      00000000 
+ 728 0014 00020000 		.word	512
+ 729 0018 18000000 		.word	24
+ 730 001c 00000000 		.space	8
+ 730      00000000 
+ 731              		.global	defaultTaskHandle
+ 732              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 733              		.align	2
+ 736              	defaultTaskHandle:
+ 737 0000 00000000 		.space	4
+ 738              		.global	live_fyuk_buffer
+ 739              		.section	.bss.live_fyuk_buffer,"aw",%nobits
+ 740              		.align	2
+ 743              	live_fyuk_buffer:
+ 744 0000 00000000 		.space	300
+ARM GAS  /tmp/ccplqNf2.s 			page 21
 
 
- 747              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
- 748              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
- 749              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
- 750              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
- 751              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
- 752              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
- 753              		.file 10 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h"
- 754              		.file 11 "Inc/def.h"
- 755              		.file 12 "Inc/yrt_def.h"
- 756              		.file 13 "Inc/spi.h"
- 757              		.file 14 "Inc/yrt_api.h"
- 758              		.file 15 "Inc/ebyte_e22.h"
- 759              		.file 16 "/usr/arm-none-eabi/include/string.h"
- 760              		.file 17 "Inc/telemetry.h"
- 761              		.file 18 "Inc/usbd_cdc_if.h"
- 762              		.file 19 "<built-in>"
-ARM GAS  /tmp/cco67c52.s 			page 22
+ 744      00000000 
+ 744      00000000 
+ 744      00000000 
+ 744      00000000 
+ 745              		.global	live_tlc_buffer
+ 746              		.section	.bss.live_tlc_buffer,"aw",%nobits
+ 747              		.align	2
+ 750              	live_tlc_buffer:
+ 751 0000 00000000 		.space	300
+ 751      00000000 
+ 751      00000000 
+ 751      00000000 
+ 751      00000000 
+ 752              		.text
+ 753              	.Letext0:
+ 754              		.file 2 "/usr/lib/gcc/arm-none-eabi/16.1.0/include/stddef.h"
+ 755              		.file 3 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 756              		.file 4 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 757              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f446xx.h"
+ 758              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 759              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 760              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 761              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h"
+ 762              		.file 10 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h"
+ 763              		.file 11 "Inc/def.h"
+ 764              		.file 12 "Inc/yrt_def.h"
+ 765              		.file 13 "Inc/LoRa.h"
+ 766              		.file 14 "Inc/spi.h"
+ 767              		.file 15 "Inc/yrt_api.h"
+ 768              		.file 16 "Inc/ebyte_e22.h"
+ 769              		.file 17 "/usr/arm-none-eabi/include/string.h"
+ 770              		.file 18 "Inc/telemetry.h"
+ 771              		.file 19 "Inc/usbd_cdc_if.h"
+ 772              		.file 20 "<built-in>"
+ARM GAS  /tmp/ccplqNf2.s 			page 22
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 freertos.c
-     /tmp/cco67c52.s:21     .text.StartDefaultTask:00000000 $t
-     /tmp/cco67c52.s:27     .text.StartDefaultTask:00000000 StartDefaultTask
-     /tmp/cco67c52.s:56     .rodata.StartTelemetryTask.str1.4:00000000 $d
-     /tmp/cco67c52.s:63     .text.StartTelemetryTask:00000000 $t
-     /tmp/cco67c52.s:69     .text.StartTelemetryTask:00000000 StartTelemetryTask
-     /tmp/cco67c52.s:345    .text.StartTelemetryTask:00000168 $d
-     /tmp/cco67c52.s:661    .bss.usbMutexHandle:00000000 usbMutexHandle
-     /tmp/cco67c52.s:357    .text.StartEbyteTask:00000000 $t
-     /tmp/cco67c52.s:363    .text.StartEbyteTask:00000000 StartEbyteTask
-     /tmp/cco67c52.s:558    .text.StartEbyteTask:000000f4 $d
-     /tmp/cco67c52.s:734    .bss.live_fyuk_buffer:00000000 live_fyuk_buffer
-     /tmp/cco67c52.s:570    .text.MX_FREERTOS_Init:00000000 $t
-     /tmp/cco67c52.s:576    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
-     /tmp/cco67c52.s:630    .text.MX_FREERTOS_Init:00000038 $d
-     /tmp/cco67c52.s:653    .rodata.usbMutex_attributes:00000000 usbMutex_attributes
-     /tmp/cco67c52.s:716    .rodata.defaultTask_attributes:00000000 defaultTask_attributes
-     /tmp/cco67c52.s:727    .bss.defaultTaskHandle:00000000 defaultTaskHandle
-     /tmp/cco67c52.s:694    .rodata.TelemetryTask_attributes:00000000 TelemetryTask_attributes
-     /tmp/cco67c52.s:705    .bss.TelemetryTaskHandle:00000000 TelemetryTaskHandle
-     /tmp/cco67c52.s:672    .rodata.EbyteTask_attributes:00000000 EbyteTask_attributes
-     /tmp/cco67c52.s:683    .bss.EbyteTaskHandle:00000000 EbyteTaskHandle
-     /tmp/cco67c52.s:646    .rodata.str1.4:00000000 $d
-     /tmp/cco67c52.s:650    .rodata.usbMutex_attributes:00000000 $d
-     /tmp/cco67c52.s:658    .bss.usbMutexHandle:00000000 $d
-     /tmp/cco67c52.s:669    .rodata.EbyteTask_attributes:00000000 $d
-     /tmp/cco67c52.s:680    .bss.EbyteTaskHandle:00000000 $d
-     /tmp/cco67c52.s:691    .rodata.TelemetryTask_attributes:00000000 $d
-     /tmp/cco67c52.s:702    .bss.TelemetryTaskHandle:00000000 $d
-     /tmp/cco67c52.s:713    .rodata.defaultTask_attributes:00000000 $d
-     /tmp/cco67c52.s:724    .bss.defaultTaskHandle:00000000 $d
-     /tmp/cco67c52.s:731    .bss.live_fyuk_buffer:00000000 $d
-     /tmp/cco67c52.s:741    .bss.live_tlc_buffer:00000000 live_tlc_buffer
-     /tmp/cco67c52.s:738    .bss.live_tlc_buffer:00000000 $d
+     /tmp/ccplqNf2.s:21     .text.StartDefaultTask:00000000 $t
+     /tmp/ccplqNf2.s:27     .text.StartDefaultTask:00000000 StartDefaultTask
+     /tmp/ccplqNf2.s:56     .rodata.StartTelemetryTask.str1.4:00000000 $d
+     /tmp/ccplqNf2.s:63     .text.StartTelemetryTask:00000000 $t
+     /tmp/ccplqNf2.s:69     .text.StartTelemetryTask:00000000 StartTelemetryTask
+     /tmp/ccplqNf2.s:351    .text.StartTelemetryTask:00000174 $d
+     /tmp/ccplqNf2.s:670    .bss.usbMutexHandle:00000000 usbMutexHandle
+     /tmp/ccplqNf2.s:366    .text.StartEbyteTask:00000000 $t
+     /tmp/ccplqNf2.s:372    .text.StartEbyteTask:00000000 StartEbyteTask
+     /tmp/ccplqNf2.s:567    .text.StartEbyteTask:000000f4 $d
+     /tmp/ccplqNf2.s:743    .bss.live_fyuk_buffer:00000000 live_fyuk_buffer
+     /tmp/ccplqNf2.s:579    .text.MX_FREERTOS_Init:00000000 $t
+     /tmp/ccplqNf2.s:585    .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+     /tmp/ccplqNf2.s:639    .text.MX_FREERTOS_Init:00000038 $d
+     /tmp/ccplqNf2.s:662    .rodata.usbMutex_attributes:00000000 usbMutex_attributes
+     /tmp/ccplqNf2.s:725    .rodata.defaultTask_attributes:00000000 defaultTask_attributes
+     /tmp/ccplqNf2.s:736    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+     /tmp/ccplqNf2.s:703    .rodata.TelemetryTask_attributes:00000000 TelemetryTask_attributes
+     /tmp/ccplqNf2.s:714    .bss.TelemetryTaskHandle:00000000 TelemetryTaskHandle
+     /tmp/ccplqNf2.s:681    .rodata.EbyteTask_attributes:00000000 EbyteTask_attributes
+     /tmp/ccplqNf2.s:692    .bss.EbyteTaskHandle:00000000 EbyteTaskHandle
+     /tmp/ccplqNf2.s:655    .rodata.str1.4:00000000 $d
+     /tmp/ccplqNf2.s:659    .rodata.usbMutex_attributes:00000000 $d
+     /tmp/ccplqNf2.s:667    .bss.usbMutexHandle:00000000 $d
+     /tmp/ccplqNf2.s:678    .rodata.EbyteTask_attributes:00000000 $d
+     /tmp/ccplqNf2.s:689    .bss.EbyteTaskHandle:00000000 $d
+     /tmp/ccplqNf2.s:700    .rodata.TelemetryTask_attributes:00000000 $d
+     /tmp/ccplqNf2.s:711    .bss.TelemetryTaskHandle:00000000 $d
+     /tmp/ccplqNf2.s:722    .rodata.defaultTask_attributes:00000000 $d
+     /tmp/ccplqNf2.s:733    .bss.defaultTaskHandle:00000000 $d
+     /tmp/ccplqNf2.s:740    .bss.live_fyuk_buffer:00000000 $d
+     /tmp/ccplqNf2.s:750    .bss.live_tlc_buffer:00000000 live_tlc_buffer
+     /tmp/ccplqNf2.s:747    .bss.live_tlc_buffer:00000000 $d
 
 UNDEFINED SYMBOLS
 MX_USB_DEVICE_Init
@@ -1265,21 +1283,23 @@ YRT_RFM98_Config
 osKernelGetTickCount
 memset
 YRT_RFM98_ReceivePacket
-Telemetry_ProcessPacket
 osMutexAcquire
 strlen
 CDC_Transmit_FS
 osMutexRelease
 HAL_GPIO_ReadPin
+LoRa_read
+Telemetry_ProcessPacket
 hspi1
 sysConfig
+myLoRa
 E22_Init
 E22_SetModeRX
+ARM GAS  /tmp/ccplqNf2.s 			page 23
+
+
 E22_Receive
 FYUK_ProcessPacket
-ARM GAS  /tmp/cco67c52.s 			page 23
-
-
 strcpy
 hspi2
 osMutexNew

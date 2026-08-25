@@ -648,6 +648,8 @@ typedef struct YRT_RFM98_DEV
 
 } YRT_RFM98_DEV;
 
+extern LoRa myLoRa;
+
 YRT_ResultCode_t YRT_RFM98_Init(YRT_RFM98_DEV *dev);
 YRT_ResultCode_t YRT_RFM98_SendPacket(uint8_t *data, uint8_t size);
 YRT_ResultCode_t YRT_RFM98_ReceivePacket(uint8_t *data, uint8_t size);
