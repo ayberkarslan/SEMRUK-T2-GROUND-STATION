@@ -13,7 +13,7 @@ void Config_Init(void) {
     sysConfig.ebyte_air_data_rate = 0x02; 
     sysConfig.ebyte_power = 0x00; 
     
-    sysConfig.lora_frequency = 440;       // 440 MHz (Roket Flash ile tam uyumlu)
+    sysConfig.lora_frequency = 433;       // 440 MHz (Roket Flash ile tam uyumlu)
     sysConfig.lora_spreading_factor = SF_7;
     sysConfig.lora_bandwidth = 7;         // 125KHz
     sysConfig.lora_coding_rate = 1;       // CR_4_7

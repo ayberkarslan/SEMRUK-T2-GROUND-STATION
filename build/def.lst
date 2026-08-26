@@ -1,4 +1,4 @@
-ARM GAS  /tmp/cc0mWb5e.s 			page 1
+ARM GAS  /tmp/cclMsA65.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
   45 000c 0F21     		movs	r1, #15
   46 000e D970     		strb	r1, [r3, #3]
   12:Src/def.c     ****     sysConfig.ebyte_baud_rate = 0x03; 
-ARM GAS  /tmp/cc0mWb5e.s 			page 2
+ARM GAS  /tmp/cclMsA65.s 			page 2
 
 
   47              		.loc 1 12 5 is_stmt 1 view .LVU7
@@ -75,10 +75,10 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
   56              		.loc 1 14 27 is_stmt 0 view .LVU12
   57 0018 9A71     		strb	r2, [r3, #6]
   15:Src/def.c     ****     
-  16:Src/def.c     ****     sysConfig.lora_frequency = 440;       // 440 MHz (Roket Flash ile tam uyumlu)
+  16:Src/def.c     ****     sysConfig.lora_frequency = 433;       // 440 MHz (Roket Flash ile tam uyumlu)
   58              		.loc 1 16 5 is_stmt 1 view .LVU13
   59              		.loc 1 16 30 is_stmt 0 view .LVU14
-  60 001a 4FF4DC72 		mov	r2, #440
+  60 001a 40F2B112 		movw	r2, #433
   61 001e 9A60     		str	r2, [r3, #8]
   17:Src/def.c     ****     sysConfig.lora_spreading_factor = SF_7;
   62              		.loc 1 17 5 is_stmt 1 view .LVU15
@@ -118,7 +118,7 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
   92              		.align	1
   93              		.global	Config_Save
   94              		.syntax unified
-ARM GAS  /tmp/cc0mWb5e.s 			page 3
+ARM GAS  /tmp/cclMsA65.s 			page 3
 
 
   95              		.thumb
@@ -178,7 +178,7 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
  137              	.LVL1:
   36:Src/def.c     ****     
   37:Src/def.c     ****     // structı bölüp yazdırıypruz
-ARM GAS  /tmp/cc0mWb5e.s 			page 4
+ARM GAS  /tmp/cclMsA65.s 			page 4
 
 
   38:Src/def.c     ****     uint32_t* pData = (uint32_t*)&sysConfig;
@@ -238,7 +238,7 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
  181 0048 00000000 		.word	sysConfig
  182              		.cfi_endproc
  183              	.LFE135:
-ARM GAS  /tmp/cc0mWb5e.s 			page 5
+ARM GAS  /tmp/cclMsA65.s 			page 5
 
 
  185              		.global	sysConfig
@@ -258,19 +258,19 @@ ARM GAS  /tmp/cc0mWb5e.s 			page 1
  197              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h"
  198              		.file 6 "Inc/def.h"
  199              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h"
-ARM GAS  /tmp/cc0mWb5e.s 			page 6
+ARM GAS  /tmp/cclMsA65.s 			page 6
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 def.c
-     /tmp/cc0mWb5e.s:21     .text.Config_Init:00000000 $t
-     /tmp/cc0mWb5e.s:27     .text.Config_Init:00000000 Config_Init
-     /tmp/cc0mWb5e.s:86     .text.Config_Init:00000034 $d
-     /tmp/cc0mWb5e.s:190    .bss.sysConfig:00000000 sysConfig
-     /tmp/cc0mWb5e.s:92     .text.Config_Save:00000000 $t
-     /tmp/cc0mWb5e.s:98     .text.Config_Save:00000000 Config_Save
-     /tmp/cc0mWb5e.s:181    .text.Config_Save:00000048 $d
-     /tmp/cc0mWb5e.s:187    .bss.sysConfig:00000000 $d
+     /tmp/cclMsA65.s:21     .text.Config_Init:00000000 $t
+     /tmp/cclMsA65.s:27     .text.Config_Init:00000000 Config_Init
+     /tmp/cclMsA65.s:86     .text.Config_Init:00000034 $d
+     /tmp/cclMsA65.s:190    .bss.sysConfig:00000000 sysConfig
+     /tmp/cclMsA65.s:92     .text.Config_Save:00000000 $t
+     /tmp/cclMsA65.s:98     .text.Config_Save:00000000 Config_Save
+     /tmp/cclMsA65.s:181    .text.Config_Save:00000048 $d
+     /tmp/cclMsA65.s:187    .bss.sysConfig:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_FLASH_Unlock
