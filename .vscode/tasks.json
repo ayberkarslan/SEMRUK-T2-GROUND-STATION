@@ -15,6 +15,18 @@
             "problemMatcher": [
                 "$gcc"
             ]
+        },
+        {
+            "label": "Build E22 TX",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "-j8",
+                "e22-test"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ]
         }
     ]
 }

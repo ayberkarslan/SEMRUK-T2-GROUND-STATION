@@ -1,23 +1,69 @@
 #include "spi.h"
 #include <stdbool.h>
 
+typedef enum {
+    E22_OK, E22_BUSY_TIMEOUT, E22_SPI_ERROR, E22_BAD_RESPONSE,
+    E22_RADIO_TIMEOUT, E22_HOST_TIMEOUT
+} E22_Error;
+
+volatile struct {
+    uint32_t cycles;
+    bool connected;
+    bool tx_active;
+    uint32_t tx_attempts;
+    uint32_t tx_done;
+    uint32_t errors;
+    E22_Error last_error;
+    uint32_t last_done_ms;
+    uint32_t tx_duration_ms;
+    uint16_t irq;
+    uint8_t status;
+    uint8_t packet_type;
+    uint8_t last_command;
+} e22_live;
+
+static bool fail(E22_Error error)
+{
+    e22_live.last_error = error;
+    ++e22_live.errors;
+    if (error == E22_BUSY_TIMEOUT || error == E22_SPI_ERROR || error == E22_BAD_RESPONSE)
+        e22_live.connected = false;
+    return false;
+}
+
 /* E22-900M22S on SPI2. Poll SX1262 IRQ status, no RTOS or DIO ISR needed. */
 static bool transfer(uint8_t *bytes, uint16_t length)
 {
     uint32_t start = HAL_GetTick();
+    e22_live.last_command = bytes[0];
     while (HAL_GPIO_ReadPin(E22_BUSY_GPIO_Port, E22_BUSY_Pin)) {
-        if (HAL_GetTick() - start >= 100U) return false;
+        if (HAL_GetTick() - start >= 100U) return fail(E22_BUSY_TIMEOUT);
     }
     HAL_GPIO_WritePin(SPI2_NSS_GPIO_Port, SPI2_NSS_Pin, GPIO_PIN_RESET);
     HAL_StatusTypeDef result = HAL_SPI_TransmitReceive(&hspi2, bytes, bytes, length, 20U);
     HAL_GPIO_WritePin(SPI2_NSS_GPIO_Port, SPI2_NSS_Pin, GPIO_PIN_SET);
-    return result == HAL_OK;
+    return result == HAL_OK || fail(E22_SPI_ERROR);
 }
 
 #define COMMAND(...) transfer((uint8_t[]){__VA_ARGS__}, sizeof((uint8_t[]){__VA_ARGS__}))
 
+/* SX1262 GetPacketType returns status followed by the configured LoRa type. */
+static bool probe_radio(void)
+{
+    uint8_t reply[] = {0x11, 0, 0};
+    if (!transfer(reply, sizeof reply)) return false;
+    e22_live.status = reply[1];
+    e22_live.packet_type = reply[2];
+    uint8_t mode = (reply[1] >> 4) & 7U;
+    if ((mode != 2U && mode != 3U) || reply[2] != 1U)
+        return fail(E22_BAD_RESPONSE);
+    e22_live.connected = true;
+    return true;
+}
+
 static bool init_radio(void)
 {
+    e22_live.connected = false;
     HAL_GPIO_WritePin(E22_RXEN_GPIO_Port, E22_RXEN_Pin, GPIO_PIN_RESET);
     HAL_GPIO_WritePin(RST_E22_900_GPIO_Port, RST_E22_900_Pin, GPIO_PIN_RESET);
     HAL_Delay(10);
@@ -42,27 +88,40 @@ static bool init_radio(void)
 
 static bool send_test(void)
 {
+    if (!probe_radio()) return false;
+    ++e22_live.tx_attempts;
     if (!COMMAND(0x02, 0xFF, 0xFF) || !COMMAND(0x0E, 0, 0x00)) return false;
     HAL_GPIO_WritePin(E22_TXEN_GPIO_Port, E22_TXEN_Pin, GPIO_PIN_SET);
     if (!COMMAND(0x83, 0, 0x7D, 0)) return false;  /* 500 ms radio timeout */
 
     uint32_t start = HAL_GetTick();
+    e22_live.tx_active = true;
     while (HAL_GetTick() - start < 600U) {
         HAL_Delay(2);
         uint8_t irq[] = {0x12, 0, 0, 0};
-        if (!transfer(irq, sizeof irq) || (irq[2] & 2U)) return false;
-        if (irq[3] & 1U) return true;
+        if (!transfer(irq, sizeof irq)) return false;
+        e22_live.irq = ((uint16_t)irq[2] << 8) | irq[3];
+        if (irq[1] == 0 || irq[1] == 0xFF) return fail(E22_BAD_RESPONSE);
+        if (irq[2] & 2U) return fail(E22_RADIO_TIMEOUT);
+        if (irq[3] & 1U) {
+            e22_live.last_done_ms = HAL_GetTick();
+            e22_live.tx_duration_ms = e22_live.last_done_ms - start;
+            ++e22_live.tx_done;
+            return true;
+        }
     }
-    return false;
+    return fail(E22_HOST_TIMEOUT);
 }
 
 void E22_RunTest(void)
 {
     bool ready = false;
     for (;;) {
+        ++e22_live.cycles;
         if (!ready) ready = init_radio();
         uint32_t start = HAL_GetTick();
         ready = ready && send_test();
+        e22_live.tx_active = false;
         HAL_GPIO_WritePin(E22_TXEN_GPIO_Port, E22_TXEN_Pin, GPIO_PIN_RESET);
         HAL_GPIO_WritePin(USER_LED2_GPIO_Port, USER_LED2_Pin,
                           ready ? GPIO_PIN_RESET : GPIO_PIN_SET);

@@ -20,6 +20,25 @@
             "runToEntryPoint": "main",
             "showDevDebugOutput": "none",
             "preLaunchTask": "Build Makefile"
+        },
+        {
+            "name": "E22 868 MHz TX - Live Watch",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build-e22/e22_868_tx.elf",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "gdbPath": "gdb",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 10
+            },
+            "showDevDebugOutput": "none",
+            "preLaunchTask": "Build E22 TX"
         }
     ]
 }
