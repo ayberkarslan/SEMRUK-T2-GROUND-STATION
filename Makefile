@@ -147,6 +147,11 @@ C_DEFS =  \
 -DUSE_HAL_DRIVER \
 -DSTM32F446xx
 
+ifeq ($(E22_TEST),1)
+C_DEFS += -DE22_TEST
+C_SOURCES += Src/e22_test.c
+endif
+
 
 # AS includes
 AS_INCLUDES = 
@@ -192,6 +197,10 @@ LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BU
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+
+.PHONY: e22-test
+e22-test:
+	$(MAKE) E22_TEST=1 TARGET=e22_868_tx BUILD_DIR=build-e22 all
 
 
 #######################################

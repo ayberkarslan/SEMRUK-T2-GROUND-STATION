@@ -55,6 +55,9 @@
 void SystemClock_Config(void);
 void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN PFP */
+#ifdef E22_TEST
+void E22_RunTest(void);
+#endif
 
 /* USER CODE END PFP */
 
@@ -87,6 +90,12 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
+#ifdef E22_TEST
+  MX_GPIO_Init();
+  MX_SPI2_Init();
+  E22_RunTest();
+  Error_Handler();
+#endif
 
   /* USER CODE END SysInit */
 
